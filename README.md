@@ -56,14 +56,14 @@ supervised models on exactly the same test readouts.
 ## Run on a Colab T4
 
 Open `colab_t4.ipynb` in Colab and select **Runtime → Change runtime type → T4 GPU**. The cells:
-1. mount Drive (results and the data cache go to `MyDrive/TC`);
+1. mount Drive (results go to `MyDrive/Timestral_Continuous/<RUN_NAME>`; the data and weights caches sit next to them);
 2. install the packages, with Timestral pinned to a commit;
 3. run the tests, plus a smoke test with Timestral-5M on the GPU;
 4. download the data once;
 5. run Stage 1a, then Stage 1b;
 6. write `analysis/SUMMARY.md` and `summary.csv`.
 
-Every run is resumable, because finished `.npz` files are skipped, and the log prints an ETA per data set.
+Every run is resumable. Finished `.npz` files are skipped, and an interrupted run continues from its last checkpoint (`*.partial.npz`, saved every `--ckpt_every` seconds, 120 by default). The log prints an ETA per data set.
 
 From a shell:
 

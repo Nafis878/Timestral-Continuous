@@ -63,11 +63,19 @@ def build_points(units, hi, dt, regular, min_ctx, max_ctx, stride, cov_idx):
     return pts
 
 
-def run_forecaster(f, pts, H, batch, log):
+def run_forecaster(f, pts, H, batch, log, to_cdf=None, ckpt=None, ckpt_every=120.0):
+    """Forecast every point. With `to_cdf` each batch is reduced to its failure CDF at once (small to keep), and
+    with `ckpt` the finished batches are saved every `ckpt_every` seconds, so an interrupted run resumes there."""
     order = np.argsort([len(p["ctx"]) for p in pts], kind="stable")
-    out = [None] * len(pts)
-    t0, done = time.time(), 0
-    for start in range(0, len(order), batch):
+    out, done_mask = None, np.zeros(len(pts), bool)
+    if ckpt and os.path.exists(ckpt):
+        z = np.load(ckpt)
+        if len(z["done"]) == len(pts):
+            out, done_mask = z["out"].astype(np.float32), z["done"].astype(bool)
+            log(f"    resuming: {int(done_mask.sum())}/{len(pts)} forecasts already saved in {ckpt}")
+    t0, last_save, new = time.time(), time.time(), 0
+    starts = [s0 for s0 in range(0, len(order), batch) if not done_mask[order[s0:s0 + batch]].all()]
+    for nb, start in enumerate(starts):
         ids = order[start:start + batch]
         T = max(len(pts[i]["ctx"]) for i in ids)
         ctx = np.full((len(ids), 1, T), np.nan, np.float32)
@@ -80,13 +88,22 @@ def run_forecaster(f, pts, H, batch, log):
             if cov is not None:
                 cov[j, :, T - len(c):] = pts[i]["cov"]
         q = f.forecast(ctx, H, cov)
-        for j, i in enumerate(ids):
-            out[i] = q[j]
-        done += len(ids)
-        if (start // batch) % 20 == 0 or done == len(pts):
+        r = to_cdf(q) if to_cdf is not None else q
+        if out is None:
+            out = np.zeros((len(pts),) + r.shape[1:], np.float32)
+        out[ids] = r
+        done_mask[ids] = True
+        new += len(ids)
+        total = int(done_mask.sum())
+        if ckpt and (time.time() - last_save > ckpt_every):
+            tmp = ckpt + ".tmp.npz"
+            np.savez(tmp, out=out.astype(np.float16) if to_cdf is not None else out, done=done_mask)
+            os.replace(tmp, ckpt)
+            last_save = time.time()
+        if nb % 20 == 0 or total == len(pts):
             el = time.time() - t0
-            log(f"    {done}/{len(pts)} forecasts, {el:.0f}s elapsed, ETA {el / done * (len(pts) - done):.0f}s")
-    return np.stack(out)
+            log(f"    {total}/{len(pts)} forecasts, {el:.0f}s this session, ETA {el / new * (len(pts) - total):.0f}s")
+    return out
 
 
 def main():
@@ -104,6 +121,7 @@ def main():
     ap.add_argument("--max_units", type=int, default=0, help="quick test: limit units per split")
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--overwrite", action="store_true")
+    ap.add_argument("--ckpt_every", type=float, default=120.0, help="seconds between in-run checkpoints")
     a = ap.parse_args()
 
     os.makedirs(a.out, exist_ok=True)
@@ -150,11 +168,17 @@ def main():
                     if spec not in forecasters:
                         forecasters[spec] = load_forecaster(spec, a.device, a.covariates)
                     f = forecasters[spec]
-                    q = run_forecaster(f, pts, H, a.batch, log)
-                    F = failure_cdf(q, f.levels, hi.threshold, ds.dt, ds.cap)
+                    ckpt = path[:-4] + ".partial.npz"
+                    F = run_forecaster(f, pts, H, a.batch, log,
+                                       to_cdf=lambda q, f=f: failure_cdf(q, f.levels, hi.threshold, ds.dt, ds.cap),
+                                       ckpt=ckpt, ckpt_every=a.ckpt_every)
                 cols = {k: np.array([p[k] for p in pts]) for k in ("uid", "idx", "time", "y", "y_raw", "hi_now",
                                                                      "to_failure")}
-                np.savez_compressed(path, F=F.astype(np.float16), dt=ds.dt, cap=ds.cap, **cols)
+                tmp = path[:-4] + ".tmp.npz"
+                np.savez_compressed(tmp, F=F.astype(np.float16), dt=ds.dt, cap=ds.cap, **cols)
+                os.replace(tmp, path)                       # a finished file is never half-written
+                if os.path.exists(path[:-4] + ".partial.npz"):
+                    os.remove(path[:-4] + ".partial.npz")
                 log(f"  saved {path} ({time.time() - t0:.0f}s)")
     log("done")
 
