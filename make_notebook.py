@@ -15,8 +15,8 @@ RUN_NAME = "stage1_zero_shot"                         # new folder for this expe
 RES = f"{BASE}/{RUN_NAME}"
 CRB = "/content/drive/MyDrive/CRB_v2/results"           # paper-1 predictions, used only for comparison
 os.environ["TC_DATA"] = f"{BASE}/data"                  # raw data cache (downloaded once)
-os.environ["HF_HOME"] = f"{BASE}/hf_cache"              # Timestral weights cache (downloaded once)
-for d in (RES, os.environ["TC_DATA"], os.environ["HF_HOME"]):
+os.environ["TC_WEIGHTS"] = "/content/timestral_weights"  # weights on the local disk, NOT on Drive (re-fetched per session, < 1 min)
+for d in (RES, os.environ["TC_DATA"]):
     os.makedirs(d, exist_ok=True)
 print("results ->", RES, "| paper-1 predictions found:", os.path.isdir(CRB))"""),
     ("md", "## 2. Code and packages"),

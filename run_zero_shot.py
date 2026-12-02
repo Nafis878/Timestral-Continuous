@@ -133,7 +133,7 @@ def main():
         logf.flush()
 
     log(f"== {time.strftime('%Y-%m-%d %H:%M:%S')} {' '.join(sys.argv)}")
-    forecasters = {}
+    forecasters, failed = {}, []
     for name in a.datasets:
         ds = D.load(name)
         hi = fit_health_index(ds)
@@ -166,7 +166,14 @@ def main():
                     F = (grid(ds.dt, ds.cap)[None, :] >= r[:, None] - 1e-9).astype(np.float32)
                 else:
                     if spec not in forecasters:
-                        forecasters[spec] = load_forecaster(spec, a.device, a.covariates)
+                        try:
+                            forecasters[spec] = load_forecaster(spec, a.device, a.covariates)
+                        except Exception as e:  # noqa: BLE001
+                            forecasters[spec] = e
+                            log(f"  [error] cannot load {spec}: {type(e).__name__}: {e}")
+                    if isinstance(forecasters[spec], Exception):
+                        failed.append(f"{name}/{split}/{spec}")
+                        continue
                     f = forecasters[spec]
                     ckpt = path[:-4] + ".partial.npz"
                     F = run_forecaster(f, pts, H, a.batch, log,
@@ -180,6 +187,9 @@ def main():
                 if os.path.exists(path[:-4] + ".partial.npz"):
                     os.remove(path[:-4] + ".partial.npz")
                 log(f"  saved {path} ({time.time() - t0:.0f}s)")
+    if failed:
+        log(f"done with {len(failed)} skipped runs (model could not be loaded): {', '.join(failed)}")
+        sys.exit(1)
     log("done")
 
 

@@ -113,7 +113,12 @@ def crb_index(path, d):
     """Map the benchmark's window index onto our readout index. Its windows are one readout apart and end at the
     unit's last readout, but start only once a full window exists, so align from the end of each trajectory."""
     z = np.load(path)
-    zu, zt = z["u"].astype(np.int64), z["t"].astype(np.int64)
+    zu = z["u"].astype(np.int64)
+    if "t" in z.files:
+        zt = z["t"].astype(np.int64)
+    else:                                          # older files: t = position of the window within its unit
+        starts = np.flatnonzero(np.r_[True, zu[1:] != zu[:-1]])
+        zt = np.arange(len(zu)) - np.repeat(starts, np.diff(np.r_[starts, len(zu)]))
     last = {}
     for uu, ii in zip(d["uid"], d["idx"]):
         last[int(uu)] = max(last.get(int(uu), -1), int(ii))       # our last readout is always scored

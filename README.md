@@ -56,7 +56,7 @@ supervised models on exactly the same test readouts.
 ## Run on a Colab T4
 
 Open `colab_t4.ipynb` in Colab and select **Runtime → Change runtime type → T4 GPU**. The cells:
-1. mount Drive (results go to `MyDrive/Timestral_Continuous/<RUN_NAME>`; the data and weights caches sit next to them);
+1. mount Drive (results go to `MyDrive/Timestral_Continuous/<RUN_NAME>`; the data cache sits next to them; model weights stay on the Colab disk because the Hugging Face cache does not work on Drive);
 2. install the packages, with Timestral pinned to a commit;
 3. run the tests, plus a smoke test with Timestral-5M on the GPU;
 4. download the data once;
