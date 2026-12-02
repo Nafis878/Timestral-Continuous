@@ -55,7 +55,7 @@ supervised models on exactly the same test readouts.
 
 ## Run on a Colab T4
 
-Open `colab_t4.ipynb` in Colab and select **Runtime → Change runtime type → T4 GPU**. The cells:
+Open `colab_t4.ipynb` in Colab (File → Open notebook → GitHub → `Nafis878/Timestral-Continuous`) and select **Runtime → Change runtime type → T4 GPU**. It works from any Google account: the code, the pinned data files and the Timestral weights are all public, so no login or token is needed. The paper-1 supervised predictions are optional; to compare against them, share the `CRB_v2` folder with the account and add a shortcut to My Drive, or put `CRB_v2_results.zip` in `MyDrive/Timestral_Continuous`. The cells:
 1. mount Drive (results go to `MyDrive/Timestral_Continuous/<RUN_NAME>`; the data cache sits next to them; model weights stay on the Colab disk because the Hugging Face cache does not work on Drive);
 2. install the packages, with Timestral pinned to a commit;
 3. run the tests, plus a smoke test with Timestral-5M on the GPU;

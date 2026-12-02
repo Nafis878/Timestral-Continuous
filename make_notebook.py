@@ -3,22 +3,40 @@ import json
 
 CELLS = [
     ("md", "# Timestral-Continuous on a Colab T4\nRuntime → Change runtime type → **T4 GPU**, then run the cells in "
-           "order. Everything is saved in Google Drive under `MyDrive/Timestral_Continuous/<RUN_NAME>`. After a "
+           "order. Works from any Google account: code, data and weights are public. Everything is saved in Google Drive under `MyDrive/Timestral_Continuous/<RUN_NAME>`. After a "
            "disconnect, run all cells again: finished runs are skipped and an interrupted run resumes from its last "
            "checkpoint (saved every 2 min). Change `RUN_NAME` only to start a completely new run."),
     ("md", "## 1. Mount Drive and set the results folder"),
     ("code", """from google.colab import drive
-import os
+import os, glob, zipfile
 drive.mount("/content/drive")
-BASE = "/content/drive/MyDrive/Timestral_Continuous"
-RUN_NAME = "stage1_zero_shot"                         # new folder for this experiment; keep it to resume
+BASE = "/content/drive/MyDrive/Timestral_Continuous"   # created in whichever Google account is mounted
+RUN_NAME = "stage1_zero_shot"                         # keep it to resume; change it for a fresh run
 RES = f"{BASE}/{RUN_NAME}"
-CRB = "/content/drive/MyDrive/CRB_v2/results"           # paper-1 predictions, used only for comparison
-os.environ["TC_DATA"] = f"{BASE}/data"                  # raw data cache (downloaded once)
-os.environ["TC_WEIGHTS"] = "/content/timestral_weights"  # weights on the local disk, NOT on Drive (re-fetched per session, < 1 min)
+os.environ["TC_DATA"] = f"{BASE}/data"                  # raw data, downloaded once from the pinned public files
+os.environ["TC_WEIGHTS"] = "/content/timestral_weights"  # weights on the local disk, NOT on Drive (public, no login)
 for d in (RES, os.environ["TC_DATA"]):
     os.makedirs(d, exist_ok=True)
-print("results ->", RES, "| paper-1 predictions found:", os.path.isdir(CRB))"""),
+
+# Optional: the paper-1 supervised predictions (only for the side-by-side comparison; everything else runs without).
+# Either share the old CRB_v2 folder with this account and "Add shortcut to My Drive", or put CRB_v2_results.zip in BASE.
+def find_crb():
+    for c in ["/content/drive/MyDrive/CRB_v2/results", f"{BASE}/CRB_v2/results", "/content/crb/results", "/content/crb"]:
+        if glob.glob(f"{c}/**/predictions", recursive=True):
+            return c
+    z = f"{BASE}/CRB_v2_results.zip"
+    if os.path.exists(z):
+        zipfile.ZipFile(z).extractall("/content/crb")
+        return "/content/crb"
+    for pat in ["/content/drive/MyDrive/*/CRB_v2/results", "/content/drive/.shortcut-targets-by-id/*/CRB_v2/results",
+                "/content/drive/.shortcut-targets-by-id/*/results", "/content/drive/Shareddrives/*/CRB_v2/results"]:
+        for c in glob.glob(pat):
+            if glob.glob(f"{c}/**/predictions", recursive=True):
+                return c
+    return ""
+CRB = find_crb()
+print("results ->", RES)
+print("paper-1 predictions:", CRB or "not found (comparison with supervised models will be skipped)")"""),
     ("md", "## 2. Code and packages"),
     ("code", """import subprocess, sys
 W = "/content/Timestral-Continuous"
@@ -35,7 +53,7 @@ assert torch.cuda.is_available(), "No GPU: Runtime -> Change runtime type -> T4 
 print("GPU:", torch.cuda.get_device_name(0))
 !python -m pytest -q tests
 !python smoke_test.py --timestral --device cuda"""),
-    ("md", "## 4. Data (downloaded once into Drive; the SCANIA readouts are about 1.2 GB)"),
+    ("md", "## 4. Data (downloaded once into Drive from the pinned public files, about 1.3 GB, 3–10 min)"),
     ("code", """!python download_data.py"""),
     ("md", "## 5. Stage 1a: baselines and Timestral-5M (with and without covariates)"),
     ("code", """!python run_zero_shot.py --out "{RES}" --models drift30 hi-direct naive timestral:mistralai/Timestral-5M
@@ -44,7 +62,7 @@ print("GPU:", torch.cuda.get_device_name(0))
     ("code", """!python run_zero_shot.py --out "{RES}" --models timestral:mistralai/Timestral-28M timestral:mistralai/Timestral-209M
 !python run_zero_shot.py --out "{RES}" --covariates --models timestral:mistralai/Timestral-209M"""),
     ("md", "## 7. Analysis and download"),
-    ("code", """crb_arg = f'"{CRB}"' if os.path.isdir(CRB) else ""
+    ("code", """crb_arg = f'"{CRB}"' if CRB else ""
 !python analyze.py --results "{RES}" --out "{RES}/analysis" --crb_dirs {crb_arg}
 import shutil
 from google.colab import files
