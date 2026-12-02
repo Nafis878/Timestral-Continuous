@@ -63,6 +63,28 @@ def build_points(units, hi, dt, regular, min_ctx, max_ctx, stride, cov_idx):
     return pts
 
 
+def _is_oom(e):
+    return "out of memory" in str(e).lower() or type(e).__name__ == "OutOfMemoryError"
+
+
+def forecast_safe(f, ctx, H, cov, log):
+    """f.forecast, splitting the batch in halves on a GPU out-of-memory error (same results, smaller batches)."""
+    try:
+        return f.forecast(ctx, H, cov)
+    except Exception as e:  # noqa: BLE001
+        if not _is_oom(e) or len(ctx) == 1:
+            raise
+        try:
+            import torch
+            torch.cuda.empty_cache()
+        except Exception:  # noqa: BLE001
+            pass
+        h = len(ctx) // 2
+        log(f"    [oom] batch of {len(ctx)} does not fit in GPU memory; splitting into {h} + {len(ctx) - h}")
+        return np.concatenate([forecast_safe(f, ctx[:h], H, None if cov is None else cov[:h], log),
+                               forecast_safe(f, ctx[h:], H, None if cov is None else cov[h:], log)])
+
+
 def run_forecaster(f, pts, H, batch, log, to_cdf=None, ckpt=None, ckpt_every=120.0):
     """Forecast every point. With `to_cdf` each batch is reduced to its failure CDF at once (small to keep), and
     with `ckpt` the finished batches are saved every `ckpt_every` seconds, so an interrupted run resumes there."""
@@ -87,7 +109,7 @@ def run_forecaster(f, pts, H, batch, log, to_cdf=None, ckpt=None, ckpt_every=120
             ctx[j, 0, T - len(c):] = c
             if cov is not None:
                 cov[j, :, T - len(c):] = pts[i]["cov"]
-        q = f.forecast(ctx, H, cov)
+        q = forecast_safe(f, ctx, H, cov, log)
         r = to_cdf(q) if to_cdf is not None else q
         if out is None:
             out = np.zeros((len(pts),) + r.shape[1:], np.float32)

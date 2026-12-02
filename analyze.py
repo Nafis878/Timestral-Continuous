@@ -100,7 +100,10 @@ def crb_runs(crb_dirs, crb_name):
             if real in seen:                       # overlapping --crb_dirs must not count a run twice
                 continue
             seen.add(real)
-            runs[os.path.basename(f).split("__s")[0]].append(f)
+            model, seed = os.path.basename(f)[:-4].split("__s")
+            if any(os.path.basename(g)[:-4].split("__s")[1] == seed for g in runs[model]):
+                continue                           # the same model and seed in two folders: keep the first
+            runs[model].append(f)
     return runs
 
 
@@ -174,6 +177,9 @@ def main():
         mask = common_mask(ref, files) if files else np.ones(len(ref["y"]), bool)
         if files:
             print(f"{name}: {mask.sum()} of {len(mask)} scored readouts are also in the supervised predictions")
+            if mask.sum() < 0.5 * len(mask):
+                print(f"[warn] {name}: too few shared readouts; supervised models skipped for this data set")
+                files, runs, mask = [], {}, np.ones(len(ref["y"]), bool)
         for model, d in data.items():
             vp = os.path.join(ddir, f"val__{model}.npz")
             p_star = choose_p_star(load(vp), a.ratio) if os.path.exists(vp) else None
