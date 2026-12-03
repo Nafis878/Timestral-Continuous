@@ -1,0 +1,653 @@
+== 2026-12-03 15:24:00 run_zero_shot.py --out /content/drive/MyDrive/Timestral_Continuous/stage1c_5m --save_quantiles --models drift30 hi-direct naive timestral:mistralai/Timestral-5M
+CMAPSS-FD001: units train/val/test 85/15/100, readouts 17797/2834/13096, features 14, cap 125.0, grid dt 1.0
+  health index: ridge alpha 1000, val RMSE 0.180, failure threshold 0.006
+  val: 15 units, 2729 scored readouts, horizon 128 steps
+  CMAPSS-FD001 / val / drift30
+    256/2729 forecasts, 0s this session, ETA 0s | RAM 1.9/13.6 GB, GPU peak 0.0 GB
+    2729/2729 forecasts, 2s this session, ETA 0s | RAM 2.1/13.6 GB, GPU peak 0.0 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD001/val__drift30.npz (3s)
+  CMAPSS-FD001 / val / hi-direct
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD001/val__hi-direct.npz (0s)
+  CMAPSS-FD001 / val / naive
+    256/2729 forecasts, 0s this session, ETA 0s | RAM 2.2/13.6 GB, GPU peak 0.0 GB
+    2729/2729 forecasts, 0s this session, ETA 0s | RAM 2.2/13.6 GB, GPU peak 0.0 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD001/val__naive.npz (1s)
+  CMAPSS-FD001 / val / timestral:mistralai/Timestral-5M
+    256/2729 forecasts, 25s this session, ETA 239s | RAM 2.8/13.6 GB, GPU peak 0.1 GB
+    2729/2729 forecasts, 26s this session, ETA 0s | RAM 2.9/13.6 GB, GPU peak 0.1 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD001/val__Timestral-5M.npz (28s)
+  test: 100 units, 12396 scored readouts, horizon 128 steps
+  CMAPSS-FD001 / test / drift30
+    256/12396 forecasts, 0s this session, ETA 5s | RAM 3.0/13.6 GB, GPU peak 0.0 GB
+    5376/12396 forecasts, 2s this session, ETA 2s | RAM 3.0/13.6 GB, GPU peak 0.0 GB
+    10496/12396 forecasts, 4s this session, ETA 1s | RAM 3.0/13.6 GB, GPU peak 0.0 GB
+    12396/12396 forecasts, 5s this session, ETA 0s | RAM 3.0/13.6 GB, GPU peak 0.0 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD001/test__drift30.npz (11s)
+  CMAPSS-FD001 / test / hi-direct
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD001/test__hi-direct.npz (0s)
+  CMAPSS-FD001 / test / naive
+    256/12396 forecasts, 0s this session, ETA 2s | RAM 3.0/13.6 GB, GPU peak 0.0 GB
+    5376/12396 forecasts, 0s this session, ETA 0s | RAM 3.0/13.6 GB, GPU peak 0.0 GB
+    10496/12396 forecasts, 1s this session, ETA 0s | RAM 3.0/13.6 GB, GPU peak 0.0 GB
+    12396/12396 forecasts, 1s this session, ETA 0s | RAM 3.0/13.6 GB, GPU peak 0.0 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD001/test__naive.npz (5s)
+  CMAPSS-FD001 / test / timestral:mistralai/Timestral-5M
+    256/12396 forecasts, 0s this session, ETA 4s | RAM 3.0/13.6 GB, GPU peak 0.1 GB
+    5376/12396 forecasts, 1s this session, ETA 1s | RAM 3.0/13.6 GB, GPU peak 0.1 GB
+    10496/12396 forecasts, 2s this session, ETA 0s | RAM 3.0/13.6 GB, GPU peak 0.1 GB
+    12396/12396 forecasts, 2s this session, ETA 0s | RAM 3.0/13.6 GB, GPU peak 0.1 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD001/test__Timestral-5M.npz (8s)
+CMAPSS-FD002: units train/val/test 221/39/259, readouts 45833/7926/33991, features 14, cap 125.0, grid dt 1.0
+  health index: ridge alpha 1000, val RMSE 0.176, failure threshold 0.018
+  val: 39 units, 7653 scored readouts, horizon 128 steps
+  CMAPSS-FD002 / val / drift30
+    256/7653 forecasts, 0s this session, ETA 2s | RAM 3.0/13.6 GB, GPU peak 0.0 GB
+    5376/7653 forecasts, 1s this session, ETA 0s | RAM 3.0/13.6 GB, GPU peak 0.0 GB
+    7653/7653 forecasts, 1s this session, ETA 0s | RAM 3.1/13.6 GB, GPU peak 0.0 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD002/val__drift30.npz (4s)
+  CMAPSS-FD002 / val / hi-direct
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD002/val__hi-direct.npz (0s)
+  CMAPSS-FD002 / val / naive
+    256/7653 forecasts, 0s this session, ETA 1s | RAM 3.0/13.6 GB, GPU peak 0.0 GB
+    5376/7653 forecasts, 0s this session, ETA 0s | RAM 3.0/13.6 GB, GPU peak 0.0 GB
+    7653/7653 forecasts, 1s this session, ETA 0s | RAM 3.0/13.6 GB, GPU peak 0.0 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD002/val__naive.npz (3s)
+  CMAPSS-FD002 / val / timestral:mistralai/Timestral-5M
+    256/7653 forecasts, 0s this session, ETA 2s | RAM 3.0/13.6 GB, GPU peak 0.1 GB
+    5376/7653 forecasts, 1s this session, ETA 0s | RAM 3.0/13.6 GB, GPU peak 0.1 GB
+    7653/7653 forecasts, 2s this session, ETA 0s | RAM 3.0/13.6 GB, GPU peak 0.1 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD002/val__Timestral-5M.npz (5s)
+  test: 259 units, 32178 scored readouts, horizon 128 steps
+  CMAPSS-FD002 / test / drift30
+    256/32178 forecasts, 0s this session, ETA 15s | RAM 3.1/13.6 GB, GPU peak 0.0 GB
+    5376/32178 forecasts, 1s this session, ETA 7s | RAM 3.1/13.6 GB, GPU peak 0.0 GB
+    10496/32178 forecasts, 2s this session, ETA 5s | RAM 3.1/13.6 GB, GPU peak 0.0 GB
+    15616/32178 forecasts, 3s this session, ETA 4s | RAM 3.1/13.6 GB, GPU peak 0.0 GB
+    20736/32178 forecasts, 4s this session, ETA 2s | RAM 3.1/13.6 GB, GPU peak 0.0 GB
+    25856/32178 forecasts, 5s this session, ETA 1s | RAM 3.1/13.6 GB, GPU peak 0.0 GB
+    30976/32178 forecasts, 6s this session, ETA 0s | RAM 3.1/13.6 GB, GPU peak 0.0 GB
+    32178/32178 forecasts, 6s this session, ETA 0s | RAM 3.1/13.6 GB, GPU peak 0.0 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD002/test__drift30.npz (17s)
+  CMAPSS-FD002 / test / hi-direct
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD002/test__hi-direct.npz (1s)
+  CMAPSS-FD002 / test / naive
+    256/32178 forecasts, 0s this session, ETA 6s | RAM 3.1/13.6 GB, GPU peak 0.0 GB
+    5376/32178 forecasts, 0s this session, ETA 2s | RAM 3.1/13.6 GB, GPU peak 0.0 GB
+    10496/32178 forecasts, 1s this session, ETA 2s | RAM 3.1/13.6 GB, GPU peak 0.0 GB
+    15616/32178 forecasts, 1s this session, ETA 1s | RAM 3.1/13.6 GB, GPU peak 0.0 GB
+    20736/32178 forecasts, 1s this session, ETA 1s | RAM 3.1/13.6 GB, GPU peak 0.0 GB
+    25856/32178 forecasts, 2s this session, ETA 0s | RAM 3.1/13.6 GB, GPU peak 0.0 GB
+    30976/32178 forecasts, 2s this session, ETA 0s | RAM 3.1/13.6 GB, GPU peak 0.0 GB
+    32178/32178 forecasts, 2s this session, ETA 0s | RAM 3.1/13.6 GB, GPU peak 0.0 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD002/test__naive.npz (14s)
+  CMAPSS-FD002 / test / timestral:mistralai/Timestral-5M
+    256/32178 forecasts, 0s this session, ETA 13s | RAM 3.3/13.6 GB, GPU peak 0.1 GB
+    5376/32178 forecasts, 1s this session, ETA 5s | RAM 3.3/13.6 GB, GPU peak 0.1 GB
+    10496/32178 forecasts, 2s this session, ETA 4s | RAM 3.3/13.6 GB, GPU peak 0.1 GB
+    15616/32178 forecasts, 3s this session, ETA 3s | RAM 3.3/13.6 GB, GPU peak 0.1 GB
+    20736/32178 forecasts, 4s this session, ETA 2s | RAM 3.3/13.6 GB, GPU peak 0.1 GB
+    25856/32178 forecasts, 5s this session, ETA 1s | RAM 3.3/13.6 GB, GPU peak 0.1 GB
+    30976/32178 forecasts, 6s this session, ETA 0s | RAM 3.3/13.6 GB, GPU peak 0.1 GB
+    32178/32178 forecasts, 6s this session, ETA 0s | RAM 3.3/13.6 GB, GPU peak 0.1 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD002/test__Timestral-5M.npz (18s)
+CMAPSS-FD003: units train/val/test 85/15/100, readouts 21214/3506/16596, features 14, cap 125.0, grid dt 1.0
+  health index: ridge alpha 0.1, val RMSE 0.151, failure threshold 0.055
+  val: 15 units, 3401 scored readouts, horizon 128 steps
+  CMAPSS-FD003 / val / drift30
+    256/3401 forecasts, 0s this session, ETA 1s | RAM 3.1/13.6 GB, GPU peak 0.0 GB
+    3401/3401 forecasts, 1s this session, ETA 0s | RAM 3.1/13.6 GB, GPU peak 0.0 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD003/val__drift30.npz (2s)
+  CMAPSS-FD003 / val / hi-direct
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD003/val__hi-direct.npz (0s)
+  CMAPSS-FD003 / val / naive
+    256/3401 forecasts, 0s this session, ETA 0s | RAM 3.0/13.6 GB, GPU peak 0.0 GB
+    3401/3401 forecasts, 0s this session, ETA 0s | RAM 3.0/13.6 GB, GPU peak 0.0 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD003/val__naive.npz (1s)
+  CMAPSS-FD003 / val / timestral:mistralai/Timestral-5M
+    256/3401 forecasts, 0s this session, ETA 1s | RAM 3.0/13.6 GB, GPU peak 0.1 GB
+    3401/3401 forecasts, 1s this session, ETA 0s | RAM 3.0/13.6 GB, GPU peak 0.1 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD003/val__Timestral-5M.npz (2s)
+  test: 100 units, 15896 scored readouts, horizon 128 steps
+  CMAPSS-FD003 / test / drift30
+    256/15896 forecasts, 0s this session, ETA 5s | RAM 3.1/13.6 GB, GPU peak 0.0 GB
+    5376/15896 forecasts, 2s this session, ETA 4s | RAM 3.0/13.6 GB, GPU peak 0.0 GB
+    10496/15896 forecasts, 3s this session, ETA 2s | RAM 3.0/13.6 GB, GPU peak 0.0 GB
+    15616/15896 forecasts, 4s this session, ETA 0s | RAM 3.0/13.6 GB, GPU peak 0.0 GB
+    15896/15896 forecasts, 4s this session, ETA 0s | RAM 3.0/13.6 GB, GPU peak 0.0 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD003/test__drift30.npz (9s)
+  CMAPSS-FD003 / test / hi-direct
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD003/test__hi-direct.npz (0s)
+  CMAPSS-FD003 / test / naive
+    256/15896 forecasts, 0s this session, ETA 3s | RAM 3.0/13.6 GB, GPU peak 0.0 GB
+    5376/15896 forecasts, 0s this session, ETA 1s | RAM 3.0/13.6 GB, GPU peak 0.0 GB
+    10496/15896 forecasts, 1s this session, ETA 0s | RAM 3.0/13.6 GB, GPU peak 0.0 GB
+    15616/15896 forecasts, 1s this session, ETA 0s | RAM 3.0/13.6 GB, GPU peak 0.0 GB
+    15896/15896 forecasts, 1s this session, ETA 0s | RAM 3.0/13.6 GB, GPU peak 0.0 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD003/test__naive.npz (8s)
+  CMAPSS-FD003 / test / timestral:mistralai/Timestral-5M
+    256/15896 forecasts, 0s this session, ETA 5s | RAM 3.1/13.6 GB, GPU peak 0.1 GB
+    5376/15896 forecasts, 1s this session, ETA 2s | RAM 3.1/13.6 GB, GPU peak 0.1 GB
+    10496/15896 forecasts, 2s this session, ETA 1s | RAM 3.1/13.6 GB, GPU peak 0.1 GB
+    15616/15896 forecasts, 3s this session, ETA 0s | RAM 3.1/13.6 GB, GPU peak 0.1 GB
+    15896/15896 forecasts, 3s this session, ETA 0s | RAM 3.1/13.6 GB, GPU peak 0.1 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD003/test__Timestral-5M.npz (8s)
+CMAPSS-FD004: units train/val/test 212/37/248, readouts 51742/9507/41214, features 14, cap 125.0, grid dt 1.0
+  health index: ridge alpha 0.1, val RMSE 0.186, failure threshold 0.104
+  val: 37 units, 9248 scored readouts, horizon 128 steps
+  CMAPSS-FD004 / val / drift30
+    256/9248 forecasts, 0s this session, ETA 4s | RAM 3.1/13.6 GB, GPU peak 0.0 GB
+    5376/9248 forecasts, 2s this session, ETA 1s | RAM 3.1/13.6 GB, GPU peak 0.0 GB
+    9248/9248 forecasts, 3s this session, ETA 0s | RAM 3.1/13.6 GB, GPU peak 0.0 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD004/val__drift30.npz (6s)
+  CMAPSS-FD004 / val / hi-direct
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD004/val__hi-direct.npz (0s)
+  CMAPSS-FD004 / val / naive
+    256/9248 forecasts, 0s this session, ETA 1s | RAM 3.0/13.6 GB, GPU peak 0.0 GB
+    5376/9248 forecasts, 0s this session, ETA 0s | RAM 3.0/13.6 GB, GPU peak 0.0 GB
+    9248/9248 forecasts, 1s this session, ETA 0s | RAM 3.0/13.6 GB, GPU peak 0.0 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD004/val__naive.npz (4s)
+  CMAPSS-FD004 / val / timestral:mistralai/Timestral-5M
+    256/9248 forecasts, 0s this session, ETA 3s | RAM 3.1/13.6 GB, GPU peak 0.1 GB
+    5376/9248 forecasts, 1s this session, ETA 1s | RAM 3.1/13.6 GB, GPU peak 0.1 GB
+    9248/9248 forecasts, 2s this session, ETA 0s | RAM 3.1/13.6 GB, GPU peak 0.1 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD004/val__Timestral-5M.npz (5s)
+  test: 248 units, 39478 scored readouts, horizon 128 steps
+  CMAPSS-FD004 / test / drift30
+    256/39478 forecasts, 0s this session, ETA 16s | RAM 3.2/13.6 GB, GPU peak 0.0 GB
+    5376/39478 forecasts, 2s this session, ETA 10s | RAM 3.2/13.6 GB, GPU peak 0.0 GB
+    10496/39478 forecasts, 3s this session, ETA 8s | RAM 3.2/13.6 GB, GPU peak 0.0 GB
+    15616/39478 forecasts, 4s this session, ETA 6s | RAM 3.2/13.6 GB, GPU peak 0.0 GB
+    20736/39478 forecasts, 5s this session, ETA 4s | RAM 3.2/13.6 GB, GPU peak 0.0 GB
+    25856/39478 forecasts, 6s this session, ETA 3s | RAM 3.2/13.6 GB, GPU peak 0.0 GB
+    30976/39478 forecasts, 7s this session, ETA 2s | RAM 3.2/13.6 GB, GPU peak 0.0 GB
+    36096/39478 forecasts, 8s this session, ETA 1s | RAM 3.2/13.6 GB, GPU peak 0.0 GB
+    39478/39478 forecasts, 8s this session, ETA 0s | RAM 3.2/13.6 GB, GPU peak 0.0 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD004/test__drift30.npz (22s)
+  CMAPSS-FD004 / test / hi-direct
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD004/test__hi-direct.npz (0s)
+  CMAPSS-FD004 / test / naive
+    256/39478 forecasts, 0s this session, ETA 8s | RAM 3.2/13.6 GB, GPU peak 0.0 GB
+    5376/39478 forecasts, 0s this session, ETA 3s | RAM 3.2/13.6 GB, GPU peak 0.0 GB
+    10496/39478 forecasts, 1s this session, ETA 2s | RAM 3.2/13.6 GB, GPU peak 0.0 GB
+    15616/39478 forecasts, 1s this session, ETA 2s | RAM 3.2/13.6 GB, GPU peak 0.0 GB
+    20736/39478 forecasts, 2s this session, ETA 1s | RAM 3.2/13.6 GB, GPU peak 0.0 GB
+    25856/39478 forecasts, 2s this session, ETA 1s | RAM 3.2/13.6 GB, GPU peak 0.0 GB
+    30976/39478 forecasts, 2s this session, ETA 1s | RAM 3.2/13.6 GB, GPU peak 0.0 GB
+    36096/39478 forecasts, 3s this session, ETA 0s | RAM 3.2/13.6 GB, GPU peak 0.0 GB
+    39478/39478 forecasts, 3s this session, ETA 0s | RAM 3.2/13.6 GB, GPU peak 0.0 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD004/test__naive.npz (17s)
+  CMAPSS-FD004 / test / timestral:mistralai/Timestral-5M
+    256/39478 forecasts, 0s this session, ETA 17s | RAM 3.3/13.6 GB, GPU peak 0.1 GB
+    5376/39478 forecasts, 1s this session, ETA 7s | RAM 3.3/13.6 GB, GPU peak 0.1 GB
+    10496/39478 forecasts, 2s this session, ETA 5s | RAM 3.3/13.6 GB, GPU peak 0.1 GB
+    15616/39478 forecasts, 3s this session, ETA 5s | RAM 3.3/13.6 GB, GPU peak 0.1 GB
+    20736/39478 forecasts, 4s this session, ETA 4s | RAM 3.3/13.6 GB, GPU peak 0.1 GB
+    25856/39478 forecasts, 5s this session, ETA 3s | RAM 3.3/13.6 GB, GPU peak 0.1 GB
+    30976/39478 forecasts, 6s this session, ETA 2s | RAM 3.3/13.6 GB, GPU peak 0.1 GB
+    36096/39478 forecasts, 7s this session, ETA 1s | RAM 3.3/13.6 GB, GPU peak 0.1 GB
+    39478/39478 forecasts, 8s this session, ETA 0s | RAM 3.3/13.6 GB, GPU peak 0.1 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD004/test__Timestral-5M.npz (23s)
+PHM08: units train/val/test 143/32/43, readouts 30105/6447/9366, features 14, cap 125.0, grid dt 1.0
+  health index: ridge alpha 1000, val RMSE 0.184, failure threshold 0.028
+  val: 32 units, 6223 scored readouts, horizon 128 steps
+  PHM08 / val / drift30
+    256/6223 forecasts, 0s this session, ETA 1s | RAM 3.2/13.6 GB, GPU peak 0.0 GB
+    5376/6223 forecasts, 1s this session, ETA 0s | RAM 3.2/13.6 GB, GPU peak 0.0 GB
+    6223/6223 forecasts, 1s this session, ETA 0s | RAM 3.2/13.6 GB, GPU peak 0.0 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/PHM08/val__drift30.npz (3s)
+  PHM08 / val / hi-direct
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/PHM08/val__hi-direct.npz (0s)
+  PHM08 / val / naive
+    256/6223 forecasts, 0s this session, ETA 1s | RAM 2.9/13.6 GB, GPU peak 0.0 GB
+    5376/6223 forecasts, 0s this session, ETA 0s | RAM 2.9/13.6 GB, GPU peak 0.0 GB
+    6223/6223 forecasts, 0s this session, ETA 0s | RAM 2.9/13.6 GB, GPU peak 0.0 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/PHM08/val__naive.npz (2s)
+  PHM08 / val / timestral:mistralai/Timestral-5M
+    256/6223 forecasts, 0s this session, ETA 2s | RAM 3.0/13.6 GB, GPU peak 0.1 GB
+    5376/6223 forecasts, 1s this session, ETA 0s | RAM 3.0/13.6 GB, GPU peak 0.1 GB
+    6223/6223 forecasts, 1s this session, ETA 0s | RAM 3.0/13.6 GB, GPU peak 0.1 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/PHM08/val__Timestral-5M.npz (5s)
+  test: 43 units, 9065 scored readouts, horizon 128 steps
+  PHM08 / test / drift30
+    256/9065 forecasts, 0s this session, ETA 3s | RAM 3.0/13.6 GB, GPU peak 0.0 GB
+    5376/9065 forecasts, 1s this session, ETA 1s | RAM 3.0/13.6 GB, GPU peak 0.0 GB
+    9065/9065 forecasts, 2s this session, ETA 0s | RAM 3.0/13.6 GB, GPU peak 0.0 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/PHM08/test__drift30.npz (5s)
+  PHM08 / test / hi-direct
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/PHM08/test__hi-direct.npz (0s)
+  PHM08 / test / naive
+    256/9065 forecasts, 0s this session, ETA 1s | RAM 2.9/13.6 GB, GPU peak 0.0 GB
+    5376/9065 forecasts, 0s this session, ETA 0s | RAM 2.9/13.6 GB, GPU peak 0.0 GB
+    9065/9065 forecasts, 1s this session, ETA 0s | RAM 2.9/13.6 GB, GPU peak 0.0 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/PHM08/test__naive.npz (3s)
+  PHM08 / test / timestral:mistralai/Timestral-5M
+    256/9065 forecasts, 0s this session, ETA 3s | RAM 3.0/13.6 GB, GPU peak 0.1 GB
+    5376/9065 forecasts, 1s this session, ETA 1s | RAM 3.0/13.6 GB, GPU peak 0.1 GB
+    9065/9065 forecasts, 2s this session, ETA 0s | RAM 3.0/13.6 GB, GPU peak 0.1 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/PHM08/test__Timestral-5M.npz (6s)
+SCANIA: units train/val/test 1478/340/454, readouts 68315/16613/20924, features 105, cap 100.0, grid dt 1.0
+  health index: ridge alpha 1000, val RMSE 0.274, failure threshold 0.580
+  val: 340 units, 14233 scored readouts, horizon 128 steps
+  SCANIA / val / drift30
+    256/14233 forecasts, 0s this session, ETA 4s | RAM 3.2/13.6 GB, GPU peak 0.0 GB
+    5376/14233 forecasts, 1s this session, ETA 2s | RAM 3.2/13.6 GB, GPU peak 0.0 GB
+    10496/14233 forecasts, 2s this session, ETA 1s | RAM 3.2/13.6 GB, GPU peak 0.0 GB
+    14233/14233 forecasts, 3s this session, ETA 0s | RAM 3.2/13.6 GB, GPU peak 0.0 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/SCANIA/val__drift30.npz (6s)
+  SCANIA / val / hi-direct
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/SCANIA/val__hi-direct.npz (0s)
+  SCANIA / val / naive
+    256/14233 forecasts, 0s this session, ETA 1s | RAM 3.1/13.6 GB, GPU peak 0.0 GB
+    5376/14233 forecasts, 0s this session, ETA 1s | RAM 3.1/13.6 GB, GPU peak 0.0 GB
+    10496/14233 forecasts, 1s this session, ETA 0s | RAM 3.1/13.6 GB, GPU peak 0.0 GB
+    14233/14233 forecasts, 1s this session, ETA 0s | RAM 3.1/13.6 GB, GPU peak 0.0 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/SCANIA/val__naive.npz (4s)
+  SCANIA / val / timestral:mistralai/Timestral-5M
+    256/14233 forecasts, 0s this session, ETA 4s | RAM 3.1/13.6 GB, GPU peak 0.1 GB
+    5376/14233 forecasts, 1s this session, ETA 2s | RAM 3.2/13.6 GB, GPU peak 0.1 GB
+    10496/14233 forecasts, 2s this session, ETA 1s | RAM 3.2/13.6 GB, GPU peak 0.1 GB
+    14233/14233 forecasts, 3s this session, ETA 0s | RAM 3.2/13.6 GB, GPU peak 0.1 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/SCANIA/val__Timestral-5M.npz (8s)
+  test: 454 units, 17750 scored readouts, horizon 128 steps
+  SCANIA / test / drift30
+    256/17750 forecasts, 0s this session, ETA 4s | RAM 3.2/13.6 GB, GPU peak 0.0 GB
+    5376/17750 forecasts, 1s this session, ETA 2s | RAM 3.2/13.6 GB, GPU peak 0.0 GB
+    10496/17750 forecasts, 2s this session, ETA 1s | RAM 3.2/13.6 GB, GPU peak 0.0 GB
+    15616/17750 forecasts, 3s this session, ETA 0s | RAM 3.2/13.6 GB, GPU peak 0.0 GB
+    17750/17750 forecasts, 3s this session, ETA 0s | RAM 3.2/13.6 GB, GPU peak 0.0 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/SCANIA/test__drift30.npz (7s)
+  SCANIA / test / hi-direct
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/SCANIA/test__hi-direct.npz (0s)
+  SCANIA / test / naive
+    256/17750 forecasts, 0s this session, ETA 3s | RAM 3.1/13.6 GB, GPU peak 0.0 GB
+    5376/17750 forecasts, 1s this session, ETA 1s | RAM 3.1/13.6 GB, GPU peak 0.0 GB
+    10496/17750 forecasts, 1s this session, ETA 1s | RAM 3.1/13.6 GB, GPU peak 0.0 GB
+    15616/17750 forecasts, 2s this session, ETA 0s | RAM 3.1/13.6 GB, GPU peak 0.0 GB
+    17750/17750 forecasts, 2s this session, ETA 0s | RAM 3.1/13.6 GB, GPU peak 0.0 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/SCANIA/test__naive.npz (6s)
+  SCANIA / test / timestral:mistralai/Timestral-5M
+    256/17750 forecasts, 0s this session, ETA 6s | RAM 3.2/13.6 GB, GPU peak 0.1 GB
+    5376/17750 forecasts, 1s this session, ETA 2s | RAM 3.2/13.6 GB, GPU peak 0.1 GB
+    10496/17750 forecasts, 2s this session, ETA 1s | RAM 3.2/13.6 GB, GPU peak 0.1 GB
+    15616/17750 forecasts, 3s this session, ETA 0s | RAM 3.2/13.6 GB, GPU peak 0.1 GB
+    17750/17750 forecasts, 4s this session, ETA 0s | RAM 3.2/13.6 GB, GPU peak 0.1 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/SCANIA/test__Timestral-5M.npz (9s)
+done
+== 2026-12-03 15:29:33 run_zero_shot.py --out /content/drive/MyDrive/Timestral_Continuous/stage1c_5m --save_quantiles --covariates --models timestral:mistralai/Timestral-5M
+CMAPSS-FD001: units train/val/test 85/15/100, readouts 17797/2834/13096, features 14, cap 125.0, grid dt 1.0
+  health index: ridge alpha 1000, val RMSE 0.180, failure threshold 0.006
+  val: 15 units, 2729 scored readouts, horizon 128 steps
+  CMAPSS-FD001 / val / timestral:mistralai/Timestral-5M
+    256/2729 forecasts, 3s this session, ETA 26s | RAM 2.8/13.6 GB, GPU peak 1.9 GB
+    2729/2729 forecasts, 14s this session, ETA 0s | RAM 2.9/13.6 GB, GPU peak 3.8 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD001/val__Timestral-5M+cov.npz (17s)
+  test: 100 units, 12396 scored readouts, horizon 128 steps
+  CMAPSS-FD001 / test / timestral:mistralai/Timestral-5M
+    256/12396 forecasts, 1s this session, ETA 32s | RAM 2.9/13.6 GB, GPU peak 1.9 GB
+    5376/12396 forecasts, 16s this session, ETA 20s | RAM 3.0/13.6 GB, GPU peak 2.3 GB
+    10496/12396 forecasts, 37s this session, ETA 7s | RAM 3.0/13.6 GB, GPU peak 3.4 GB
+    12396/12396 forecasts, 48s this session, ETA 0s | RAM 3.0/13.6 GB, GPU peak 4.5 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD001/test__Timestral-5M+cov.npz (53s)
+CMAPSS-FD002: units train/val/test 221/39/259, readouts 45833/7926/33991, features 14, cap 125.0, grid dt 1.0
+  health index: ridge alpha 1000, val RMSE 0.176, failure threshold 0.018
+  val: 39 units, 7653 scored readouts, horizon 128 steps
+  CMAPSS-FD002 / val / timestral:mistralai/Timestral-5M
+    256/7653 forecasts, 1s this session, ETA 20s | RAM 3.0/13.6 GB, GPU peak 1.9 GB
+    5376/7653 forecasts, 21s this session, ETA 9s | RAM 3.0/13.6 GB, GPU peak 3.4 GB
+    7653/7653 forecasts, 35s this session, ETA 0s | RAM 3.0/13.6 GB, GPU peak 4.6 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD002/val__Timestral-5M+cov.npz (37s)
+  test: 259 units, 32178 scored readouts, horizon 128 steps
+  CMAPSS-FD002 / test / timestral:mistralai/Timestral-5M
+    256/32178 forecasts, 1s this session, ETA 93s | RAM 3.1/13.6 GB, GPU peak 1.9 GB
+    5376/32178 forecasts, 14s this session, ETA 72s | RAM 3.1/13.6 GB, GPU peak 1.9 GB
+    10496/32178 forecasts, 31s this session, ETA 63s | RAM 3.1/13.6 GB, GPU peak 2.3 GB
+    15616/32178 forecasts, 48s this session, ETA 51s | RAM 3.1/13.6 GB, GPU peak 2.7 GB
+    20736/32178 forecasts, 70s this session, ETA 38s | RAM 3.1/13.6 GB, GPU peak 3.0 GB
+    25856/32178 forecasts, 94s this session, ETA 23s | RAM 3.1/13.6 GB, GPU peak 3.4 GB
+    30976/32178 forecasts, 123s this session, ETA 5s | RAM 3.1/13.6 GB, GPU peak 4.1 GB
+    32178/32178 forecasts, 132s this session, ETA 0s | RAM 3.2/13.6 GB, GPU peak 4.9 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD002/test__Timestral-5M+cov.npz (145s)
+CMAPSS-FD003: units train/val/test 85/15/100, readouts 21214/3506/16596, features 14, cap 125.0, grid dt 1.0
+  health index: ridge alpha 0.1, val RMSE 0.151, failure threshold 0.055
+  val: 15 units, 3401 scored readouts, horizon 128 steps
+  CMAPSS-FD003 / val / timestral:mistralai/Timestral-5M
+    256/3401 forecasts, 1s this session, ETA 9s | RAM 3.1/13.6 GB, GPU peak 1.9 GB
+    3401/3401 forecasts, 18s this session, ETA 0s | RAM 3.1/13.6 GB, GPU peak 6.4 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD003/val__Timestral-5M+cov.npz (19s)
+  test: 100 units, 15896 scored readouts, horizon 128 steps
+  CMAPSS-FD003 / test / timestral:mistralai/Timestral-5M
+    256/15896 forecasts, 1s this session, ETA 43s | RAM 3.0/13.6 GB, GPU peak 1.9 GB
+    5376/15896 forecasts, 16s this session, ETA 32s | RAM 3.0/13.6 GB, GPU peak 2.3 GB
+    10496/15896 forecasts, 38s this session, ETA 20s | RAM 3.0/13.6 GB, GPU peak 3.0 GB
+    15616/15896 forecasts, 71s this session, ETA 1s | RAM 3.0/13.6 GB, GPU peak 5.6 GB
+    15896/15896 forecasts, 74s this session, ETA 0s | RAM 3.0/13.6 GB, GPU peak 7.1 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD003/test__Timestral-5M+cov.npz (80s)
+CMAPSS-FD004: units train/val/test 212/37/248, readouts 51742/9507/41214, features 14, cap 125.0, grid dt 1.0
+  health index: ridge alpha 0.1, val RMSE 0.186, failure threshold 0.104
+  val: 37 units, 9248 scored readouts, horizon 128 steps
+  CMAPSS-FD004 / val / timestral:mistralai/Timestral-5M
+    256/9248 forecasts, 1s this session, ETA 25s | RAM 3.0/13.6 GB, GPU peak 1.9 GB
+    5376/9248 forecasts, 22s this session, ETA 16s | RAM 3.0/13.6 GB, GPU peak 3.4 GB
+    9248/9248 forecasts, 50s this session, ETA 0s | RAM 3.0/13.6 GB, GPU peak 7.1 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD004/val__Timestral-5M+cov.npz (54s)
+  test: 248 units, 39478 scored readouts, horizon 128 steps
+  CMAPSS-FD004 / test / timestral:mistralai/Timestral-5M
+    256/39478 forecasts, 1s this session, ETA 114s | RAM 3.2/13.6 GB, GPU peak 1.9 GB
+    5376/39478 forecasts, 15s this session, ETA 94s | RAM 3.2/13.6 GB, GPU peak 1.9 GB
+    10496/39478 forecasts, 32s this session, ETA 87s | RAM 3.2/13.6 GB, GPU peak 2.3 GB
+    15616/39478 forecasts, 50s this session, ETA 77s | RAM 3.2/13.6 GB, GPU peak 2.7 GB
+    20736/39478 forecasts, 72s this session, ETA 65s | RAM 3.2/13.6 GB, GPU peak 3.0 GB
+    25856/39478 forecasts, 97s this session, ETA 51s | RAM 3.2/13.6 GB, GPU peak 3.4 GB
+    30976/39478 forecasts, 125s this session, ETA 34s | RAM 3.2/13.6 GB, GPU peak 3.8 GB
+    36096/39478 forecasts, 158s this session, ETA 15s | RAM 3.2/13.6 GB, GPU peak 4.5 GB
+    39478/39478 forecasts, 187s this session, ETA 0s | RAM 3.2/13.6 GB, GPU peak 6.8 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD004/test__Timestral-5M+cov.npz (204s)
+PHM08: units train/val/test 143/32/43, readouts 30105/6447/9366, features 14, cap 125.0, grid dt 1.0
+  health index: ridge alpha 1000, val RMSE 0.184, failure threshold 0.028
+  val: 32 units, 6223 scored readouts, horizon 128 steps
+  PHM08 / val / timestral:mistralai/Timestral-5M
+    256/6223 forecasts, 1s this session, ETA 16s | RAM 3.2/13.6 GB, GPU peak 1.9 GB
+    5376/6223 forecasts, 23s this session, ETA 4s | RAM 3.2/13.6 GB, GPU peak 3.8 GB
+    6223/6223 forecasts, 29s this session, ETA 0s | RAM 3.2/13.6 GB, GPU peak 4.9 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/PHM08/val__Timestral-5M+cov.npz (31s)
+  test: 43 units, 9065 scored readouts, horizon 128 steps
+  PHM08 / test / timestral:mistralai/Timestral-5M
+    256/9065 forecasts, 1s this session, ETA 25s | RAM 3.0/13.6 GB, GPU peak 1.9 GB
+    5376/9065 forecasts, 21s this session, ETA 14s | RAM 3.0/13.6 GB, GPU peak 3.4 GB
+    9065/9065 forecasts, 44s this session, ETA 0s | RAM 3.0/13.6 GB, GPU peak 4.9 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/PHM08/test__Timestral-5M+cov.npz (47s)
+SCANIA: units train/val/test 1478/340/454, readouts 68315/16613/20924, features 105, cap 100.0, grid dt 1.0
+  health index: ridge alpha 1000, val RMSE 0.274, failure threshold 0.580
+  val: 340 units, 14233 scored readouts, horizon 128 steps
+  SCANIA / val / timestral:mistralai/Timestral-5M
+    256/14233 forecasts, 1s this session, ETA 42s | RAM 3.2/13.6 GB, GPU peak 1.9 GB
+    5376/14233 forecasts, 20s this session, ETA 33s | RAM 3.2/13.6 GB, GPU peak 3.0 GB
+    10496/14233 forecasts, 47s this session, ETA 17s | RAM 3.2/13.6 GB, GPU peak 3.8 GB
+    14233/14233 forecasts, 75s this session, ETA 0s | RAM 3.2/13.6 GB, GPU peak 6.0 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/SCANIA/val__Timestral-5M+cov.npz (79s)
+  test: 454 units, 17750 scored readouts, horizon 128 steps
+  SCANIA / test / timestral:mistralai/Timestral-5M
+    256/17750 forecasts, 1s this session, ETA 48s | RAM 3.2/13.6 GB, GPU peak 1.9 GB
+    5376/17750 forecasts, 19s this session, ETA 44s | RAM 3.2/13.6 GB, GPU peak 2.7 GB
+    10496/17750 forecasts, 43s this session, ETA 30s | RAM 3.2/13.6 GB, GPU peak 3.4 GB
+    15616/17750 forecasts, 75s this session, ETA 10s | RAM 3.2/13.6 GB, GPU peak 4.5 GB
+    17750/17750 forecasts, 92s this session, ETA 0s | RAM 3.2/13.6 GB, GPU peak 5.6 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/SCANIA/test__Timestral-5M+cov.npz (97s)
+done
+== 2026-12-03 15:44:37 run_zero_shot.py --out /content/drive/MyDrive/Timestral_Continuous/stage1c_5m --save_quantiles --smooth 10 --models drift30 timestral:mistralai/Timestral-5M
+CMAPSS-FD001: units train/val/test 85/15/100, readouts 17797/2834/13096, features 14, cap 125.0, grid dt 1.0
+  health index: ridge alpha 1000, val RMSE 0.180, failure threshold 0.088 (EWMA span 10; unsmoothed 0.006)
+  val: 15 units, 2729 scored readouts, horizon 128 steps
+  CMAPSS-FD001 / val / drift30
+    256/2729 forecasts, 0s this session, ETA 0s | RAM 1.8/13.6 GB, GPU peak 0.0 GB
+    2729/2729 forecasts, 2s this session, ETA 0s | RAM 2.1/13.6 GB, GPU peak 0.0 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD001/val__drift30+ew10.npz (3s)
+  CMAPSS-FD001 / val / timestral:mistralai/Timestral-5M
+    256/2729 forecasts, 3s this session, ETA 25s | RAM 2.8/13.6 GB, GPU peak 0.1 GB
+    2729/2729 forecasts, 3s this session, ETA 0s | RAM 2.8/13.6 GB, GPU peak 0.1 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD001/val__Timestral-5M+ew10.npz (5s)
+  test: 100 units, 12396 scored readouts, horizon 128 steps
+  CMAPSS-FD001 / test / drift30
+    256/12396 forecasts, 0s this session, ETA 5s | RAM 3.0/13.6 GB, GPU peak 0.0 GB
+    5376/12396 forecasts, 1s this session, ETA 2s | RAM 3.0/13.6 GB, GPU peak 0.0 GB
+    10496/12396 forecasts, 2s this session, ETA 0s | RAM 3.0/13.6 GB, GPU peak 0.0 GB
+    12396/12396 forecasts, 3s this session, ETA 0s | RAM 3.0/13.6 GB, GPU peak 0.0 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD001/test__drift30+ew10.npz (6s)
+  CMAPSS-FD001 / test / timestral:mistralai/Timestral-5M
+    256/12396 forecasts, 0s this session, ETA 4s | RAM 3.0/13.6 GB, GPU peak 0.1 GB
+    5376/12396 forecasts, 1s this session, ETA 1s | RAM 3.0/13.6 GB, GPU peak 0.1 GB
+    10496/12396 forecasts, 2s this session, ETA 0s | RAM 3.0/13.6 GB, GPU peak 0.1 GB
+    12396/12396 forecasts, 2s this session, ETA 0s | RAM 3.0/13.6 GB, GPU peak 0.1 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD001/test__Timestral-5M+ew10.npz (7s)
+CMAPSS-FD002: units train/val/test 221/39/259, readouts 45833/7926/33991, features 14, cap 125.0, grid dt 1.0
+  health index: ridge alpha 1000, val RMSE 0.176, failure threshold 0.095 (EWMA span 10; unsmoothed 0.018)
+  val: 39 units, 7653 scored readouts, horizon 128 steps
+  CMAPSS-FD002 / val / drift30
+    256/7653 forecasts, 0s this session, ETA 1s | RAM 3.0/13.6 GB, GPU peak 0.0 GB
+    5376/7653 forecasts, 1s this session, ETA 0s | RAM 3.0/13.6 GB, GPU peak 0.0 GB
+    7653/7653 forecasts, 1s this session, ETA 0s | RAM 3.0/13.6 GB, GPU peak 0.0 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD002/val__drift30+ew10.npz (4s)
+  CMAPSS-FD002 / val / timestral:mistralai/Timestral-5M
+    256/7653 forecasts, 0s this session, ETA 2s | RAM 3.0/13.6 GB, GPU peak 0.1 GB
+    5376/7653 forecasts, 1s this session, ETA 0s | RAM 3.0/13.6 GB, GPU peak 0.1 GB
+    7653/7653 forecasts, 2s this session, ETA 0s | RAM 3.0/13.6 GB, GPU peak 0.1 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD002/val__Timestral-5M+ew10.npz (4s)
+  test: 259 units, 32178 scored readouts, horizon 128 steps
+  CMAPSS-FD002 / test / drift30
+    256/32178 forecasts, 0s this session, ETA 9s | RAM 3.1/13.6 GB, GPU peak 0.0 GB
+    5376/32178 forecasts, 1s this session, ETA 5s | RAM 3.1/13.6 GB, GPU peak 0.0 GB
+    10496/32178 forecasts, 2s this session, ETA 5s | RAM 3.1/13.6 GB, GPU peak 0.0 GB
+    15616/32178 forecasts, 4s this session, ETA 4s | RAM 3.1/13.6 GB, GPU peak 0.0 GB
+    20736/32178 forecasts, 5s this session, ETA 3s | RAM 3.2/13.6 GB, GPU peak 0.0 GB
+    25856/32178 forecasts, 7s this session, ETA 2s | RAM 3.1/13.6 GB, GPU peak 0.0 GB
+    30976/32178 forecasts, 8s this session, ETA 0s | RAM 3.1/13.6 GB, GPU peak 0.0 GB
+    32178/32178 forecasts, 8s this session, ETA 0s | RAM 3.1/13.6 GB, GPU peak 0.0 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD002/test__drift30+ew10.npz (18s)
+  CMAPSS-FD002 / test / timestral:mistralai/Timestral-5M
+    256/32178 forecasts, 0s this session, ETA 14s | RAM 3.2/13.6 GB, GPU peak 0.1 GB
+    5376/32178 forecasts, 1s this session, ETA 6s | RAM 3.3/13.6 GB, GPU peak 0.1 GB
+    10496/32178 forecasts, 2s this session, ETA 5s | RAM 3.3/13.6 GB, GPU peak 0.1 GB
+    15616/32178 forecasts, 3s this session, ETA 4s | RAM 3.3/13.6 GB, GPU peak 0.1 GB
+    20736/32178 forecasts, 4s this session, ETA 2s | RAM 3.3/13.6 GB, GPU peak 0.1 GB
+    25856/32178 forecasts, 5s this session, ETA 1s | RAM 3.3/13.6 GB, GPU peak 0.1 GB
+    30976/32178 forecasts, 6s this session, ETA 0s | RAM 3.3/13.6 GB, GPU peak 0.1 GB
+    32178/32178 forecasts, 7s this session, ETA 0s | RAM 3.3/13.6 GB, GPU peak 0.1 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD002/test__Timestral-5M+ew10.npz (19s)
+CMAPSS-FD003: units train/val/test 85/15/100, readouts 21214/3506/16596, features 14, cap 125.0, grid dt 1.0
+  health index: ridge alpha 0.1, val RMSE 0.151, failure threshold 0.124 (EWMA span 10; unsmoothed 0.055)
+  val: 15 units, 3401 scored readouts, horizon 128 steps
+  CMAPSS-FD003 / val / drift30
+    256/3401 forecasts, 0s this session, ETA 1s | RAM 3.1/13.6 GB, GPU peak 0.0 GB
+    3401/3401 forecasts, 1s this session, ETA 0s | RAM 3.1/13.6 GB, GPU peak 0.0 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD003/val__drift30+ew10.npz (2s)
+  CMAPSS-FD003 / val / timestral:mistralai/Timestral-5M
+    256/3401 forecasts, 0s this session, ETA 1s | RAM 2.9/13.6 GB, GPU peak 0.1 GB
+    3401/3401 forecasts, 1s this session, ETA 0s | RAM 2.9/13.6 GB, GPU peak 0.1 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD003/val__Timestral-5M+ew10.npz (2s)
+  test: 100 units, 15896 scored readouts, horizon 128 steps
+  CMAPSS-FD003 / test / drift30
+    256/15896 forecasts, 0s this session, ETA 3s | RAM 3.0/13.6 GB, GPU peak 0.0 GB
+    5376/15896 forecasts, 1s this session, ETA 2s | RAM 3.0/13.6 GB, GPU peak 0.0 GB
+    10496/15896 forecasts, 2s this session, ETA 1s | RAM 3.0/13.6 GB, GPU peak 0.0 GB
+    15616/15896 forecasts, 3s this session, ETA 0s | RAM 3.0/13.6 GB, GPU peak 0.0 GB
+    15896/15896 forecasts, 3s this session, ETA 0s | RAM 3.0/13.6 GB, GPU peak 0.0 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD003/test__drift30+ew10.npz (9s)
+  CMAPSS-FD003 / test / timestral:mistralai/Timestral-5M
+    256/15896 forecasts, 0s this session, ETA 5s | RAM 3.1/13.6 GB, GPU peak 0.1 GB
+    5376/15896 forecasts, 1s this session, ETA 2s | RAM 3.1/13.6 GB, GPU peak 0.1 GB
+    10496/15896 forecasts, 2s this session, ETA 1s | RAM 3.1/13.6 GB, GPU peak 0.1 GB
+    15616/15896 forecasts, 3s this session, ETA 0s | RAM 3.1/13.6 GB, GPU peak 0.1 GB
+    15896/15896 forecasts, 3s this session, ETA 0s | RAM 3.1/13.6 GB, GPU peak 0.1 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD003/test__Timestral-5M+ew10.npz (9s)
+CMAPSS-FD004: units train/val/test 212/37/248, readouts 51742/9507/41214, features 14, cap 125.0, grid dt 1.0
+  health index: ridge alpha 0.1, val RMSE 0.186, failure threshold 0.172 (EWMA span 10; unsmoothed 0.104)
+  val: 37 units, 9248 scored readouts, horizon 128 steps
+  CMAPSS-FD004 / val / drift30
+    256/9248 forecasts, 0s this session, ETA 3s | RAM 3.0/13.6 GB, GPU peak 0.0 GB
+    5376/9248 forecasts, 1s this session, ETA 1s | RAM 3.0/13.6 GB, GPU peak 0.0 GB
+    9248/9248 forecasts, 3s this session, ETA 0s | RAM 3.0/13.6 GB, GPU peak 0.0 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD004/val__drift30+ew10.npz (5s)
+  CMAPSS-FD004 / val / timestral:mistralai/Timestral-5M
+    256/9248 forecasts, 0s this session, ETA 3s | RAM 3.0/13.6 GB, GPU peak 0.1 GB
+    5376/9248 forecasts, 1s this session, ETA 1s | RAM 3.0/13.6 GB, GPU peak 0.1 GB
+    9248/9248 forecasts, 2s this session, ETA 0s | RAM 2.9/13.6 GB, GPU peak 0.1 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD004/val__Timestral-5M+ew10.npz (5s)
+  test: 248 units, 39478 scored readouts, horizon 128 steps
+  CMAPSS-FD004 / test / drift30
+    256/39478 forecasts, 0s this session, ETA 13s | RAM 3.2/13.6 GB, GPU peak 0.0 GB
+    5376/39478 forecasts, 1s this session, ETA 6s | RAM 3.2/13.6 GB, GPU peak 0.0 GB
+    10496/39478 forecasts, 2s this session, ETA 6s | RAM 3.2/13.6 GB, GPU peak 0.0 GB
+    15616/39478 forecasts, 4s this session, ETA 6s | RAM 3.2/13.6 GB, GPU peak 0.0 GB
+    20736/39478 forecasts, 5s this session, ETA 5s | RAM 3.2/13.6 GB, GPU peak 0.0 GB
+    25856/39478 forecasts, 7s this session, ETA 4s | RAM 3.2/13.6 GB, GPU peak 0.0 GB
+    30976/39478 forecasts, 8s this session, ETA 2s | RAM 3.2/13.6 GB, GPU peak 0.0 GB
+    36096/39478 forecasts, 9s this session, ETA 1s | RAM 3.2/13.6 GB, GPU peak 0.0 GB
+    39478/39478 forecasts, 9s this session, ETA 0s | RAM 3.2/13.6 GB, GPU peak 0.0 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD004/test__drift30+ew10.npz (22s)
+  CMAPSS-FD004 / test / timestral:mistralai/Timestral-5M
+    256/39478 forecasts, 0s this session, ETA 17s | RAM 3.4/13.6 GB, GPU peak 0.1 GB
+    5376/39478 forecasts, 1s this session, ETA 6s | RAM 3.4/13.6 GB, GPU peak 0.1 GB
+    10496/39478 forecasts, 2s this session, ETA 5s | RAM 3.4/13.6 GB, GPU peak 0.1 GB
+    15616/39478 forecasts, 3s this session, ETA 4s | RAM 3.4/13.6 GB, GPU peak 0.1 GB
+    20736/39478 forecasts, 4s this session, ETA 3s | RAM 3.4/13.6 GB, GPU peak 0.1 GB
+    25856/39478 forecasts, 5s this session, ETA 2s | RAM 3.4/13.6 GB, GPU peak 0.1 GB
+    30976/39478 forecasts, 6s this session, ETA 2s | RAM 3.4/13.6 GB, GPU peak 0.1 GB
+    36096/39478 forecasts, 7s this session, ETA 1s | RAM 3.4/13.6 GB, GPU peak 0.1 GB
+    39478/39478 forecasts, 8s this session, ETA 0s | RAM 3.4/13.6 GB, GPU peak 0.1 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD004/test__Timestral-5M+ew10.npz (22s)
+PHM08: units train/val/test 143/32/43, readouts 30105/6447/9366, features 14, cap 125.0, grid dt 1.0
+  health index: ridge alpha 1000, val RMSE 0.184, failure threshold 0.102 (EWMA span 10; unsmoothed 0.028)
+  val: 32 units, 6223 scored readouts, horizon 128 steps
+  PHM08 / val / drift30
+    256/6223 forecasts, 0s this session, ETA 2s | RAM 3.1/13.6 GB, GPU peak 0.0 GB
+    5376/6223 forecasts, 2s this session, ETA 0s | RAM 3.1/13.6 GB, GPU peak 0.0 GB
+    6223/6223 forecasts, 2s this session, ETA 0s | RAM 3.1/13.6 GB, GPU peak 0.0 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/PHM08/val__drift30+ew10.npz (4s)
+  PHM08 / val / timestral:mistralai/Timestral-5M
+    256/6223 forecasts, 0s this session, ETA 2s | RAM 2.9/13.6 GB, GPU peak 0.1 GB
+    5376/6223 forecasts, 1s this session, ETA 0s | RAM 2.9/13.6 GB, GPU peak 0.1 GB
+    6223/6223 forecasts, 1s this session, ETA 0s | RAM 2.9/13.6 GB, GPU peak 0.1 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/PHM08/val__Timestral-5M+ew10.npz (4s)
+  test: 43 units, 9065 scored readouts, horizon 128 steps
+  PHM08 / test / drift30
+    256/9065 forecasts, 0s this session, ETA 2s | RAM 3.0/13.6 GB, GPU peak 0.0 GB
+    5376/9065 forecasts, 1s this session, ETA 1s | RAM 3.0/13.6 GB, GPU peak 0.0 GB
+    9065/9065 forecasts, 2s this session, ETA 0s | RAM 3.0/13.6 GB, GPU peak 0.0 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/PHM08/test__drift30+ew10.npz (4s)
+  PHM08 / test / timestral:mistralai/Timestral-5M
+    256/9065 forecasts, 0s this session, ETA 3s | RAM 3.0/13.6 GB, GPU peak 0.1 GB
+    5376/9065 forecasts, 1s this session, ETA 1s | RAM 3.0/13.6 GB, GPU peak 0.1 GB
+    9065/9065 forecasts, 2s this session, ETA 0s | RAM 3.0/13.6 GB, GPU peak 0.1 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/PHM08/test__Timestral-5M+ew10.npz (6s)
+SCANIA: units train/val/test 1478/340/454, readouts 68315/16613/20924, features 105, cap 100.0, grid dt 1.0
+  health index: ridge alpha 1000, val RMSE 0.274, failure threshold 0.607 (EWMA span 10; unsmoothed 0.580)
+  val: 340 units, 14233 scored readouts, horizon 128 steps
+  SCANIA / val / drift30
+    256/14233 forecasts, 0s this session, ETA 5s | RAM 3.1/13.6 GB, GPU peak 0.0 GB
+    5376/14233 forecasts, 1s this session, ETA 2s | RAM 3.2/13.6 GB, GPU peak 0.0 GB
+    10496/14233 forecasts, 2s this session, ETA 1s | RAM 3.2/13.6 GB, GPU peak 0.0 GB
+    14233/14233 forecasts, 3s this session, ETA 0s | RAM 3.2/13.6 GB, GPU peak 0.0 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/SCANIA/val__drift30+ew10.npz (6s)
+  SCANIA / val / timestral:mistralai/Timestral-5M
+    256/14233 forecasts, 0s this session, ETA 4s | RAM 3.2/13.6 GB, GPU peak 0.1 GB
+    5376/14233 forecasts, 1s this session, ETA 2s | RAM 3.2/13.6 GB, GPU peak 0.1 GB
+    10496/14233 forecasts, 2s this session, ETA 1s | RAM 3.2/13.6 GB, GPU peak 0.1 GB
+    14233/14233 forecasts, 3s this session, ETA 0s | RAM 3.2/13.6 GB, GPU peak 0.1 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/SCANIA/val__Timestral-5M+ew10.npz (7s)
+  test: 454 units, 17750 scored readouts, horizon 128 steps
+  SCANIA / test / drift30
+    256/17750 forecasts, 0s this session, ETA 6s | RAM 3.2/13.6 GB, GPU peak 0.0 GB
+    5376/17750 forecasts, 1s this session, ETA 3s | RAM 3.2/13.6 GB, GPU peak 0.0 GB
+    10496/17750 forecasts, 3s this session, ETA 2s | RAM 3.2/13.6 GB, GPU peak 0.0 GB
+    15616/17750 forecasts, 4s this session, ETA 1s | RAM 3.2/13.6 GB, GPU peak 0.0 GB
+    17750/17750 forecasts, 4s this session, ETA 0s | RAM 3.2/13.6 GB, GPU peak 0.0 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/SCANIA/test__drift30+ew10.npz (8s)
+  SCANIA / test / timestral:mistralai/Timestral-5M
+    256/17750 forecasts, 0s this session, ETA 6s | RAM 3.2/13.6 GB, GPU peak 0.1 GB
+    5376/17750 forecasts, 1s this session, ETA 2s | RAM 3.2/13.6 GB, GPU peak 0.1 GB
+    10496/17750 forecasts, 2s this session, ETA 1s | RAM 3.2/13.6 GB, GPU peak 0.1 GB
+    15616/17750 forecasts, 3s this session, ETA 0s | RAM 3.2/13.6 GB, GPU peak 0.1 GB
+    17750/17750 forecasts, 4s this session, ETA 0s | RAM 3.2/13.6 GB, GPU peak 0.1 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/SCANIA/test__Timestral-5M+ew10.npz (9s)
+done
+== 2026-12-03 15:48:26 run_zero_shot.py --out /content/drive/MyDrive/Timestral_Continuous/stage1c_5m --save_quantiles --smooth 10 --covariates --models timestral:mistralai/Timestral-5M
+CMAPSS-FD001: units train/val/test 85/15/100, readouts 17797/2834/13096, features 14, cap 125.0, grid dt 1.0
+  health index: ridge alpha 1000, val RMSE 0.180, failure threshold 0.088 (EWMA span 10; unsmoothed 0.006)
+  val: 15 units, 2729 scored readouts, horizon 128 steps
+  CMAPSS-FD001 / val / timestral:mistralai/Timestral-5M
+    256/2729 forecasts, 3s this session, ETA 28s | RAM 2.8/13.6 GB, GPU peak 1.9 GB
+    2729/2729 forecasts, 14s this session, ETA 0s | RAM 2.9/13.6 GB, GPU peak 3.8 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD001/val__Timestral-5M+cov+ew10.npz (17s)
+  test: 100 units, 12396 scored readouts, horizon 128 steps
+  CMAPSS-FD001 / test / timestral:mistralai/Timestral-5M
+    256/12396 forecasts, 1s this session, ETA 32s | RAM 2.9/13.6 GB, GPU peak 1.9 GB
+    5376/12396 forecasts, 16s this session, ETA 21s | RAM 3.0/13.6 GB, GPU peak 2.3 GB
+    10496/12396 forecasts, 38s this session, ETA 7s | RAM 3.0/13.6 GB, GPU peak 3.4 GB
+    12396/12396 forecasts, 48s this session, ETA 0s | RAM 2.9/13.6 GB, GPU peak 4.5 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD001/test__Timestral-5M+cov+ew10.npz (53s)
+CMAPSS-FD002: units train/val/test 221/39/259, readouts 45833/7926/33991, features 14, cap 125.0, grid dt 1.0
+  health index: ridge alpha 1000, val RMSE 0.176, failure threshold 0.095 (EWMA span 10; unsmoothed 0.018)
+  val: 39 units, 7653 scored readouts, horizon 128 steps
+  CMAPSS-FD002 / val / timestral:mistralai/Timestral-5M
+    256/7653 forecasts, 1s this session, ETA 20s | RAM 2.9/13.6 GB, GPU peak 1.9 GB
+    5376/7653 forecasts, 21s this session, ETA 9s | RAM 3.0/13.6 GB, GPU peak 3.4 GB
+    7653/7653 forecasts, 35s this session, ETA 0s | RAM 3.0/13.6 GB, GPU peak 4.6 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD002/val__Timestral-5M+cov+ew10.npz (38s)
+  test: 259 units, 32178 scored readouts, horizon 128 steps
+  CMAPSS-FD002 / test / timestral:mistralai/Timestral-5M
+    256/32178 forecasts, 1s this session, ETA 91s | RAM 3.1/13.6 GB, GPU peak 1.9 GB
+    5376/32178 forecasts, 14s this session, ETA 72s | RAM 3.1/13.6 GB, GPU peak 1.9 GB
+    10496/32178 forecasts, 31s this session, ETA 63s | RAM 3.1/13.6 GB, GPU peak 2.3 GB
+    15616/32178 forecasts, 49s this session, ETA 52s | RAM 3.1/13.6 GB, GPU peak 2.7 GB
+    20736/32178 forecasts, 70s this session, ETA 39s | RAM 3.1/13.6 GB, GPU peak 3.0 GB
+    25856/32178 forecasts, 95s this session, ETA 23s | RAM 3.1/13.6 GB, GPU peak 3.4 GB
+    30976/32178 forecasts, 124s this session, ETA 5s | RAM 3.1/13.6 GB, GPU peak 4.1 GB
+    32178/32178 forecasts, 133s this session, ETA 0s | RAM 3.1/13.6 GB, GPU peak 4.9 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD002/test__Timestral-5M+cov+ew10.npz (147s)
+CMAPSS-FD003: units train/val/test 85/15/100, readouts 21214/3506/16596, features 14, cap 125.0, grid dt 1.0
+  health index: ridge alpha 0.1, val RMSE 0.151, failure threshold 0.124 (EWMA span 10; unsmoothed 0.055)
+  val: 15 units, 3401 scored readouts, horizon 128 steps
+  CMAPSS-FD003 / val / timestral:mistralai/Timestral-5M
+    256/3401 forecasts, 1s this session, ETA 9s | RAM 3.0/13.6 GB, GPU peak 1.9 GB
+    3401/3401 forecasts, 18s this session, ETA 0s | RAM 3.1/13.6 GB, GPU peak 6.4 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD003/val__Timestral-5M+cov+ew10.npz (19s)
+  test: 100 units, 15896 scored readouts, horizon 128 steps
+  CMAPSS-FD003 / test / timestral:mistralai/Timestral-5M
+    256/15896 forecasts, 1s this session, ETA 44s | RAM 3.0/13.6 GB, GPU peak 1.9 GB
+    5376/15896 forecasts, 17s this session, ETA 32s | RAM 3.0/13.6 GB, GPU peak 2.3 GB
+    10496/15896 forecasts, 38s this session, ETA 20s | RAM 3.0/13.6 GB, GPU peak 3.0 GB
+    15616/15896 forecasts, 71s this session, ETA 1s | RAM 3.0/13.6 GB, GPU peak 5.6 GB
+    15896/15896 forecasts, 74s this session, ETA 0s | RAM 3.0/13.6 GB, GPU peak 7.1 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD003/test__Timestral-5M+cov+ew10.npz (80s)
+CMAPSS-FD004: units train/val/test 212/37/248, readouts 51742/9507/41214, features 14, cap 125.0, grid dt 1.0
+  health index: ridge alpha 0.1, val RMSE 0.186, failure threshold 0.172 (EWMA span 10; unsmoothed 0.104)
+  val: 37 units, 9248 scored readouts, horizon 128 steps
+  CMAPSS-FD004 / val / timestral:mistralai/Timestral-5M
+    256/9248 forecasts, 1s this session, ETA 25s | RAM 3.0/13.6 GB, GPU peak 1.9 GB
+    5376/9248 forecasts, 22s this session, ETA 16s | RAM 3.1/13.6 GB, GPU peak 3.4 GB
+    9248/9248 forecasts, 50s this session, ETA 0s | RAM 3.1/13.6 GB, GPU peak 7.1 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD004/val__Timestral-5M+cov+ew10.npz (53s)
+  test: 248 units, 39478 scored readouts, horizon 128 steps
+  CMAPSS-FD004 / test / timestral:mistralai/Timestral-5M
+    256/39478 forecasts, 1s this session, ETA 113s | RAM 3.2/13.6 GB, GPU peak 1.9 GB
+    5376/39478 forecasts, 15s this session, ETA 94s | RAM 3.2/13.6 GB, GPU peak 1.9 GB
+    10496/39478 forecasts, 32s this session, ETA 87s | RAM 3.2/13.6 GB, GPU peak 2.3 GB
+    15616/39478 forecasts, 50s this session, ETA 77s | RAM 3.2/13.6 GB, GPU peak 2.7 GB
+    20736/39478 forecasts, 73s this session, ETA 66s | RAM 3.2/13.6 GB, GPU peak 3.0 GB
+    25856/39478 forecasts, 97s this session, ETA 51s | RAM 3.2/13.6 GB, GPU peak 3.4 GB
+    30976/39478 forecasts, 126s this session, ETA 35s | RAM 3.2/13.6 GB, GPU peak 3.8 GB
+    36096/39478 forecasts, 159s this session, ETA 15s | RAM 3.2/13.6 GB, GPU peak 4.5 GB
+    39478/39478 forecasts, 188s this session, ETA 0s | RAM 3.2/13.6 GB, GPU peak 6.8 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/CMAPSS-FD004/test__Timestral-5M+cov+ew10.npz (205s)
+PHM08: units train/val/test 143/32/43, readouts 30105/6447/9366, features 14, cap 125.0, grid dt 1.0
+  health index: ridge alpha 1000, val RMSE 0.184, failure threshold 0.102 (EWMA span 10; unsmoothed 0.028)
+  val: 32 units, 6223 scored readouts, horizon 128 steps
+  PHM08 / val / timestral:mistralai/Timestral-5M
+    256/6223 forecasts, 1s this session, ETA 16s | RAM 3.2/13.6 GB, GPU peak 1.9 GB
+    5376/6223 forecasts, 23s this session, ETA 4s | RAM 3.1/13.6 GB, GPU peak 3.8 GB
+    6223/6223 forecasts, 29s this session, ETA 0s | RAM 3.2/13.6 GB, GPU peak 4.9 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/PHM08/val__Timestral-5M+cov+ew10.npz (32s)
+  test: 43 units, 9065 scored readouts, horizon 128 steps
+  PHM08 / test / timestral:mistralai/Timestral-5M
+    256/9065 forecasts, 1s this session, ETA 24s | RAM 3.0/13.6 GB, GPU peak 1.9 GB
+    5376/9065 forecasts, 21s this session, ETA 14s | RAM 3.0/13.6 GB, GPU peak 3.4 GB
+    9065/9065 forecasts, 44s this session, ETA 0s | RAM 3.0/13.6 GB, GPU peak 4.9 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/PHM08/test__Timestral-5M+cov+ew10.npz (47s)
+SCANIA: units train/val/test 1478/340/454, readouts 68315/16613/20924, features 105, cap 100.0, grid dt 1.0
+  health index: ridge alpha 1000, val RMSE 0.274, failure threshold 0.607 (EWMA span 10; unsmoothed 0.580)
+  val: 340 units, 14233 scored readouts, horizon 128 steps
+  SCANIA / val / timestral:mistralai/Timestral-5M
+    256/14233 forecasts, 1s this session, ETA 41s | RAM 3.2/13.6 GB, GPU peak 1.9 GB
+    5376/14233 forecasts, 20s this session, ETA 33s | RAM 3.2/13.6 GB, GPU peak 3.0 GB
+    10496/14233 forecasts, 47s this session, ETA 17s | RAM 3.2/13.6 GB, GPU peak 3.8 GB
+    14233/14233 forecasts, 75s this session, ETA 0s | RAM 3.2/13.6 GB, GPU peak 6.0 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/SCANIA/val__Timestral-5M+cov+ew10.npz (79s)
+  test: 454 units, 17750 scored readouts, horizon 128 steps
+  SCANIA / test / timestral:mistralai/Timestral-5M
+    256/17750 forecasts, 1s this session, ETA 48s | RAM 3.2/13.6 GB, GPU peak 1.9 GB
+    5376/17750 forecasts, 19s this session, ETA 44s | RAM 3.2/13.6 GB, GPU peak 2.7 GB
+    10496/17750 forecasts, 44s this session, ETA 30s | RAM 3.2/13.6 GB, GPU peak 3.4 GB
+    15616/17750 forecasts, 75s this session, ETA 10s | RAM 3.2/13.6 GB, GPU peak 4.5 GB
+    17750/17750 forecasts, 92s this session, ETA 0s | RAM 3.2/13.6 GB, GPU peak 5.6 GB
+  saved /content/drive/MyDrive/Timestral_Continuous/stage1c_5m/SCANIA/test__Timestral-5M+cov+ew10.npz (97s)
+done
