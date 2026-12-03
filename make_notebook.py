@@ -35,6 +35,15 @@ def find_crb():
                 return c
     return ""
 CRB = find_crb()
+
+# Optional: results finished in another account. Upload stage1_zero_shot_carryover.zip to BASE; finished files are
+# then skipped and an interrupted run resumes from its checkpoint. Files already in RES are never overwritten.
+carry = f"{BASE}/stage1_zero_shot_carryover.zip"
+if os.path.exists(carry):
+    with zipfile.ZipFile(carry) as zf:
+        new = [n for n in zf.namelist() if not os.path.exists(f"{RES}/{n}")]
+        zf.extractall(RES, members=new)
+    print(f"carried over {len(new)} result files into {RES}")
 print("results ->", RES)
 print("paper-1 predictions:", CRB or "not found (comparison with supervised models will be skipped)")"""),
     ("md", "## 2. Code and packages"),
