@@ -31,7 +31,7 @@ THETA = 30
 
 def load(path):
     z = np.load(path)
-    d = {k: z[k] for k in z.files}
+    d = {k: z[k] for k in z.files if k not in ("Q", "levels", "threshold")}   # quantiles: only calibrate.py needs them
     d["F"] = d["F"].astype(np.float32)
     d["dt"], d["cap"] = float(d["dt"]), float(d["cap"])
     return d
@@ -167,7 +167,8 @@ def main():
     rows = []
     for ddir in sorted(glob.glob(os.path.join(a.results, "*"))):
         name = os.path.basename(ddir)
-        tests = sorted(glob.glob(os.path.join(ddir, "test__*.npz")))
+        tests = sorted(t for t in glob.glob(os.path.join(ddir, "test__*.npz"))
+                       if not t.endswith((".partial.npz", ".tmp.npz")))            # unfinished runs are not scored
         if not tests:
             continue
         data = {os.path.basename(tp)[len("test__"):-4]: load(tp) for tp in tests}

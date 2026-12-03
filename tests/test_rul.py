@@ -58,3 +58,27 @@ def test_irregular_grid_step():
     path = 1.0 - np.arange(1, 129) / 25.0                 # crosses at step 25 -> 50 time units with dt = 2
     F = failure_cdf(_det(path), L, 0.0, 2.0, 100.0)
     assert rul_quantile(F, 0.5, 2.0, 100.0)[0] == 50.0
+
+
+def test_ewma_is_causal_and_smooth():
+    from tcl.health import ewma
+    h = np.array([1.0, 1.0, 0.0, 0.0, 0.0], np.float32)
+    s = ewma(h, 3)
+    assert s[0] == 1.0 and s[1] == 1.0                    # unaffected by later readouts
+    assert 0.0 < s[2] < 1.0 and np.all(np.diff(s[1:]) <= 0)
+    assert np.array_equal(ewma(h, 0), h)
+
+
+def test_pit_recalibration_is_monotone_and_keeps_the_cap():
+    import calibrate as C
+    rng = np.random.default_rng(0)
+    K, n = 50, 400
+    g = np.arange(1, K + 1, dtype=float)
+    y = rng.uniform(0, 40, n)
+    F = np.clip((g[None, :] - y[:, None] + 15) / 10, 0, 1)   # a biased CDF: says failure ~15 steps too early
+    F[:, -1] = 1.0
+    d = {"y": y, "dt": 1.0, "cap": float(K)}
+    R = C.fit_pit_map(F, d)
+    Fn = C.apply_pit_map(F, R)
+    assert np.all(np.diff(Fn, axis=1) >= -1e-7) and np.all(Fn[:, -1] == 1.0)
+    assert C.mean_crps(Fn, d) < C.mean_crps(F, d)

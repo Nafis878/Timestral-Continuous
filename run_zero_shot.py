@@ -26,10 +26,13 @@ from tcl.forecasters import load_forecaster
 from tcl.health import fit_health_index
 from tcl.rul import failure_cdf, grid
 
+CHUNK = 4096                                            # rows per failure-CDF chunk (keeps float64 copies small)
 
-def label(spec, cov):
+
+def label(spec, cov, smooth=0):
     s = spec.replace("timestral:mistralai/", "").replace("timestral:", "").replace("/", "_")
-    return s + ("+cov" if cov and spec.startswith("timestral") else "")
+    s += "+cov" if cov and spec.startswith("timestral") else ""
+    return s + (f"+ew{smooth}" if smooth and smooth > 1 and spec != "hi-direct" else "")
 
 
 def unit_grid(u, hi_vals, dt, regular):
@@ -47,7 +50,7 @@ def unit_grid(u, hi_vals, dt, regular):
 def build_points(units, hi, dt, regular, min_ctx, max_ctx, stride, cov_idx):
     pts = []
     for u in units:
-        h = hi(u.X)
+        h = hi.series(u.X)
         g, s = unit_grid(u, h, dt, regular)
         covs = None
         if cov_idx is not None:
@@ -122,7 +125,7 @@ def run_forecaster(f, pts, H, batch, log, to_cdf=None, ckpt=None, ckpt_every=120
     if ckpt and os.path.exists(ckpt):
         z = np.load(ckpt)
         if len(z["done"]) == len(pts):
-            out, done_mask = z["out"].astype(np.float32), z["done"].astype(bool)
+            out, done_mask = z["out"].astype(np.float16), z["done"].astype(bool)
             log(f"    resuming: {int(done_mask.sum())}/{len(pts)} forecasts already saved in {ckpt}")
     t0, last_save, new = time.time(), time.time(), 0
     state = {"chunk": batch}
@@ -142,14 +145,14 @@ def run_forecaster(f, pts, H, batch, log, to_cdf=None, ckpt=None, ckpt_every=120
         q = forecast_safe(f, ctx, H, cov, log, state)
         r = to_cdf(q) if to_cdf is not None else q
         if out is None:
-            out = np.zeros((len(pts),) + r.shape[1:], np.float32)
+            out = np.zeros((len(pts),) + r.shape[1:], np.float16)   # CDFs / quantiles are stored in float16
         out[ids] = r
         done_mask[ids] = True
         new += len(ids)
         total = int(done_mask.sum())
         if ckpt and (time.time() - last_save > ckpt_every):
             tmp = ckpt + ".tmp.npz"
-            np.savez(tmp, out=out.astype(np.float16) if to_cdf is not None else out, done=done_mask)
+            np.savez(tmp, out=out, done=done_mask)
             os.replace(tmp, ckpt)
             last_save = time.time()
         if nb % 20 == 0 or total == len(pts):
@@ -175,6 +178,9 @@ def main():
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--overwrite", action="store_true")
     ap.add_argument("--ckpt_every", type=float, default=60.0, help="seconds between in-run checkpoints")
+    ap.add_argument("--smooth", type=int, default=0, help="causal EWMA span (readouts) applied to HI before forecasting")
+    ap.add_argument("--save_quantiles", action="store_true",
+                    help="also store the HI quantile forecasts (needed by calibrate.py to re-choose the threshold)")
     a = ap.parse_args()
 
     os.makedirs(a.out, exist_ok=True)
@@ -189,17 +195,21 @@ def main():
     forecasters, failed = {}, []
     for name in a.datasets:
         ds = D.load(name)
-        hi = fit_health_index(ds)
+        hi = fit_health_index(ds, smooth=a.smooth)
         log(ds.summary())
-        log(f"  health index: ridge alpha {hi.alpha:g}, val RMSE {hi.val_rmse:.3f}, failure threshold {hi.threshold:.3f}")
+        log(f"  health index: ridge alpha {hi.alpha:g}, val RMSE {hi.val_rmse:.3f}, failure threshold {hi.threshold:.3f}"
+            + (f" (EWMA span {a.smooth}; unsmoothed {hi.threshold_raw:.3f})" if a.smooth > 1 else ""))
         H = int(32 * np.ceil((np.ceil(ds.cap / ds.dt) + 1) / 32))
         cov_idx = hi.top_features(min(a.n_cov, len(ds.features))) if a.covariates else None
         ddir = os.path.join(a.out, name)
         os.makedirs(ddir, exist_ok=True)
-        json.dump({"threshold": hi.threshold, "alpha": hi.alpha, "val_rmse": hi.val_rmse, "cap": ds.cap,
+        json.dump({"threshold": hi.threshold, "threshold_raw": hi.threshold_raw, "smooth": a.smooth,
+                   "alpha": hi.alpha, "val_rmse": hi.val_rmse, "cap": ds.cap,
                    "dt": ds.dt, "horizon": H, "features": list(map(str, ds.features)),
                    "cov_features": None if cov_idx is None else [str(ds.features[i]) for i in cov_idx]},
-                  open(os.path.join(ddir, "health_index.json"), "w"), indent=1)
+                  open(os.path.join(ddir, f"health_index{f'_ew{a.smooth}' if a.smooth > 1 else ''}.json"), "w"),
+                  indent=1)
+        K = int(np.ceil(ds.cap / ds.dt - 1e-9))
         for split in a.splits:
             units = getattr(ds, split)
             if a.max_units:
@@ -208,12 +218,15 @@ def main():
                                cov_idx if a.covariates else None)
             log(f"  {split}: {len(units)} units, {len(pts)} scored readouts, horizon {H} steps")
             for spec in a.models:
-                path = os.path.join(ddir, f"{split}__{label(spec, a.covariates)}.npz")
+                if spec == "hi-direct" and a.smooth > 1:
+                    continue                                # the regression ablation does not use the HI series
+                path = os.path.join(ddir, f"{split}__{label(spec, a.covariates, a.smooth)}.npz")
                 if os.path.exists(path) and not a.overwrite:
                     log(f"  [skip] {path} exists")
                     continue
                 t0 = time.time()
                 log(f"  {name} / {split} / {spec}")
+                Qs, levels = None, None
                 if spec == "hi-direct":
                     r = hi.direct_rul(np.stack([p["X"] for p in pts]))
                     F = (grid(ds.dt, ds.cap)[None, :] >= r[:, None] - 1e-9).astype(np.float32)
@@ -229,18 +242,27 @@ def main():
                         continue
                     f = forecasters[spec]
                     ckpt = path[:-4] + ".partial.npz"
-                    F = run_forecaster(f, pts, H, a.batch, log,
-                                       to_cdf=lambda q, f=f: failure_cdf(q, f.levels, hi.threshold, ds.dt, ds.cap),
-                                       ckpt=ckpt, ckpt_every=a.ckpt_every)
+                    if a.save_quantiles:                    # keep the quantiles on the RUL grid, CDF afterwards
+                        Qs = run_forecaster(f, pts, H, a.batch, log, to_cdf=lambda q: q[:, :K],
+                                            ckpt=ckpt, ckpt_every=a.ckpt_every)
+                        levels = np.asarray(f.levels, np.float32)
+                        F = np.concatenate([failure_cdf(Qs[i:i + CHUNK].astype(np.float32), f.levels, hi.threshold,
+                                                        ds.dt, ds.cap) for i in range(0, len(Qs), CHUNK)])
+                    else:
+                        F = run_forecaster(f, pts, H, a.batch, log,
+                                           to_cdf=lambda q, f=f: failure_cdf(q, f.levels, hi.threshold, ds.dt, ds.cap),
+                                           ckpt=ckpt, ckpt_every=a.ckpt_every)
                 cols = {k: np.array([p[k] for p in pts]) for k in ("uid", "idx", "time", "y", "y_raw", "hi_now",
                                                                      "to_failure")}
                 tmp = path[:-4] + ".tmp.npz"
-                np.savez_compressed(tmp, F=F.astype(np.float16), dt=ds.dt, cap=ds.cap, **cols)
+                extra = {} if Qs is None else {"Q": Qs.astype(np.float16), "levels": levels,
+                                               "threshold": np.float32(hi.threshold)}
+                np.savez_compressed(tmp, F=F.astype(np.float16), dt=ds.dt, cap=ds.cap, **cols, **extra)
                 os.replace(tmp, path)                       # a finished file is never half-written
                 if os.path.exists(path[:-4] + ".partial.npz"):
                     os.remove(path[:-4] + ".partial.npz")
                 log(f"  saved {path} ({time.time() - t0:.0f}s)")
-                del F
+                del F, Qs
                 _free_gpu()
             del pts
             gc.collect()

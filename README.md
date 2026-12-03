@@ -36,6 +36,12 @@ supervised models on exactly the same test readouts.
    - Risk alarm while P(RUL ≤ 30) ≥ p*, with p* chosen on validation units by maintenance cost.
    - Cost per unit observed to failure: 1 + wasted share of life for a preventive action, `ratio` (default 10) for an unplanned failure.
 
+5. **Calibration on validation units** (`calibrate.py`; Timestral itself stays zero-shot).
+   - `@thr`: the failure threshold is re-chosen to minimise the validation CRPS of the RUL (needs `--save_quantiles`).
+   - `@pit`: the RUL CDF is recalibrated through the empirical CDF of the validation PIT values.
+   - `@thr+pit`: both.
+   - `--smooth S` smooths the HI causally (EWMA over S readouts) before forecasting, so the trend is easier to see.
+
 **Baselines:**
 - `drift30`: linear HI extrapolation;
 - `naive`;
@@ -87,6 +93,7 @@ python analyze.py --results results/zero_shot --crb_dirs /path/to/CRB_v2/results
 | `tcl/rul.py` | first-passage failure CDF, RUL quantiles and mean, CRPS, PIT, risk |
 | `tcl/metrics.py` | Skill@h and alarm metrics (benchmark definitions), risk alarms, costs |
 | `run_zero_shot.py` | Stage 1 runner: every readout of the validation and test units → `<data set>/<split>__<model>.npz` |
+| `calibrate.py` | threshold and PIT calibration on validation units, written as extra `@variant` results |
 | `analyze.py` | metric tables, p* chosen on validation, matching to the benchmark's supervised predictions |
 | `smoke_test.py`, `tests/` | synthetic end-to-end test; unit tests of the first-passage maths |
 

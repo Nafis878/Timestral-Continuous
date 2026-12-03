@@ -2,7 +2,7 @@
 import json
 
 CELLS = [
-    ("md", "# Timestral-Continuous on a Colab T4\nRuntime → Change runtime type → **T4 GPU**, then run the cells in "
+    ("md", "# Timestral-Continuous on a Colab T4 (Stage 1c: Timestral-5M, calibrated on validation units)\nRuntime → Change runtime type → **T4 GPU**, then run the cells in "
            "order. Works from any Google account: code, data and weights are public. Everything is saved in Google Drive under `MyDrive/Timestral_Continuous/<RUN_NAME>`. After a "
            "disconnect, run all cells again: finished runs are skipped and an interrupted run resumes from its last "
            "checkpoint (saved every minute). Change `RUN_NAME` only to start a completely new run."),
@@ -11,7 +11,7 @@ CELLS = [
 import os, glob, zipfile
 drive.mount("/content/drive")
 BASE = "/content/drive/MyDrive/Timestral_Continuous"   # created in whichever Google account is mounted
-RUN_NAME = "stage1_zero_shot"                         # keep it to resume; change it for a fresh run
+RUN_NAME = "stage1c_5m"                               # keep it to resume; change it for a fresh run
 RES = f"{BASE}/{RUN_NAME}"
 os.environ["TC_DATA"] = f"{BASE}/data"                  # raw data, downloaded once from the pinned public files
 os.environ["TC_WEIGHTS"] = "/content/timestral_weights"  # weights on the local disk, NOT on Drive (public, no login)
@@ -36,14 +36,6 @@ def find_crb():
     return ""
 CRB = find_crb()
 
-# Optional: results finished in another account. Upload stage1_zero_shot_carryover.zip to BASE; finished files are
-# then skipped and an interrupted run resumes from its checkpoint. Files already in RES are never overwritten.
-carry = f"{BASE}/stage1_zero_shot_carryover.zip"
-if os.path.exists(carry):
-    with zipfile.ZipFile(carry) as zf:
-        new = [n for n in zf.namelist() if not os.path.exists(f"{RES}/{n}")]
-        zf.extractall(RES, members=new)
-    print(f"carried over {len(new)} result files into {RES}")
 print("results ->", RES)
 print("paper-1 predictions:", CRB or "not found (comparison with supervised models will be skipped)")"""),
     ("md", "## 2. Code and packages"),
@@ -64,22 +56,24 @@ print("GPU:", torch.cuda.get_device_name(0))
 !python smoke_test.py --timestral --device cuda"""),
     ("md", "## 4. Data (downloaded once into Drive from the pinned public files, about 1.3 GB, 3–10 min)"),
     ("code", """!python download_data.py"""),
-    ("md", "## 5. Stage 1a: baselines and Timestral-5M (with and without covariates)"),
-    ("code", """!python run_zero_shot.py --out "{RES}" --models drift30 hi-direct naive timestral:mistralai/Timestral-5M
-!python run_zero_shot.py --out "{RES}" --covariates --models timestral:mistralai/Timestral-5M"""),
-    ("md", "## 6. Stage 1b: Timestral-28M and -209M" + chr(10) + "209M with covariates is the heaviest run (9 series per readout). "
-           "It runs one data set per process, so all memory is released between data sets, with smaller batches."),
-    ("code", """os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"   # less GPU memory fragmentation
-!python run_zero_shot.py --out "{RES}" --models timestral:mistralai/Timestral-28M timestral:mistralai/Timestral-209M
-for ds in ["CMAPSS-FD001", "CMAPSS-FD002", "CMAPSS-FD003", "CMAPSS-FD004", "PHM08", "SCANIA"]:
-    !python run_zero_shot.py --out "{RES}" --covariates --batch 64 --datasets {ds} --models timestral:mistralai/Timestral-209M"""),
-    ("md", "## 7. Analysis and download"),
-    ("code", """crb_arg = f'"{CRB}"' if CRB else ""
+    ("md", "## 5. Stage 1c runs (about 30-60 min; mostly the CPU baselines and saving to Drive)\n"
+           "Timestral-5M and the baselines, with the HI quantile forecasts saved (needed to re-choose the failure "
+           "threshold on validation units), on the raw HI and on a causally smoothed HI (EWMA, span 10 readouts)."),
+    ("code", """os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
+M5 = "timestral:mistralai/Timestral-5M"
+!python run_zero_shot.py --out "{RES}" --save_quantiles --models drift30 hi-direct naive {M5}
+!python run_zero_shot.py --out "{RES}" --save_quantiles --covariates --models {M5}
+!python run_zero_shot.py --out "{RES}" --save_quantiles --smooth 10 --models drift30 {M5}
+!python run_zero_shot.py --out "{RES}" --save_quantiles --smooth 10 --covariates --models {M5}"""),
+    ("md", "## 6. Calibration on validation units, analysis and download"),
+    ("code", """!python calibrate.py --results "{RES}"
+crb_arg = f'"{CRB}"' if CRB else ""
 !python analyze.py --results "{RES}" --out "{RES}/analysis" --crb_dirs {crb_arg}
 import shutil
 from google.colab import files
-shutil.copy(f"{RES}/run.log", f"{RES}/analysis/run.log")
-z = shutil.make_archive("/content/tc_stage1_analysis", "zip", f"{RES}/analysis")
+for f in ("run.log", "calibration.json"):
+    shutil.copy(f"{RES}/{f}", f"{RES}/analysis/{f}")
+z = shutil.make_archive("/content/tc_stage1c_analysis", "zip", f"{RES}/analysis")
 files.download(z)"""),
 ]
 
