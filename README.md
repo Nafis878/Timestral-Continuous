@@ -91,18 +91,29 @@ python analyze.py --results results/zero_shot --crb_dirs /path/to/CRB_v2/results
 | `tcl/health.py` | health index, ridge strength, failure threshold |
 | `tcl/forecasters.py` | Timestral wrapper (optional covariates), drift and naive baselines |
 | `tcl/rul.py` | first-passage failure CDF, RUL quantiles and mean, CRPS, PIT, risk |
+| `tcl/supervised.py` | validation-residual distributions for point models (`@resid`) |
 | `tcl/metrics.py` | Skill@h and alarm metrics (benchmark definitions), risk alarms, costs |
 | `run_zero_shot.py` | Stage 1 runner: every readout of the validation and test units → `<data set>/<split>__<model>.npz` |
 | `calibrate.py` | threshold and PIT calibration on validation units, written as extra `@variant` results |
 | `fetch_crb.py` | copies the benchmark's supervised test predictions from a Drive folder shared by link |
 | `artifacts/` | stored supervised predictions (paper 1), Stage 1 outputs and result tables; see `artifacts/README.md` |
+| `alarm_policy.py` | alarm rules chosen on validation units; fixed rules for every model |
+| `crb_rerun.py` | benchmark models retrained with validation predictions saved |
+| `finetune.py`, `stage2.py` | Stage 2 fine-tuning and its driver |
 | `analyze.py` | metric tables, p* chosen on validation, matching to the benchmark's supervised predictions |
 | `smoke_test.py`, `tests/` | synthetic end-to-end test; unit tests of the first-passage maths |
 
-## Roadmap
+## Beyond Stage 1
 
-- **Stage 2:** few-unit fine-tuning, to find how many failed units Timestral needs to match supervised models.
-- **Stage 3:** N-CMAPSS at 1 Hz, where whole flights fit in Timestral's 32k-step context.
+- **Alarm rules** (`alarm_policy.py`, CPU): persistence, risk and quantile alarms chosen on validation units only,
+  scored with the benchmark's alarm metrics next to the supervised models under the same fixed rules.
+- **Calibrated supervised models** (`crb_rerun.py`, `tcl/supervised.py`): retrains benchmark models with the
+  benchmark's own code (pinned commit, read-only) and keeps their validation predictions; `analyze.py` then adds
+  `<model>@resid`, a predictive distribution from the model's validation residuals binned by predicted RUL.
+- **Stage 2** (`finetune.py`, `stage2.py`): fine-tunes Timestral-5M on the health-index series of N training units
+  (out-of-fold HI, pinball loss, the forecaster's own forward pass, early stopping on validation units) and
+  compares it with zero-shot Timestral and the supervised models for N = 5, 10, 20 and all units.
+- **Stage 3 (planned):** N-CMAPSS at 1 Hz, where whole flights fit in Timestral's 32k-step context.
 
 ## Licences
 

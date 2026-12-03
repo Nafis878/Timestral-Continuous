@@ -30,6 +30,9 @@ CHUNK = 4096                                            # rows per failure-CDF c
 
 
 def label(spec, cov, smooth=0):
+    if spec.startswith("timestral-ft:"):                 # the fine-tuned checkpoint's folder name
+        s = os.path.basename(spec.rstrip("/").split(":", 1)[1])
+        return s                                          # its name already says +cov / +ew
     s = spec.replace("timestral:mistralai/", "").replace("timestral:", "").replace("/", "_")
     s += "+cov" if cov and spec.startswith("timestral") else ""
     return s + (f"+ew{smooth}" if smooth and smooth > 1 and spec != "hi-direct" else "")
@@ -179,6 +182,9 @@ def main():
     ap.add_argument("--overwrite", action="store_true")
     ap.add_argument("--ckpt_every", type=float, default=60.0, help="seconds between in-run checkpoints")
     ap.add_argument("--smooth", type=int, default=0, help="causal EWMA span (readouts) applied to HI before forecasting")
+    ap.add_argument("--n_units", type=int, default=0,
+                    help="few-unit experiments: fit the health index on this many training units (0 = all)")
+    ap.add_argument("--unit_seed", type=int, default=0, help="which random subset of training units (with --n_units)")
     ap.add_argument("--save_quantiles", action="store_true",
                     help="also store the HI quantile forecasts (needed by calibrate.py to re-choose the threshold)")
     a = ap.parse_args()
@@ -194,7 +200,7 @@ def main():
     log(f"== {time.strftime('%Y-%m-%d %H:%M:%S')} {' '.join(sys.argv)}")
     forecasters, failed = {}, []
     for name in a.datasets:
-        ds = D.load(name)
+        ds = D.subset_train(D.load(name), a.n_units, a.unit_seed)
         hi = fit_health_index(ds, smooth=a.smooth)
         log(ds.summary())
         log(f"  health index: ridge alpha {hi.alpha:g}, val RMSE {hi.val_rmse:.3f}, failure threshold {hi.threshold:.3f}"
@@ -217,7 +223,7 @@ def main():
             pts = build_points(units, hi, ds.dt, ds.regular, a.min_ctx, a.max_ctx, a.stride,
                                cov_idx if a.covariates else None)
             log(f"  {split}: {len(units)} units, {len(pts)} scored readouts, horizon {H} steps")
-            for spec in a.models:
+            for spec in (m.replace("{dataset}", name) for m in a.models):   # {dataset}: per-data-set checkpoints
                 if spec == "hi-direct" and a.smooth > 1:
                     continue                                # the regression ablation does not use the HI series
                 path = os.path.join(ddir, f"{split}__{label(spec, a.covariates, a.smooth)}.npz")

@@ -2,6 +2,7 @@
 returns sorted quantiles (B, H, Q) of the target at `self.levels`.
 
   timestral:mistralai/Timestral-5M   Timestral (zero-shot), optionally with past covariates
+  timestral-ft:<folder>              a fine-tuned Timestral checkpoint (finetune.py)
   drift                              linear trend of the last `window` observed points, Gaussian residual band
   naive                              last observation, Gaussian band from the one-step changes
 """
@@ -60,7 +61,8 @@ class TimestralForecaster:
 
         if device == "cuda" and not torch.cuda.is_available():
             raise RuntimeError("CUDA requested but no GPU is visible (Colab: Runtime -> Change runtime type -> T4)")
-        self.f = TF.from_pretrained(local_weights(repo), device=device)
+        path = repo if os.path.isdir(repo) else local_weights(repo)   # a fine-tuned checkpoint folder, or a Hub repo
+        self.f = TF.from_pretrained(path, device=device)
         self.levels = tuple(self.f.quantile_levels)
         self.use_covariates = bool(use_covariates) and self.f.supports_covariates
         if use_covariates and not self.f.supports_covariates:
@@ -140,6 +142,6 @@ def load_forecaster(spec, device="cuda", use_covariates=False):
     if spec.startswith("drift"):
         return DriftForecaster(int(spec[5:] or 30))
     kind, _, arg = spec.partition(":")
-    if kind == "timestral":
+    if kind in ("timestral", "timestral-ft"):         # timestral-ft:<folder with config.json + model.safetensors>
         return TimestralForecaster(arg, device, use_covariates)
     raise ValueError(f"unknown forecaster {spec!r}")

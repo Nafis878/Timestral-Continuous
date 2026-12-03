@@ -243,6 +243,17 @@ def load_scania(cap=100.0, dt=1.0) -> Dataset:
     return ds
 
 
+def subset_train(ds: Dataset, n_units: int, seed: int = 0) -> Dataset:
+    """Keep `n_units` training units (0 or >= all: keep every unit), drawn reproducibly from `seed`. Validation and
+    test units are unchanged. Used for the few-unit experiments (health index, threshold and fine-tuning all see
+    only these units)."""
+    if not n_units or n_units >= len(ds.train):
+        return ds
+    rng = np.random.default_rng(1000 + seed)
+    keep = np.sort(rng.choice(len(ds.train), n_units, replace=False))
+    return Dataset(ds.name, ds.cap, ds.dt, ds.regular, ds.features, [ds.train[i] for i in keep], ds.val, ds.test)
+
+
 def load(name: str) -> Dataset:
     if name.startswith("CMAPSS-"):
         return load_cmapss(name.split("-")[1])

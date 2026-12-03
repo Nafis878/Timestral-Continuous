@@ -2,7 +2,7 @@
 import json
 
 CELLS = [
-    ("md", "# Timestral-Continuous on a Colab T4 (Stage 1c: Timestral-5M, calibrated on validation units)\nRuntime → Change runtime type → **T4 GPU**, then run the cells in "
+    ("md", "# Timestral-Continuous on a Colab T4 (Stage 1c, alarm rules, calibrated supervised models, Stage 2 fine-tuning)\nRuntime → Change runtime type → **T4 GPU**, then run the cells in "
            "order. Works from any Google account: code, data and weights are public. Everything is saved in Google Drive under `MyDrive/Timestral_Continuous/<RUN_NAME>`. After a "
            "disconnect, run all cells again: finished runs are skipped and an interrupted run resumes from its last "
            "checkpoint (saved every minute). Change `RUN_NAME` only to start a completely new run."),
@@ -85,7 +85,42 @@ import shutil
 from google.colab import files
 for f in ("run.log", "calibration.json"):
     shutil.copy(f"{RES}/{f}", f"{RES}/analysis/{f}")
-z = shutil.make_archive("/content/tc_stage1c_analysis", "zip", f"{RES}/analysis")
+z = shutil.make_archive("/content/tc_stage1c_vs_crb", "zip", f"{RES}/analysis")
+files.download(z)"""),
+    ("md", "## 8. (c) Alarm rules with fewer false alarms (CPU, about 10 min)\n"
+           "Rules chosen on validation units only (persistence, risk and quantile alarms), compared with the "
+           "supervised models under the same fixed rules. Uses the Stage 1c results above."),
+    ("code", """CRB_RERUN = f"{BASE}/crb_rerun"                     # filled by section 9; harmless if still empty
+!python alarm_policy.py --results "{RES}" --out "{RES}/alarms" --crb_dirs "{CRB_RERUN}" "{CRB}"
+z = shutil.make_archive("/content/tc_alarms", "zip", f"{RES}/alarms")
+files.download(z)"""),
+    ("md", "## 9. (a) Supervised models with validation-calibrated uncertainty (GPU, about 2-3 h)\n"
+           "Retrains benchmark models with the benchmark's own code (pinned commit, read-only) and saves their "
+           "validation predictions too, so each gets a predictive distribution from its validation residuals "
+           "(`<model>@resid`): the fair counterpart of Timestral `@pit`. Resumable."),
+    ("code", """!python crb_rerun.py --out "{CRB_RERUN}" --models TSMixer DAST LSTM HistGB --seeds 42 43 44
+!python analyze.py --results "{RES}" --out "{RES}/analysis_resid" --crb_dirs "{CRB_RERUN}" "{CRB}"
+!python alarm_policy.py --results "{RES}" --out "{RES}/alarms" --crb_dirs "{CRB_RERUN}" "{CRB}"
+for f in ("runs.jsonl",):
+    if os.path.exists(f"{CRB_RERUN}/{f}"):
+        shutil.copy(f"{CRB_RERUN}/{f}", f"{RES}/analysis_resid/crb_rerun_{f}")
+shutil.copytree(f"{RES}/alarms", f"{RES}/analysis_resid/alarms", dirs_exist_ok=True)
+z = shutil.make_archive("/content/tc_supervised_calibrated", "zip", f"{RES}/analysis_resid")
+files.download(z)"""),
+    ("md", "## 10. (b) Stage 2: fine-tuning Timestral-5M on N failed units (GPU, about 1 h per N)\n"
+           "For N = 5, 10, 20 and all training units: fine-tune on each data set, then compare the fine-tuned "
+           "model, zero-shot Timestral and the baselines (all on the same N-unit health index) with the supervised "
+           "models. Resumable; drop values from `--n_units` to save time."),
+    ("code", """S2 = f"{BASE}/stage2"
+!python stage2.py --root "{S2}" --n_units 5 10 20 0 --crb_dirs "{CRB_RERUN}" "{CRB}"
+os.makedirs("/content/tc_stage2", exist_ok=True)
+for f in ("stage2_summary.csv", "finetune_log.csv"):
+    if os.path.exists(f"{S2}/{f}"):
+        shutil.copy(f"{S2}/{f}", f"/content/tc_stage2/{f}")
+for d in sorted(glob.glob(f"{S2}/n*_u*")):
+    if os.path.isdir(f"{d}/analysis"):
+        shutil.copytree(f"{d}/analysis", f"/content/tc_stage2/{os.path.basename(d)}", dirs_exist_ok=True)
+z = shutil.make_archive("/content/tc_stage2", "zip", "/content/tc_stage2")
 files.download(z)"""),
 ]
 

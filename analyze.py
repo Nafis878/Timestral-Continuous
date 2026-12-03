@@ -21,6 +21,7 @@ import numpy as np
 import pandas as pd
 
 from tcl import metrics as M
+from tcl import supervised as S
 from tcl.rul import crps, grid, rul_quantile, risk_within
 
 CRB_NAME = {"CMAPSS-FD001": ("CMAPSS-FD001", "FD001"), "CMAPSS-FD002": ("CMAPSS-FD002", "FD002"),
@@ -190,16 +191,23 @@ def main():
             print(name, model, {k: round(v, 3) for k, v in r.items() if isinstance(v, float)}, flush=True)
         refm = subset(ref, mask)
         for model in a.crb_models:
-            per_seed = []
+            per_seed, per_seed_cal = [], []
             for f in sorted(runs.get(model, [])):
                 pred, agree = match_crb(refm, f)
                 if agree < 0.99:
                     print(f"[warn] {name} {model}: labels agree on only {agree:.1%} of points ({f})")
                 per_seed.append(summarize(refm, a.ratio, point=pred))
-            if per_seed:
-                mean = {k: float(np.nanmean([s[k] for s in per_seed])) for k in per_seed[0]}
-                rows.append({"dataset": name, "model": model, "family": f"supervised ({len(per_seed)} seeds)", **mean})
-                print(name, model, "supervised", round(mean["rmse"], 3), flush=True)
+                zv = S.load_val(f)                         # validation predictions saved by crb_rerun.py
+                if zv is not None:
+                    dval = S.val_bundle(zv, refm["dt"], refm["cap"])
+                    dcal = dict(refm, F=S.residual_cdf(zv["p"], zv["y"], pred, refm["dt"], refm["cap"]))
+                    per_seed_cal.append(summarize(dcal, a.ratio, choose_p_star(dval, a.ratio)))
+            for tag, ps, fam in ((model, per_seed, "supervised"), (f"{model}@resid", per_seed_cal,
+                                                                   "supervised, val-calibrated")):
+                if ps:
+                    mean = {k: float(np.nanmean([s[k] for s in ps])) for k in ps[0]}
+                    rows.append({"dataset": name, "model": tag, "family": f"{fam} ({len(ps)} seeds)", **mean})
+                    print(name, tag, fam, round(mean["rmse"], 3), round(mean["crps"], 3), flush=True)
     df = pd.DataFrame(rows)
     df.to_csv(os.path.join(a.out, "summary.csv"), index=False)
     cols = ["dataset", "model", "family", "rmse", "rmse_le30", "crps", "cov80", "skill1", "skill10",

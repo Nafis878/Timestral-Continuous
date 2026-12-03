@@ -61,6 +61,24 @@ def alarm_states(score, theta, hysteresis=False, above=False):
     return out
 
 
+def debounce(on, off, k_on=1, k_off=3):
+    """Latched alarm: switches on after `k_on` consecutive readouts with `on`, and off again only after `k_off`
+    consecutive readouts with `off` (`off` should imply not `on`). k_on=1, k_off=3 with on = RUL < theta and
+    off = RUL > theta + 5 is the benchmark's hysteresis rule."""
+    on, off = np.asarray(on, bool), np.asarray(off, bool)
+    out = np.zeros(len(on), bool)
+    state, run_on, run_off = False, 0, 0
+    for k in range(len(on)):
+        run_on = run_on + 1 if on[k] else 0
+        run_off = run_off + 1 if off[k] else 0
+        if not state and run_on >= k_on:
+            state, run_off = True, 0
+        elif state and run_off >= k_off:
+            state, run_on = False, 0
+        out[k] = state
+    return out
+
+
 def unit_alarm_metrics(y, a, theta):
     ev = np.flatnonzero(a & np.r_[True, ~a[:-1]])
     r = {"realarms": max(len(ev) - 1, 0), "false_alarms": int(np.sum(y[ev] > theta + MARGIN)),
