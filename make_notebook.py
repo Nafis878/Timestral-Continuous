@@ -65,13 +65,17 @@ M5 = "timestral:mistralai/Timestral-5M"
 !python run_zero_shot.py --out "{RES}" --save_quantiles --covariates --models {M5}
 !python run_zero_shot.py --out "{RES}" --save_quantiles --smooth 10 --models drift30 {M5}
 !python run_zero_shot.py --out "{RES}" --save_quantiles --smooth 10 --covariates --models {M5}"""),
-    ("md", "## 6. Supervised predictions of the benchmark (paper 1), copied from the folder shared by link (a few MB)\n"
-           "Asks once for Google sign-in (read-only). Files already copied are skipped."),
-    ("code", """from google.colab import auth
-auth.authenticate_user()
-CRB_FOLDER = "1sc8ZgBiPpHl6xrWHI25Y-7UCHl4DZI64"   # drive.google.com/drive/folders/<this id> (CRB_v2, shared by link)
-!python fetch_crb.py --folder {CRB_FOLDER} --out "{BASE}/CRB_v2"
-CRB = find_crb()
+    ("md", "## 6. Supervised predictions of the benchmark (paper 1)\n"
+           "Stored in this repository (`artifacts/crb_predictions`), so no Drive access is needed. Set "
+           "`FROM_DRIVE = True` only to copy a newer version from the shared CRB_v2 folder (asks for Google sign-in)."),
+    ("code", """FROM_DRIVE = False
+CRB = f"{W}/artifacts/crb_predictions"
+if FROM_DRIVE or not os.path.isdir(CRB):
+    from google.colab import auth
+    auth.authenticate_user()
+    CRB_FOLDER = "1sc8ZgBiPpHl6xrWHI25Y-7UCHl4DZI64"   # drive.google.com/drive/folders/<this id> (CRB_v2, shared by link)
+    !python fetch_crb.py --folder {CRB_FOLDER} --out "{BASE}/CRB_v2"
+    CRB = find_crb()
 print("paper-1 predictions:", CRB or "NOT FOUND")"""),
     ("md", "## 7. Calibration on validation units, analysis and download"),
     ("code", """!python calibrate.py --results "{RES}"

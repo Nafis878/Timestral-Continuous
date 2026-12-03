@@ -1,0 +1,110 @@
+{
+ "CMAPSS-FD001": {
+  "Timestral-5M+cov": {
+   "val_crps_raw": 19.007438310519287,
+   "val_crps_pit": 8.381333148539829
+  },
+  "Timestral-5M": {
+   "val_crps_raw": 17.881725072275184,
+   "val_crps_pit": 8.146980315337682
+  },
+  "drift30": {
+   "val_crps_raw": 20.193580799805765,
+   "val_crps_pit": 16.195175095110905
+  },
+  "naive": {
+   "val_crps_raw": 25.410507711553645,
+   "val_crps_pit": 9.413254377243392
+  }
+ },
+ "CMAPSS-FD002": {
+  "Timestral-5M+cov": {
+   "val_crps_raw": 17.80216943967747,
+   "val_crps_pit": 8.124367582849867
+  },
+  "Timestral-5M": {
+   "val_crps_raw": 16.656303000654887,
+   "val_crps_pit": 8.005269579710383
+  },
+  "drift30": {
+   "val_crps_raw": 16.646407166043158,
+   "val_crps_pit": 12.272692328877913
+  },
+  "naive": {
+   "val_crps_raw": 20.51034460948331,
+   "val_crps_pit": 11.303757814990613
+  }
+ },
+ "CMAPSS-FD003": {
+  "Timestral-5M+cov": {
+   "val_crps_raw": 15.223163259176511,
+   "val_crps_pit": 7.326809977205706
+  },
+  "Timestral-5M": {
+   "val_crps_raw": 14.660906231427202,
+   "val_crps_pit": 7.9235006680797335
+  },
+  "drift30": {
+   "val_crps_raw": 15.805328231920146,
+   "val_crps_pit": 11.555450376354258
+  },
+  "naive": {
+   "val_crps_raw": 18.890833315427646,
+   "val_crps_pit": 7.9898901797713995
+  }
+ },
+ "CMAPSS-FD004": {
+  "Timestral-5M+cov": {
+   "val_crps_raw": 13.766077505258002,
+   "val_crps_pit": 8.286119735123853
+  },
+  "Timestral-5M": {
+   "val_crps_raw": 13.361727083783725,
+   "val_crps_pit": 8.53445563134929
+  },
+  "drift30": {
+   "val_crps_raw": 13.129532743469161,
+   "val_crps_pit": 10.592413251509324
+  },
+  "naive": {
+   "val_crps_raw": 15.976034114773435,
+   "val_crps_pit": 10.447118217755149
+  }
+ },
+ "PHM08": {
+  "Timestral-5M+cov": {
+   "val_crps_raw": 18.865591672437475,
+   "val_crps_pit": 9.04228200917592
+  },
+  "Timestral-5M": {
+   "val_crps_raw": 17.824565725193413,
+   "val_crps_pit": 8.874232889454861
+  },
+  "drift30": {
+   "val_crps_raw": 16.81043012621016,
+   "val_crps_pit": 12.456581017575752
+  },
+  "naive": {
+   "val_crps_raw": 20.413627316242067,
+   "val_crps_pit": 11.960685923780568
+  }
+ },
+ "SCANIA": {
+  "Timestral-5M+cov": {
+   "val_crps_raw": 21.872427531534694,
+   "val_crps_pit": 19.779457159797797
+  },
+  "Timestral-5M": {
+   "val_crps_raw": 22.220477934562368,
+   "val_crps_pit": 19.804053883809324
+  },
+  "drift30": {
+   "val_crps_raw": 38.89967897350424,
+   "val_crps_pit": 31.735624608140494
+  },
+  "naive": {
+   "val_crps_raw": 20.0088572838356,
+   "val_crps_pit": 19.690352716924586
+  }
+ }
+}

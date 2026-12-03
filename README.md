@@ -61,7 +61,7 @@ supervised models on exactly the same test readouts.
 
 ## Run on a Colab T4
 
-Open `colab_t4.ipynb` in Colab (File → Open notebook → GitHub → `Nafis878/Timestral-Continuous`) and select **Runtime → Change runtime type → T4 GPU**. It works from any Google account: the code, the pinned data files and the Timestral weights are all public, so no login or token is needed. The paper-1 supervised predictions are copied by `fetch_crb.py` from the `CRB_v2` folder shared by link (read-only Google sign-in in Colab); a shortcut to that folder in My Drive or `CRB_v2_results.zip` in `MyDrive/Timestral_Continuous` also works. The cells:
+Open `colab_t4.ipynb` in Colab (File → Open notebook → GitHub → `Nafis878/Timestral-Continuous`) and select **Runtime → Change runtime type → T4 GPU**. It works from any Google account: the code, the pinned data files and the Timestral weights are all public, so no login or token is needed. The paper-1 supervised predictions and the Stage 1 outputs are stored in [`artifacts/`](artifacts/README.md), so every result table can be rebuilt on a CPU without any Drive access; `fetch_crb.py` can still copy a newer version from the shared `CRB_v2` folder. The cells:
 1. mount Drive (results go to `MyDrive/Timestral_Continuous/<RUN_NAME>`; the data cache sits next to them; model weights stay on the Colab disk because the Hugging Face cache does not work on Drive);
 2. install the packages, with Timestral pinned to a commit;
 3. run the tests, plus a smoke test with Timestral-5M on the GPU;
@@ -95,6 +95,7 @@ python analyze.py --results results/zero_shot --crb_dirs /path/to/CRB_v2/results
 | `run_zero_shot.py` | Stage 1 runner: every readout of the validation and test units → `<data set>/<split>__<model>.npz` |
 | `calibrate.py` | threshold and PIT calibration on validation units, written as extra `@variant` results |
 | `fetch_crb.py` | copies the benchmark's supervised test predictions from a Drive folder shared by link |
+| `artifacts/` | stored supervised predictions (paper 1), Stage 1 outputs and result tables; see `artifacts/README.md` |
 | `analyze.py` | metric tables, p* chosen on validation, matching to the benchmark's supervised predictions |
 | `smoke_test.py`, `tests/` | synthetic end-to-end test; unit tests of the first-passage maths |
 

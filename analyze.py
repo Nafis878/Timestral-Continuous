@@ -158,9 +158,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--results", default="results/zero_shot")
     ap.add_argument("--crb_dirs", nargs="*", default=[])
-    ap.add_argument("--crb_models", nargs="*", default=["HistGB", "Ridge", "LSTM", "TCN", "Transformer", "DAST",
-                                                       "TSMixer", "DAST+Smooth", "TSMixer+Smooth",
-                                                       "Transformer+Kalman", "CATT+TCT"])
+    ap.add_argument("--crb_models", nargs="*", default=["MeanRUL", "Ridge", "HistGB", "LSTM", "BiLSTM-Attn", "CNN1D",
+                                                       "CNN-LSTM", "TCN", "TCN+TCT", "Transformer", "DAST", "TSMixer",
+                                                       "CATT", "CATT+TCT", "STAR"])
     ap.add_argument("--ratio", type=float, default=10.0, help="cost of an unplanned failure / preventive action")
     ap.add_argument("--out", default="results/analysis")
     a = ap.parse_args()
