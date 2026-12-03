@@ -65,7 +65,15 @@ M5 = "timestral:mistralai/Timestral-5M"
 !python run_zero_shot.py --out "{RES}" --save_quantiles --covariates --models {M5}
 !python run_zero_shot.py --out "{RES}" --save_quantiles --smooth 10 --models drift30 {M5}
 !python run_zero_shot.py --out "{RES}" --save_quantiles --smooth 10 --covariates --models {M5}"""),
-    ("md", "## 6. Calibration on validation units, analysis and download"),
+    ("md", "## 6. Supervised predictions of the benchmark (paper 1), copied from the folder shared by link (a few MB)\n"
+           "Asks once for Google sign-in (read-only). Files already copied are skipped."),
+    ("code", """from google.colab import auth
+auth.authenticate_user()
+CRB_FOLDER = "1sc8ZgBiPpHl6xrWHI25Y-7UCHl4DZI64"   # drive.google.com/drive/folders/<this id> (CRB_v2, shared by link)
+!python fetch_crb.py --folder {CRB_FOLDER} --out "{BASE}/CRB_v2"
+CRB = find_crb()
+print("paper-1 predictions:", CRB or "NOT FOUND")"""),
+    ("md", "## 7. Calibration on validation units, analysis and download"),
     ("code", """!python calibrate.py --results "{RES}"
 crb_arg = f'"{CRB}"' if CRB else ""
 !python analyze.py --results "{RES}" --out "{RES}/analysis" --crb_dirs {crb_arg}

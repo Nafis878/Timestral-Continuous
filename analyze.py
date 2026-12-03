@@ -23,8 +23,9 @@ import pandas as pd
 from tcl import metrics as M
 from tcl.rul import crps, grid, rul_quantile, risk_within
 
-CRB_NAME = {"CMAPSS-FD001": "CMAPSS-FD001", "CMAPSS-FD002": "CMAPSS-FD002", "CMAPSS-FD003": "CMAPSS-FD003",
-            "CMAPSS-FD004": "CMAPSS-FD004", "PHM08": "PHM08", "SCANIA": "SCANIA-TTE"}
+CRB_NAME = {"CMAPSS-FD001": ("CMAPSS-FD001", "FD001"), "CMAPSS-FD002": ("CMAPSS-FD002", "FD002"),
+            "CMAPSS-FD003": ("CMAPSS-FD003", "FD003"), "CMAPSS-FD004": ("CMAPSS-FD004", "FD004"),
+            "PHM08": ("PHM08",), "SCANIA": ("SCANIA-TTE", "SCANIA")}   # folder names used by the benchmark
 P_GRID = np.round(np.arange(0.05, 0.96, 0.05), 2)
 THETA = 30
 
@@ -92,10 +93,10 @@ def choose_p_star(dval, ratio):
     return None if best is None else best[1]
 
 
-def crb_runs(crb_dirs, crb_name):
+def crb_runs(crb_dirs, crb_names):
     runs, seen = defaultdict(list), set()
-    for root in crb_dirs:
-        for f in glob.glob(os.path.join(root, "**", "predictions", crb_name, "*__s*.npz"), recursive=True):
+    for root, crb_name in ((r, n) for r in crb_dirs for n in crb_names):
+        for f in sorted(glob.glob(os.path.join(root, "**", "predictions", crb_name, "*__s*.npz"), recursive=True)):
             real = os.path.realpath(f)
             if real in seen:                       # overlapping --crb_dirs must not count a run twice
                 continue
