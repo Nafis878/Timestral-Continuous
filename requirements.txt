@@ -2,6 +2,7 @@
 numpy>=1.24
 pandas>=2.0
 tabulate
+psutil
 pytest
 huggingface_hub>=0.23
 safetensors>=0.4

@@ -13,6 +13,7 @@ naive, and hi-direct (the HI read as RUL without forecasting: the regression abl
 """
 
 import argparse
+import gc
 import json
 import os
 import sys
@@ -67,22 +68,50 @@ def _is_oom(e):
     return "out of memory" in str(e).lower() or type(e).__name__ == "OutOfMemoryError"
 
 
-def forecast_safe(f, ctx, H, cov, log):
-    """f.forecast, splitting the batch in halves on a GPU out-of-memory error (same results, smaller batches)."""
+def _free_gpu():
+    gc.collect()
     try:
-        return f.forecast(ctx, H, cov)
-    except Exception as e:  # noqa: BLE001
-        if not _is_oom(e) or len(ctx) == 1:
-            raise
-        try:
-            import torch
+        import torch
+        if torch.cuda.is_available():
             torch.cuda.empty_cache()
-        except Exception:  # noqa: BLE001
-            pass
-        h = len(ctx) // 2
-        log(f"    [oom] batch of {len(ctx)} does not fit in GPU memory; splitting into {h} + {len(ctx) - h}")
-        return np.concatenate([forecast_safe(f, ctx[:h], H, None if cov is None else cov[:h], log),
-                               forecast_safe(f, ctx[h:], H, None if cov is None else cov[h:], log)])
+    except Exception:  # noqa: BLE001
+        pass
+
+
+def mem_status():
+    """'RAM x/y GB, GPU peak z GB' for the progress lines (to see which memory runs out)."""
+    parts = []
+    try:
+        import psutil
+        vm = psutil.virtual_memory()
+        parts.append(f"RAM {(vm.total - vm.available) / 1e9:.1f}/{vm.total / 1e9:.1f} GB")
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        import torch
+        if torch.cuda.is_available():
+            parts.append(f"GPU peak {torch.cuda.max_memory_allocated() / 1e9:.1f} GB")
+            torch.cuda.reset_peak_memory_stats()
+    except Exception:  # noqa: BLE001
+        pass
+    return ", ".join(parts)
+
+
+def forecast_safe(f, ctx, H, cov, log, state):
+    """f.forecast in chunks of at most state['chunk'] rows. On a GPU out-of-memory error the chunk is halved and
+    KEPT halved for the rest of the run, so the error is not provoked again batch after batch (results identical)."""
+    while True:
+        n = max(1, min(state["chunk"], len(ctx)))
+        try:
+            parts = [f.forecast(ctx[i:i + n], H, None if cov is None else cov[i:i + n]) for i in range(0, len(ctx), n)]
+            return np.concatenate(parts)
+        except Exception as e:  # noqa: BLE001
+            if not _is_oom(e) or n == 1:
+                raise
+            msg = str(e).splitlines()[0][:120]
+        _free_gpu()                               # outside the except block: its traceback (GPU tensors) is gone
+        state["chunk"] = n // 2
+        log(f"    [oom] {n} series at once do not fit in GPU memory; using {state['chunk']} from now on ({msg})")
 
 
 def run_forecaster(f, pts, H, batch, log, to_cdf=None, ckpt=None, ckpt_every=120.0):
@@ -96,6 +125,7 @@ def run_forecaster(f, pts, H, batch, log, to_cdf=None, ckpt=None, ckpt_every=120
             out, done_mask = z["out"].astype(np.float32), z["done"].astype(bool)
             log(f"    resuming: {int(done_mask.sum())}/{len(pts)} forecasts already saved in {ckpt}")
     t0, last_save, new = time.time(), time.time(), 0
+    state = {"chunk": batch}
     starts = [s0 for s0 in range(0, len(order), batch) if not done_mask[order[s0:s0 + batch]].all()]
     for nb, start in enumerate(starts):
         ids = order[start:start + batch]
@@ -109,7 +139,7 @@ def run_forecaster(f, pts, H, batch, log, to_cdf=None, ckpt=None, ckpt_every=120
             ctx[j, 0, T - len(c):] = c
             if cov is not None:
                 cov[j, :, T - len(c):] = pts[i]["cov"]
-        q = forecast_safe(f, ctx, H, cov, log)
+        q = forecast_safe(f, ctx, H, cov, log, state)
         r = to_cdf(q) if to_cdf is not None else q
         if out is None:
             out = np.zeros((len(pts),) + r.shape[1:], np.float32)
@@ -124,7 +154,8 @@ def run_forecaster(f, pts, H, batch, log, to_cdf=None, ckpt=None, ckpt_every=120
             last_save = time.time()
         if nb % 20 == 0 or total == len(pts):
             el = time.time() - t0
-            log(f"    {total}/{len(pts)} forecasts, {el:.0f}s this session, ETA {el / new * (len(pts) - total):.0f}s")
+            log(f"    {total}/{len(pts)} forecasts, {el:.0f}s this session, ETA {el / new * (len(pts) - total):.0f}s"
+                f" | {mem_status()}")
     return out
 
 
@@ -143,7 +174,7 @@ def main():
     ap.add_argument("--max_units", type=int, default=0, help="quick test: limit units per split")
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--overwrite", action="store_true")
-    ap.add_argument("--ckpt_every", type=float, default=120.0, help="seconds between in-run checkpoints")
+    ap.add_argument("--ckpt_every", type=float, default=60.0, help="seconds between in-run checkpoints")
     a = ap.parse_args()
 
     os.makedirs(a.out, exist_ok=True)
@@ -209,6 +240,12 @@ def main():
                 if os.path.exists(path[:-4] + ".partial.npz"):
                     os.remove(path[:-4] + ".partial.npz")
                 log(f"  saved {path} ({time.time() - t0:.0f}s)")
+                del F
+                _free_gpu()
+            del pts
+            gc.collect()
+        del ds, hi
+        gc.collect()
     if failed:
         log(f"done with {len(failed)} skipped runs (model could not be loaded): {', '.join(failed)}")
         sys.exit(1)

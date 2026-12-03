@@ -63,7 +63,7 @@ Open `colab_t4.ipynb` in Colab (File → Open notebook → GitHub → `Nafis878/
 5. run Stage 1a, then Stage 1b;
 6. write `analysis/SUMMARY.md` and `summary.csv`.
 
-Every run is resumable. Finished `.npz` files are skipped, and an interrupted run continues from its last checkpoint (`*.partial.npz`, saved every `--ckpt_every` seconds, 120 by default). The log prints an ETA per data set.
+Every run is resumable. Finished `.npz` files are skipped, and an interrupted run continues from its last checkpoint (`*.partial.npz`, saved every `--ckpt_every` seconds, 60 by default). The log prints an ETA per data set, with RAM and peak GPU memory. If the GPU runs out of memory, the batch is halved once and kept at that size (results are identical).
 
 From a shell:
 

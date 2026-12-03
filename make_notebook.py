@@ -5,7 +5,7 @@ CELLS = [
     ("md", "# Timestral-Continuous on a Colab T4\nRuntime → Change runtime type → **T4 GPU**, then run the cells in "
            "order. Works from any Google account: code, data and weights are public. Everything is saved in Google Drive under `MyDrive/Timestral_Continuous/<RUN_NAME>`. After a "
            "disconnect, run all cells again: finished runs are skipped and an interrupted run resumes from its last "
-           "checkpoint (saved every 2 min). Change `RUN_NAME` only to start a completely new run."),
+           "checkpoint (saved every minute). Change `RUN_NAME` only to start a completely new run."),
     ("md", "## 1. Mount Drive and set the results folder"),
     ("code", """from google.colab import drive
 import os, glob, zipfile
@@ -58,9 +58,12 @@ print("GPU:", torch.cuda.get_device_name(0))
     ("md", "## 5. Stage 1a: baselines and Timestral-5M (with and without covariates)"),
     ("code", """!python run_zero_shot.py --out "{RES}" --models drift30 hi-direct naive timestral:mistralai/Timestral-5M
 !python run_zero_shot.py --out "{RES}" --covariates --models timestral:mistralai/Timestral-5M"""),
-    ("md", "## 6. Stage 1b: Timestral-28M and -209M"),
-    ("code", """!python run_zero_shot.py --out "{RES}" --models timestral:mistralai/Timestral-28M timestral:mistralai/Timestral-209M
-!python run_zero_shot.py --out "{RES}" --covariates --models timestral:mistralai/Timestral-209M"""),
+    ("md", "## 6. Stage 1b: Timestral-28M and -209M" + chr(10) + "209M with covariates is the heaviest run (9 series per readout). "
+           "It runs one data set per process, so all memory is released between data sets, with smaller batches."),
+    ("code", """os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"   # less GPU memory fragmentation
+!python run_zero_shot.py --out "{RES}" --models timestral:mistralai/Timestral-28M timestral:mistralai/Timestral-209M
+for ds in ["CMAPSS-FD001", "CMAPSS-FD002", "CMAPSS-FD003", "CMAPSS-FD004", "PHM08", "SCANIA"]:
+    !python run_zero_shot.py --out "{RES}" --covariates --batch 64 --datasets {ds} --models timestral:mistralai/Timestral-209M"""),
     ("md", "## 7. Analysis and download"),
     ("code", """crb_arg = f'"{CRB}"' if CRB else ""
 !python analyze.py --results "{RES}" --out "{RES}/analysis" --crb_dirs {crb_arg}
