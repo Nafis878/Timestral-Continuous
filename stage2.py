@@ -13,7 +13,9 @@ Every step is resumable (finished checkpoints and result files are skipped).
 """
 
 import argparse
+import glob
 import os
+import re
 import subprocess
 import sys
 
@@ -46,31 +48,41 @@ def main():
     check_args(a)
     py, cov = sys.executable, [] if a.no_covariates else ["--covariates"]
     ck = os.path.join(a.root, "checkpoints")
-    frames = []
+    frames, failed = [], []
     for n in a.n_units:
         for us in a.unit_seeds:
             tag = f"n{n or 'all'}_u{us}"
             res = os.path.join(a.root, tag)
             name = (M5.split("/")[-1] + f"-ft-n{n or 'all'}-u{us}" + ("" if a.no_covariates else "+cov")
                     + (f"+ew{a.smooth}" if a.smooth > 1 else ""))
-            for ds in a.datasets:
-                run([py, "finetune.py", "--dataset", ds, "--out", ck, "--n_units", str(n), "--unit_seed", str(us),
-                     "--smooth", str(a.smooth), "--steps", str(a.steps), "--lr", str(a.lr), "--device", a.device, *cov])
-            common = ["--out", res, "--datasets", *a.datasets, "--n_units", str(n), "--unit_seed", str(us),
-                      "--device", a.device, "--save_quantiles"]
-            run([py, "run_zero_shot.py", *common, "--models", "hi-direct"])
-            run([py, "run_zero_shot.py", *common, "--smooth", str(a.smooth), "--models", "drift30", "naive"])
-            run([py, "run_zero_shot.py", *common, "--smooth", str(a.smooth), *cov, "--models",
-                 f"timestral:{M5}", f"timestral-ft:{ck}/{{dataset}}/{name}"])
-            run([py, "calibrate.py", "--results", res])
-            run([py, "analyze.py", "--results", res, "--out", os.path.join(res, "analysis"),
-                 *(["--crb_dirs", *a.crb_dirs] if a.crb_dirs else [])])
-            df = pd.read_csv(os.path.join(res, "analysis", "summary.csv"))
-            df.insert(2, "n_units", n or "all")
-            df.insert(3, "unit_seed", us)
+            try:
+                for ds in a.datasets:
+                    run([py, "finetune.py", "--dataset", ds, "--out", ck, "--n_units", str(n), "--unit_seed", str(us),
+                         "--smooth", str(a.smooth), "--steps", str(a.steps), "--lr", str(a.lr), "--device", a.device,
+                         *cov])
+                common = ["--out", res, "--datasets", *a.datasets, "--n_units", str(n), "--unit_seed", str(us),
+                          "--device", a.device, "--save_quantiles"]
+                run([py, "run_zero_shot.py", *common, "--models", "hi-direct"])
+                run([py, "run_zero_shot.py", *common, "--smooth", str(a.smooth), "--models", "drift30", "naive"])
+                run([py, "run_zero_shot.py", *common, "--smooth", str(a.smooth), *cov, "--models",
+                     f"timestral:{M5}", f"timestral-ft:{ck}/{{dataset}}/{name}"])
+                run([py, "calibrate.py", "--results", res])
+                run([py, "analyze.py", "--results", res, "--out", os.path.join(res, "analysis"),
+                     *(["--crb_dirs", *a.crb_dirs] if a.crb_dirs else [])])
+            except subprocess.CalledProcessError as e:       # keep going with the other N / unit seeds
+                failed.append(f"{tag}: {' '.join(map(str, e.cmd[1:4]))}")
+                print(f"\n[FAILED] {tag} (error above); continuing with the next run", flush=True)
+    # summary of EVERY finished run under root (earlier calls with other N / unit seeds included)
+    for res in sorted(glob.glob(os.path.join(a.root, "n*_u*"))):
+        m = re.fullmatch(r"n(\d+|all)_u(\d+)", os.path.basename(res))
+        f = os.path.join(res, "analysis", "summary.csv")
+        if m and os.path.exists(f):
+            df = pd.read_csv(f)
+            df.insert(2, "n_units", m.group(1))
+            df.insert(3, "unit_seed", int(m.group(2)))
             frames.append(df)
-    out = pd.concat(frames, ignore_index=True)
-    out.to_csv(os.path.join(a.root, "stage2_summary.csv"), index=False)
+    if frames:
+        pd.concat(frames, ignore_index=True).to_csv(os.path.join(a.root, "stage2_summary.csv"), index=False)
     ft = [os.path.join(dp, "finetune.json") for dp, _, fs in os.walk(ck) if "finetune.json" in fs]
     if ft:
         import json
@@ -83,6 +95,8 @@ def main():
         pd.DataFrame(rows).sort_values(["dataset", "n_units"]).to_csv(os.path.join(a.root, "finetune_log.csv"),
                                                                        index=False)
     print(f"\nwrote {a.root}/stage2_summary.csv and finetune_log.csv")
+    if failed:
+        raise SystemExit("FAILED runs (their errors are printed above):\n  " + "\n  ".join(failed))
 
 
 if __name__ == "__main__":

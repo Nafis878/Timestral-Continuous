@@ -122,7 +122,11 @@ files.download(z)"""),
 import shutil
 from google.colab import files
 S2 = f"{BASE}/stage2"
-!python stage2.py --root "{S2}" --n_units 5 10 20 0 --crb_dirs "{CRB_RERUN}" "{CRB}"
+r = subprocess.run([sys.executable, "stage2.py", "--root", S2, "--n_units", "5", "10", "20", "0",
+                    "--crb_dirs", CRB_RERUN, CRB])
+if r.returncode:
+    print("\\n*** some runs FAILED (see above); the zip below has only the runs that finished ***")
+shutil.rmtree("/content/tc_stage2", ignore_errors=True)
 os.makedirs("/content/tc_stage2", exist_ok=True)
 for f in ("stage2_summary.csv", "finetune_log.csv"):
     if os.path.exists(f"{S2}/{f}"):
