@@ -1,0 +1,2702 @@
+{
+ "CMAPSS-FD001": {
+  "Timestral-5M+cov+ew10": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 2
+    },
+    "val_objective": 0.5
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 0.8666666666666668
+   }
+  },
+  "Timestral-5M+cov+ew10@pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.55,
+     "k": 5
+    },
+    "val_objective": 0.2
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.5,
+     "k": 5
+    },
+    "val_objective": 0.3333333333333333
+   }
+  },
+  "Timestral-5M+cov+ew10@thr+pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.6,
+     "k": 5
+    },
+    "val_objective": 0.4666666666666667
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.6,
+     "k": 5
+    },
+    "val_objective": 0.4666666666666667
+   }
+  },
+  "Timestral-5M+cov+ew10@thr": {
+   "risk*": {
+    "params": {
+     "p_on": 0.5,
+     "k": 5
+    },
+    "val_objective": 0.4666666666666667
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.5,
+     "k": 5
+    },
+    "val_objective": 0.4666666666666667
+   }
+  },
+  "Timestral-5M+cov": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 2
+    },
+    "val_objective": 0.5733333333333334
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 0.7666666666666666
+   }
+  },
+  "Timestral-5M+cov@pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.3,
+     "k": 5
+    },
+    "val_objective": 0.4
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.6,
+     "k": 3
+    },
+    "val_objective": 0.3
+   }
+  },
+  "Timestral-5M+cov@thr+pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.75,
+     "k": 1
+    },
+    "val_objective": 0.4
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.7,
+     "k": 3
+    },
+    "val_objective": 0.43333333333333335
+   }
+  },
+  "Timestral-5M+cov@thr": {
+   "risk*": {
+    "params": {
+     "p_on": 0.85,
+     "k": 2
+    },
+    "val_objective": 0.3666666666666667
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.5,
+     "k": 5
+    },
+    "val_objective": 0.4666666666666667
+   }
+  },
+  "Timestral-5M+ew10": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 1
+    },
+    "val_objective": 0.58
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 1.1333333333333333
+   }
+  },
+  "Timestral-5M+ew10@pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.35,
+     "k": 5
+    },
+    "val_objective": 0.2733333333333333
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.4,
+     "k": 3
+    },
+    "val_objective": 0.2
+   }
+  },
+  "Timestral-5M+ew10@thr+pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.75,
+     "k": 2
+    },
+    "val_objective": 0.43333333333333335
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.7,
+     "k": 2
+    },
+    "val_objective": 0.4666666666666667
+   }
+  },
+  "Timestral-5M+ew10@thr": {
+   "risk*": {
+    "params": {
+     "p_on": 0.65,
+     "k": 5
+    },
+    "val_objective": 0.4666666666666667
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.6,
+     "k": 5
+    },
+    "val_objective": 0.5333333333333333
+   }
+  },
+  "Timestral-5M": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 2
+    },
+    "val_objective": 0.6
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 0.9733333333333335
+   }
+  },
+  "Timestral-5M@pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.65,
+     "k": 2
+    },
+    "val_objective": 0.4
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.4,
+     "k": 3
+    },
+    "val_objective": 0.3
+   }
+  },
+  "Timestral-5M@thr+pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.7,
+     "k": 2
+    },
+    "val_objective": 0.33333333333333337
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.7,
+     "k": 2
+    },
+    "val_objective": 0.33333333333333337
+   }
+  },
+  "Timestral-5M@thr": {
+   "risk*": {
+    "params": {
+     "p_on": 0.65,
+     "k": 5
+    },
+    "val_objective": 0.3333333333333333
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.7,
+     "k": 3
+    },
+    "val_objective": 0.3333333333333333
+   }
+  },
+  "drift30+ew10": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 1
+    },
+    "val_objective": 1.5333333333333334
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 1.8666666666666667
+   }
+  },
+  "drift30+ew10@pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 1
+    },
+    "val_objective": 1.2666666666666666
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 1.366666666666667
+   }
+  },
+  "drift30+ew10@thr+pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.6,
+     "k": 5
+    },
+    "val_objective": 0.26666666666666666
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.6,
+     "k": 5
+    },
+    "val_objective": 0.26666666666666666
+   }
+  },
+  "drift30+ew10@thr": {
+   "risk*": {
+    "params": {
+     "p_on": 0.8,
+     "k": 5
+    },
+    "val_objective": 0.26666666666666666
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.7,
+     "k": 5
+    },
+    "val_objective": 0.26666666666666666
+   }
+  },
+  "drift30": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 1
+    },
+    "val_objective": 0.8
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 1.633333333333333
+   }
+  },
+  "drift30@pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 1
+    },
+    "val_objective": 0.3666666666666666
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 0.43333333333333335
+   }
+  },
+  "drift30@thr+pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.6,
+     "k": 5
+    },
+    "val_objective": 0.26666666666666666
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.6,
+     "k": 5
+    },
+    "val_objective": 0.26666666666666666
+   }
+  },
+  "drift30@thr": {
+   "risk*": {
+    "params": {
+     "p_on": 0.85,
+     "k": 5
+    },
+    "val_objective": 0.2
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.6,
+     "k": 5
+    },
+    "val_objective": 0.26666666666666666
+   }
+  },
+  "naive": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 2
+    },
+    "val_objective": 0.3666666666666667
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 3.266666666666666
+   }
+  },
+  "naive@pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.4,
+     "k": 3
+    },
+    "val_objective": 0.3
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.4,
+     "k": 2
+    },
+    "val_objective": 0.33333333333333337
+   }
+  },
+  "naive@thr+pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.5,
+     "k": 5
+    },
+    "val_objective": 0.4666666666666667
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.5,
+     "k": 5
+    },
+    "val_objective": 0.4666666666666667
+   }
+  },
+  "naive@thr": {
+   "risk*": {
+    "params": {
+     "p_on": 0.7,
+     "k": 2
+    },
+    "val_objective": 0.3333333333333333
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.7,
+     "k": 2
+    },
+    "val_objective": 0.33999999999999997
+   }
+  }
+ },
+ "CMAPSS-FD002": {
+  "Timestral-5M+cov+ew10": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 1
+    },
+    "val_objective": 0.44102564102564096
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 1.323076923076923
+   }
+  },
+  "Timestral-5M+cov+ew10@pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.55,
+     "k": 5
+    },
+    "val_objective": 0.1923076923076923
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.5,
+     "k": 5
+    },
+    "val_objective": 0.23076923076923078
+   }
+  },
+  "Timestral-5M+cov+ew10@thr+pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.65,
+     "k": 1
+    },
+    "val_objective": 0.41025641025641024
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.6,
+     "k": 5
+    },
+    "val_objective": 0.4230769230769231
+   }
+  },
+  "Timestral-5M+cov+ew10@thr": {
+   "risk*": {
+    "params": {
+     "p_on": 0.5,
+     "k": 5
+    },
+    "val_objective": 0.41025641025641024
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.5,
+     "k": 5
+    },
+    "val_objective": 0.41025641025641024
+   }
+  },
+  "Timestral-5M+cov": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 2
+    },
+    "val_objective": 0.4769230769230769
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 0.9717948717948718
+   }
+  },
+  "Timestral-5M+cov@pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.4,
+     "k": 5
+    },
+    "val_objective": 0.3076923076923077
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.4,
+     "k": 5
+    },
+    "val_objective": 0.2564102564102564
+   }
+  },
+  "Timestral-5M+cov@thr+pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.7,
+     "k": 2
+    },
+    "val_objective": 0.2948717948717948
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.7,
+     "k": 2
+    },
+    "val_objective": 0.2948717948717948
+   }
+  },
+  "Timestral-5M+cov@thr": {
+   "risk*": {
+    "params": {
+     "p_on": 0.7,
+     "k": 5
+    },
+    "val_objective": 0.30769230769230765
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.7,
+     "k": 5
+    },
+    "val_objective": 0.28205128205128205
+   }
+  },
+  "Timestral-5M+ew10": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 1
+    },
+    "val_objective": 0.7
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 1.5923076923076924
+   }
+  },
+  "Timestral-5M+ew10@pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.65,
+     "k": 3
+    },
+    "val_objective": 0.20512820512820512
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.6,
+     "k": 3
+    },
+    "val_objective": 0.23076923076923078
+   }
+  },
+  "Timestral-5M+ew10@thr+pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.6,
+     "k": 3
+    },
+    "val_objective": 0.41025641025641024
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.6,
+     "k": 3
+    },
+    "val_objective": 0.41025641025641024
+   }
+  },
+  "Timestral-5M+ew10@thr": {
+   "risk*": {
+    "params": {
+     "p_on": 0.6,
+     "k": 3
+    },
+    "val_objective": 0.41025641025641024
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.6,
+     "k": 3
+    },
+    "val_objective": 0.41025641025641024
+   }
+  },
+  "Timestral-5M": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 3
+    },
+    "val_objective": 0.5512820512820513
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 1.0743589743589743
+   }
+  },
+  "Timestral-5M@pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.4,
+     "k": 5
+    },
+    "val_objective": 0.3333333333333333
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.4,
+     "k": 5
+    },
+    "val_objective": 0.3487179487179487
+   }
+  },
+  "Timestral-5M@thr+pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.65,
+     "k": 5
+    },
+    "val_objective": 0.32051282051282054
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.6,
+     "k": 5
+    },
+    "val_objective": 0.38461538461538464
+   }
+  },
+  "Timestral-5M@thr": {
+   "risk*": {
+    "params": {
+     "p_on": 0.7,
+     "k": 5
+    },
+    "val_objective": 0.32051282051282054
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.7,
+     "k": 5
+    },
+    "val_objective": 0.32051282051282054
+   }
+  },
+  "drift30+ew10": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 1
+    },
+    "val_objective": 1.3333333333333335
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 1.692307692307692
+   }
+  },
+  "drift30+ew10@pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 1
+    },
+    "val_objective": 1.1410256410256412
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 1.1923076923076923
+   }
+  },
+  "drift30+ew10@thr+pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.6,
+     "k": 3
+    },
+    "val_objective": 0.34615384615384615
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.6,
+     "k": 3
+    },
+    "val_objective": 0.34615384615384615
+   }
+  },
+  "drift30+ew10@thr": {
+   "risk*": {
+    "params": {
+     "p_on": 0.7,
+     "k": 5
+    },
+    "val_objective": 0.33333333333333337
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.6,
+     "k": 5
+    },
+    "val_objective": 0.33333333333333337
+   }
+  },
+  "drift30": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 1
+    },
+    "val_objective": 0.8102564102564102
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 1.153846153846154
+   }
+  },
+  "drift30@pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 5
+    },
+    "val_objective": 0.4358974358974359
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 3
+    },
+    "val_objective": 0.4564102564102564
+   }
+  },
+  "drift30@thr+pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.7,
+     "k": 2
+    },
+    "val_objective": 0.28205128205128205
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.7,
+     "k": 2
+    },
+    "val_objective": 0.2564102564102564
+   }
+  },
+  "drift30@thr": {
+   "risk*": {
+    "params": {
+     "p_on": 0.9,
+     "k": 2
+    },
+    "val_objective": 0.28205128205128205
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.5,
+     "k": 5
+    },
+    "val_objective": 0.32051282051282054
+   }
+  },
+  "naive": {
+   "risk*": {
+    "params": {
+     "p_on": 0.15,
+     "k": 3
+    },
+    "val_objective": 0.5384615384615384
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 1.3461538461538463
+   }
+  },
+  "naive@pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.35,
+     "k": 3
+    },
+    "val_objective": 0.5384615384615385
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 3
+    },
+    "val_objective": 0.5384615384615385
+   }
+  },
+  "naive@thr+pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.6,
+     "k": 2
+    },
+    "val_objective": 0.5
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.6,
+     "k": 3
+    },
+    "val_objective": 0.5282051282051282
+   }
+  },
+  "naive@thr": {
+   "risk*": {
+    "params": {
+     "p_on": 0.45,
+     "k": 1
+    },
+    "val_objective": 0.4615384615384615
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.4,
+     "k": 3
+    },
+    "val_objective": 0.5230769230769231
+   }
+  }
+ },
+ "CMAPSS-FD003": {
+  "Timestral-5M+cov+ew10": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 1
+    },
+    "val_objective": 0.9066666666666667
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 1.7000000000000002
+   }
+  },
+  "Timestral-5M+cov+ew10@pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.6,
+     "k": 3
+    },
+    "val_objective": 0.2
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.5,
+     "k": 3
+    },
+    "val_objective": 0.26666666666666666
+   }
+  },
+  "Timestral-5M+cov+ew10@thr+pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.65,
+     "k": 2
+    },
+    "val_objective": 0.3666666666666667
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.6,
+     "k": 5
+    },
+    "val_objective": 0.43333333333333335
+   }
+  },
+  "Timestral-5M+cov+ew10@thr": {
+   "risk*": {
+    "params": {
+     "p_on": 0.7,
+     "k": 2
+    },
+    "val_objective": 0.3333333333333333
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.7,
+     "k": 2
+    },
+    "val_objective": 0.3333333333333333
+   }
+  },
+  "Timestral-5M+cov": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 3
+    },
+    "val_objective": 0.4466666666666667
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 1.2066666666666666
+   }
+  },
+  "Timestral-5M+cov@pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.65,
+     "k": 3
+    },
+    "val_objective": 0.26666666666666666
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.4,
+     "k": 5
+    },
+    "val_objective": 0.36666666666666664
+   }
+  },
+  "Timestral-5M+cov@thr+pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.55,
+     "k": 5
+    },
+    "val_objective": 0.36666666666666664
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.6,
+     "k": 5
+    },
+    "val_objective": 0.36666666666666664
+   }
+  },
+  "Timestral-5M+cov@thr": {
+   "risk*": {
+    "params": {
+     "p_on": 0.45,
+     "k": 5
+    },
+    "val_objective": 0.36666666666666664
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.4,
+     "k": 5
+    },
+    "val_objective": 0.36666666666666664
+   }
+  },
+  "Timestral-5M+ew10": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 1
+    },
+    "val_objective": 1.1466666666666667
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 1.766666666666667
+   }
+  },
+  "Timestral-5M+ew10@pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.7,
+     "k": 1
+    },
+    "val_objective": 0.7399999999999999
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.6,
+     "k": 1
+    },
+    "val_objective": 0.44666666666666666
+   }
+  },
+  "Timestral-5M+ew10@thr+pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.7,
+     "k": 2
+    },
+    "val_objective": 0.3666666666666667
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.7,
+     "k": 2
+    },
+    "val_objective": 0.3666666666666667
+   }
+  },
+  "Timestral-5M+ew10@thr": {
+   "risk*": {
+    "params": {
+     "p_on": 0.9,
+     "k": 3
+    },
+    "val_objective": 0.4
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.7,
+     "k": 5
+    },
+    "val_objective": 0.43333333333333335
+   }
+  },
+  "Timestral-5M": {
+   "risk*": {
+    "params": {
+     "p_on": 0.15,
+     "k": 1
+    },
+    "val_objective": 1.02
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 1.2
+   }
+  },
+  "Timestral-5M@pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.7,
+     "k": 1
+    },
+    "val_objective": 0.33999999999999997
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.4,
+     "k": 5
+    },
+    "val_objective": 0.43333333333333335
+   }
+  },
+  "Timestral-5M@thr+pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.55,
+     "k": 5
+    },
+    "val_objective": 0.36666666666666664
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.6,
+     "k": 5
+    },
+    "val_objective": 0.36666666666666664
+   }
+  },
+  "Timestral-5M@thr": {
+   "risk*": {
+    "params": {
+     "p_on": 0.5,
+     "k": 5
+    },
+    "val_objective": 0.36666666666666664
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.5,
+     "k": 5
+    },
+    "val_objective": 0.36666666666666664
+   }
+  },
+  "drift30+ew10": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 1
+    },
+    "val_objective": 2.0666666666666664
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 2.366666666666667
+   }
+  },
+  "drift30+ew10@pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 1
+    },
+    "val_objective": 1.7666666666666664
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 2.0000000000000004
+   }
+  },
+  "drift30+ew10@thr+pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.5,
+     "k": 5
+    },
+    "val_objective": 0.3333333333333333
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.5,
+     "k": 5
+    },
+    "val_objective": 0.3333333333333333
+   }
+  },
+  "drift30+ew10@thr": {
+   "risk*": {
+    "params": {
+     "p_on": 0.5,
+     "k": 3
+    },
+    "val_objective": 0.3333333333333333
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.4,
+     "k": 3
+    },
+    "val_objective": 0.3333333333333333
+   }
+  },
+  "drift30": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 1
+    },
+    "val_objective": 1.2733333333333332
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 2.0666666666666664
+   }
+  },
+  "drift30@pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.75,
+     "k": 2
+    },
+    "val_objective": 0.8799999999999999
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 2
+    },
+    "val_objective": 0.8799999999999999
+   }
+  },
+  "drift30@thr+pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.55,
+     "k": 5
+    },
+    "val_objective": 0.3
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.6,
+     "k": 5
+    },
+    "val_objective": 0.3666666666666667
+   }
+  },
+  "drift30@thr": {
+   "risk*": {
+    "params": {
+     "p_on": 0.8,
+     "k": 5
+    },
+    "val_objective": 0.33333333333333337
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.5,
+     "k": 5
+    },
+    "val_objective": 0.36666666666666664
+   }
+  },
+  "naive": {
+   "risk*": {
+    "params": {
+     "p_on": 0.2,
+     "k": 1
+    },
+    "val_objective": 0.16666666666666666
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 2.8933333333333335
+   }
+  },
+  "naive@pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.7,
+     "k": 1
+    },
+    "val_objective": 0.20666666666666667
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.6,
+     "k": 1
+    },
+    "val_objective": 0.2866666666666667
+   }
+  },
+  "naive@thr+pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.8,
+     "k": 1
+    },
+    "val_objective": 0.16666666666666669
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.6,
+     "k": 3
+    },
+    "val_objective": 0.36666666666666664
+   }
+  },
+  "naive@thr": {
+   "risk*": {
+    "params": {
+     "p_on": 0.55,
+     "k": 1
+    },
+    "val_objective": 0.13333333333333333
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.4,
+     "k": 3
+    },
+    "val_objective": 0.43333333333333335
+   }
+  }
+ },
+ "CMAPSS-FD004": {
+  "Timestral-5M+cov+ew10": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 1
+    },
+    "val_objective": 1.054054054054054
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 1.8702702702702703
+   }
+  },
+  "Timestral-5M+cov+ew10@pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.15,
+     "k": 3
+    },
+    "val_objective": 0.7243243243243244
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.5,
+     "k": 1
+    },
+    "val_objective": 0.7216216216216216
+   }
+  },
+  "Timestral-5M+cov+ew10@thr+pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.55,
+     "k": 5
+    },
+    "val_objective": 0.5594594594594594
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.6,
+     "k": 3
+    },
+    "val_objective": 0.5891891891891892
+   }
+  },
+  "Timestral-5M+cov+ew10@thr": {
+   "risk*": {
+    "params": {
+     "p_on": 0.7,
+     "k": 1
+    },
+    "val_objective": 0.5594594594594595
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.7,
+     "k": 1
+    },
+    "val_objective": 0.5621621621621622
+   }
+  },
+  "Timestral-5M+cov": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 2
+    },
+    "val_objective": 0.872972972972973
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 1.648648648648649
+   }
+  },
+  "Timestral-5M+cov@pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.25,
+     "k": 5
+    },
+    "val_objective": 0.7405405405405405
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 5
+    },
+    "val_objective": 0.8567567567567567
+   }
+  },
+  "Timestral-5M+cov@thr+pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.65,
+     "k": 2
+    },
+    "val_objective": 0.5594594594594595
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.6,
+     "k": 5
+    },
+    "val_objective": 0.5864864864864865
+   }
+  },
+  "Timestral-5M+cov@thr": {
+   "risk*": {
+    "params": {
+     "p_on": 0.65,
+     "k": 2
+    },
+    "val_objective": 0.5459459459459459
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.5,
+     "k": 5
+    },
+    "val_objective": 0.6135135135135136
+   }
+  },
+  "Timestral-5M+ew10": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 1
+    },
+    "val_objective": 1.4783783783783786
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 2.175675675675676
+   }
+  },
+  "Timestral-5M+ew10@pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.55,
+     "k": 1
+    },
+    "val_objective": 0.8891891891891892
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.6,
+     "k": 1
+    },
+    "val_objective": 0.9486486486486486
+   }
+  },
+  "Timestral-5M+ew10@thr+pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.55,
+     "k": 5
+    },
+    "val_objective": 0.518918918918919
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.6,
+     "k": 3
+    },
+    "val_objective": 0.5351351351351352
+   }
+  },
+  "Timestral-5M+ew10@thr": {
+   "risk*": {
+    "params": {
+     "p_on": 0.5,
+     "k": 3
+    },
+    "val_objective": 0.4918918918918919
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.5,
+     "k": 3
+    },
+    "val_objective": 0.49459459459459465
+   }
+  },
+  "Timestral-5M": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 2
+    },
+    "val_objective": 1.1054054054054054
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 1.6216216216216217
+   }
+  },
+  "Timestral-5M@pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.35,
+     "k": 5
+    },
+    "val_objective": 0.8567567567567568
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 5
+    },
+    "val_objective": 0.9297297297297298
+   }
+  },
+  "Timestral-5M@thr+pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.65,
+     "k": 2
+    },
+    "val_objective": 0.572972972972973
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.6,
+     "k": 5
+    },
+    "val_objective": 0.6
+   }
+  },
+  "Timestral-5M@thr": {
+   "risk*": {
+    "params": {
+     "p_on": 0.6,
+     "k": 2
+    },
+    "val_objective": 0.572972972972973
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.6,
+     "k": 2
+    },
+    "val_objective": 0.6162162162162163
+   }
+  },
+  "drift30+ew10": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 1
+    },
+    "val_objective": 1.7081081081081084
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 2.0324324324324325
+   }
+  },
+  "drift30+ew10@pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 1
+    },
+    "val_objective": 1.572972972972973
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 1.5999999999999996
+   }
+  },
+  "drift30+ew10@thr+pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.55,
+     "k": 5
+    },
+    "val_objective": 0.4648648648648649
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 5
+    },
+    "val_objective": 0.4648648648648649
+   }
+  },
+  "drift30+ew10@thr": {
+   "risk*": {
+    "params": {
+     "p_on": 0.25,
+     "k": 3
+    },
+    "val_objective": 0.43783783783783786
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 2
+    },
+    "val_objective": 0.4513513513513514
+   }
+  },
+  "drift30": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 1
+    },
+    "val_objective": 1.0891891891891894
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 1.7810810810810813
+   }
+  },
+  "drift30@pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.6,
+     "k": 2
+    },
+    "val_objective": 0.9540540540540541
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 2
+    },
+    "val_objective": 0.8135135135135134
+   }
+  },
+  "drift30@thr+pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.5,
+     "k": 5
+    },
+    "val_objective": 0.43783783783783786
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.5,
+     "k": 5
+    },
+    "val_objective": 0.4648648648648649
+   }
+  },
+  "drift30@thr": {
+   "risk*": {
+    "params": {
+     "p_on": 0.25,
+     "k": 5
+    },
+    "val_objective": 0.41081081081081083
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 5
+    },
+    "val_objective": 0.4648648648648649
+   }
+  },
+  "naive": {
+   "risk*": {
+    "params": {
+     "p_on": 0.2,
+     "k": 2
+    },
+    "val_objective": 0.6135135135135136
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 1.545945945945946
+   }
+  },
+  "naive@pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.3,
+     "k": 2
+    },
+    "val_objective": 0.5243243243243243
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.4,
+     "k": 2
+    },
+    "val_objective": 0.6864864864864866
+   }
+  },
+  "naive@thr+pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.6,
+     "k": 2
+    },
+    "val_objective": 0.43783783783783786
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.4,
+     "k": 3
+    },
+    "val_objective": 0.6027027027027028
+   }
+  },
+  "naive@thr": {
+   "risk*": {
+    "params": {
+     "p_on": 0.35,
+     "k": 2
+    },
+    "val_objective": 0.4918918918918919
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 3
+    },
+    "val_objective": 0.6567567567567568
+   }
+  }
+ },
+ "PHM08": {
+  "Timestral-5M+cov+ew10": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 1
+    },
+    "val_objective": 0.521875
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 1.59375
+   }
+  },
+  "Timestral-5M+cov+ew10@pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.55,
+     "k": 3
+    },
+    "val_objective": 0.28125
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.4,
+     "k": 5
+    },
+    "val_objective": 0.265625
+   }
+  },
+  "Timestral-5M+cov+ew10@thr+pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.7,
+     "k": 1
+    },
+    "val_objective": 0.421875
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.6,
+     "k": 5
+    },
+    "val_objective": 0.453125
+   }
+  },
+  "Timestral-5M+cov+ew10@thr": {
+   "risk*": {
+    "params": {
+     "p_on": 0.55,
+     "k": 3
+    },
+    "val_objective": 0.4375
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.4,
+     "k": 5
+    },
+    "val_objective": 0.484375
+   }
+  },
+  "Timestral-5M+cov": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 2
+    },
+    "val_objective": 0.271875
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 1.25625
+   }
+  },
+  "Timestral-5M+cov@pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.7,
+     "k": 2
+    },
+    "val_objective": 0.1875
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.7,
+     "k": 2
+    },
+    "val_objective": 0.221875
+   }
+  },
+  "Timestral-5M+cov@thr+pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.6,
+     "k": 5
+    },
+    "val_objective": 0.421875
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.6,
+     "k": 5
+    },
+    "val_objective": 0.421875
+   }
+  },
+  "Timestral-5M+cov@thr": {
+   "risk*": {
+    "params": {
+     "p_on": 0.5,
+     "k": 5
+    },
+    "val_objective": 0.40625
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.5,
+     "k": 5
+    },
+    "val_objective": 0.421875
+   }
+  },
+  "Timestral-5M+ew10": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 1
+    },
+    "val_objective": 0.971875
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 2.0625
+   }
+  },
+  "Timestral-5M+ew10@pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.65,
+     "k": 3
+    },
+    "val_objective": 0.453125
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.5,
+     "k": 2
+    },
+    "val_objective": 0.396875
+   }
+  },
+  "Timestral-5M+ew10@thr+pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.6,
+     "k": 5
+    },
+    "val_objective": 0.484375
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.6,
+     "k": 5
+    },
+    "val_objective": 0.5
+   }
+  },
+  "Timestral-5M+ew10@thr": {
+   "risk*": {
+    "params": {
+     "p_on": 0.6,
+     "k": 3
+    },
+    "val_objective": 0.453125
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.4,
+     "k": 5
+    },
+    "val_objective": 0.484375
+   }
+  },
+  "Timestral-5M": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 2
+    },
+    "val_objective": 0.37187500000000007
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 1.175
+   }
+  },
+  "Timestral-5M@pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.7,
+     "k": 2
+    },
+    "val_objective": 0.25
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.6,
+     "k": 2
+    },
+    "val_objective": 0.253125
+   }
+  },
+  "Timestral-5M@thr+pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.65,
+     "k": 1
+    },
+    "val_objective": 0.375
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.6,
+     "k": 5
+    },
+    "val_objective": 0.425
+   }
+  },
+  "Timestral-5M@thr": {
+   "risk*": {
+    "params": {
+     "p_on": 0.65,
+     "k": 1
+    },
+    "val_objective": 0.375
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.7,
+     "k": 2
+    },
+    "val_objective": 0.375
+   }
+  },
+  "drift30+ew10": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 1
+    },
+    "val_objective": 1.7500000000000002
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 2.109375
+   }
+  },
+  "drift30+ew10@pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 1
+    },
+    "val_objective": 1.4375
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 1.5625
+   }
+  },
+  "drift30+ew10@thr+pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 3
+    },
+    "val_objective": 0.5
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.5,
+     "k": 2
+    },
+    "val_objective": 0.5
+   }
+  },
+  "drift30+ew10@thr": {
+   "risk*": {
+    "params": {
+     "p_on": 0.3,
+     "k": 2
+    },
+    "val_objective": 0.534375
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.5,
+     "k": 1
+    },
+    "val_objective": 0.534375
+   }
+  },
+  "drift30": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 1
+    },
+    "val_objective": 0.896875
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 1.5187499999999998
+   }
+  },
+  "drift30@pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.6,
+     "k": 3
+    },
+    "val_objective": 0.7
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 3
+    },
+    "val_objective": 0.665625
+   }
+  },
+  "drift30@thr+pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.7,
+     "k": 2
+    },
+    "val_objective": 0.453125
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.6,
+     "k": 2
+    },
+    "val_objective": 0.546875
+   }
+  },
+  "drift30@thr": {
+   "risk*": {
+    "params": {
+     "p_on": 0.8,
+     "k": 2
+    },
+    "val_objective": 0.453125
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.4,
+     "k": 3
+    },
+    "val_objective": 0.540625
+   }
+  },
+  "naive": {
+   "risk*": {
+    "params": {
+     "p_on": 0.15,
+     "k": 5
+    },
+    "val_objective": 0.515625
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 1.63125
+   }
+  },
+  "naive@pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.15,
+     "k": 5
+    },
+    "val_objective": 0.546875
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 3
+    },
+    "val_objective": 0.6625
+   }
+  },
+  "naive@thr+pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.7,
+     "k": 1
+    },
+    "val_objective": 0.53125
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.5,
+     "k": 3
+    },
+    "val_objective": 0.59375
+   }
+  },
+  "naive@thr": {
+   "risk*": {
+    "params": {
+     "p_on": 0.45,
+     "k": 1
+    },
+    "val_objective": 0.546875
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 5
+    },
+    "val_objective": 0.6125
+   }
+  }
+ },
+ "SCANIA": {
+  "Timestral-5M+cov+ew10": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 1
+    },
+    "val_objective": 4.148922778432501
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 5.334908342405013
+   }
+  },
+  "Timestral-5M+cov+ew10@pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 1
+    },
+    "val_objective": 2.059070796384784
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 4.541943215818199
+   }
+  },
+  "Timestral-5M+cov+ew10@thr+pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 2
+    },
+    "val_objective": 4.122626949182652
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 4.200345026792781
+   }
+  },
+  "Timestral-5M+cov+ew10@thr": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 1
+    },
+    "val_objective": 7.188982827427023
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 7.640241781205529
+   }
+  },
+  "Timestral-5M+cov": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 1
+    },
+    "val_objective": 4.514346288820023
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 5.536783604840075
+   }
+  },
+  "Timestral-5M+cov@pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 1
+    },
+    "val_objective": 2.4365570999935096
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 4.461048773669642
+   }
+  },
+  "Timestral-5M+cov@thr+pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.3,
+     "k": 1
+    },
+    "val_objective": 4.508678361208222
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 4.354456385401314
+   }
+  },
+  "Timestral-5M+cov@thr": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 1
+    },
+    "val_objective": 7.283562473156456
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 7.648385480777555
+   }
+  },
+  "Timestral-5M+ew10": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 1
+    },
+    "val_objective": 3.978658345402986
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 5.180077958254523
+   }
+  },
+  "Timestral-5M+ew10@pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 1
+    },
+    "val_objective": 1.9535055827225012
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 4.528055205149871
+   }
+  },
+  "Timestral-5M+ew10@thr+pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.25,
+     "k": 1
+    },
+    "val_objective": 4.154869890775535
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 4.2652444154680715
+   }
+  },
+  "Timestral-5M+ew10@thr": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 1
+    },
+    "val_objective": 7.218686788799451
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 7.850600508474099
+   }
+  },
+  "Timestral-5M": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 1
+    },
+    "val_objective": 4.367467341237979
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 5.421612936647054
+   }
+  },
+  "Timestral-5M@pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 1
+    },
+    "val_objective": 2.0950194891611664
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 4.326482826544485
+   }
+  },
+  "Timestral-5M@thr+pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.3,
+     "k": 1
+    },
+    "val_objective": 4.2632769705457285
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 4.14027602239659
+   }
+  },
+  "Timestral-5M@thr": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 1
+    },
+    "val_objective": 7.19215918426652
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 7.608091021248434
+   }
+  },
+  "drift30+ew10": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 1
+    },
+    "val_objective": 3.114314682330556
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 3.4424541704574487
+   }
+  },
+  "drift30+ew10@pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 1
+    },
+    "val_objective": 2.8204593321449782
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 3.9232774934999872
+   }
+  },
+  "drift30+ew10@thr+pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 1
+    },
+    "val_objective": 7.514093448128943
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 7.4605536259050655
+   }
+  },
+  "drift30+ew10@thr": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 1
+    },
+    "val_objective": 7.789169829968109
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 8.006942690566678
+   }
+  },
+  "drift30": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 1
+    },
+    "val_objective": 2.9603113139709523
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 3.2552017469696146
+   }
+  },
+  "drift30@pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 1
+    },
+    "val_objective": 2.7439975746938687
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 4.113047826873139
+   }
+  },
+  "drift30@thr+pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 1
+    },
+    "val_objective": 8.946499682840093
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 8.891226821908907
+   }
+  },
+  "drift30@thr": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 1
+    },
+    "val_objective": 9.190397176281474
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 9.366363779595103
+   }
+  },
+  "naive": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 1
+    },
+    "val_objective": 1.779416876230656
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 3.6979377345315827
+   }
+  },
+  "naive@pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 1
+    },
+    "val_objective": 1.4770517270567403
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 3.148714706372293
+   }
+  },
+  "naive@thr+pit": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 1
+    },
+    "val_objective": 1.5746312661614903
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 3.239385798066074
+   }
+  },
+  "naive@thr": {
+   "risk*": {
+    "params": {
+     "p_on": 0.1,
+     "k": 1
+    },
+    "val_objective": 3.0972160758402354
+   },
+   "quantile*": {
+    "params": {
+     "q": 0.3,
+     "k": 1
+    },
+    "val_objective": 5.7672645385898305
+   }
+  }
+ }
+}
