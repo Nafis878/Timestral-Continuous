@@ -32,6 +32,7 @@ from tcl import data as D
 from tcl.forecasters import local_weights
 from tcl.health import ALPHAS, ewma, fit_health_index  # noqa: F401  (ALPHAS documents the ridge grid)
 from run_zero_shot import unit_grid
+from tcl.cli import check_args
 
 
 def ridge(units, cap, alpha):
@@ -156,6 +157,7 @@ def main():
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--overwrite", action="store_true")
     a = ap.parse_args()
+    check_args(a)
 
     import torch
     from safetensors.torch import save_file

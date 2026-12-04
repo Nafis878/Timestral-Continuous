@@ -25,6 +25,7 @@ from tcl import data as D
 from tcl.forecasters import load_forecaster
 from tcl.health import fit_health_index
 from tcl.rul import failure_cdf, grid
+from tcl.cli import check_args
 
 CHUNK = 4096                                            # rows per failure-CDF chunk (keeps float64 copies small)
 
@@ -188,6 +189,7 @@ def main():
     ap.add_argument("--save_quantiles", action="store_true",
                     help="also store the HI quantile forecasts (needed by calibrate.py to re-choose the threshold)")
     a = ap.parse_args()
+    check_args(a)
 
     os.makedirs(a.out, exist_ok=True)
     logf = open(os.path.join(a.out, "run.log"), "a", encoding="utf-8")

@@ -32,6 +32,7 @@ import analyze as A
 from tcl import metrics as M
 from tcl import supervised as S
 from tcl.rul import risk_within, rul_quantile
+from tcl.cli import check_args
 
 THETA = 30
 P_ON = np.round(np.arange(0.10, 0.96, 0.05), 2)
@@ -104,6 +105,7 @@ def main():
                                                        "TSMixer", "CATT+TCT"])
     ap.add_argument("--miss_weight", type=float, default=10.0, help="a missed failure counts as this many false alarms")
     a = ap.parse_args()
+    check_args(a, results=a.results)
     os.makedirs(a.out, exist_ok=True)
     rows, chosen = [], {}
     for ddir in sorted(glob.glob(os.path.join(a.results, "*"))):
@@ -170,6 +172,8 @@ def main():
                                      "rule": rule, "params": "per seed",
                                      **{k: float(np.nanmean([s[rule][k] for s in ps])) for k in ps[0][rule]}})
     df = pd.DataFrame(rows)
+    if df.empty:
+        raise SystemExit(f"no test__*.npz results found under {a.results}/<data set>/ (run Stage 1c first)")
     df.to_csv(os.path.join(a.out, "alarm_policies.csv"), index=False)
     json.dump(chosen, open(os.path.join(a.out, "alarm_policies_chosen.json"), "w"), indent=1)
     with open(os.path.join(a.out, "ALARMS.md"), "w", encoding="utf-8") as fh:

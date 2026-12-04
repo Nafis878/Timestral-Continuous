@@ -20,6 +20,7 @@ import sys
 import pandas as pd
 
 from tcl import data as D
+from tcl.cli import check_args
 
 M5 = "mistralai/Timestral-5M"
 
@@ -42,6 +43,7 @@ def main():
     ap.add_argument("--crb_dirs", nargs="*", default=[])
     ap.add_argument("--device", default="cuda")
     a = ap.parse_args()
+    check_args(a)
     py, cov = sys.executable, [] if a.no_covariates else ["--covariates"]
     ck = os.path.join(a.root, "checkpoints")
     frames = []

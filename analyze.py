@@ -23,6 +23,7 @@ import pandas as pd
 from tcl import metrics as M
 from tcl import supervised as S
 from tcl.rul import crps, grid, rul_quantile, risk_within
+from tcl.cli import check_args
 
 CRB_NAME = {"CMAPSS-FD001": ("CMAPSS-FD001", "FD001"), "CMAPSS-FD002": ("CMAPSS-FD002", "FD002"),
             "CMAPSS-FD003": ("CMAPSS-FD003", "FD003"), "CMAPSS-FD004": ("CMAPSS-FD004", "FD004"),
@@ -165,6 +166,7 @@ def main():
     ap.add_argument("--ratio", type=float, default=10.0, help="cost of an unplanned failure / preventive action")
     ap.add_argument("--out", default="results/analysis")
     a = ap.parse_args()
+    check_args(a, results=a.results)
     os.makedirs(a.out, exist_ok=True)
     rows = []
     for ddir in sorted(glob.glob(os.path.join(a.results, "*"))):

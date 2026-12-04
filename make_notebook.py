@@ -13,6 +13,7 @@ drive.mount("/content/drive")
 BASE = "/content/drive/MyDrive/Timestral_Continuous"   # created in whichever Google account is mounted
 RUN_NAME = "stage1c_5m"                               # keep it to resume; change it for a fresh run
 RES = f"{BASE}/{RUN_NAME}"
+CRB_RERUN = f"{BASE}/crb_rerun"                     # retrained supervised models (section 9)
 os.environ["TC_DATA"] = f"{BASE}/data"                  # raw data, downloaded once from the pinned public files
 os.environ["TC_WEIGHTS"] = "/content/timestral_weights"  # weights on the local disk, NOT on Drive (public, no login)
 for d in (RES, os.environ["TC_DATA"]):
@@ -90,7 +91,9 @@ files.download(z)"""),
     ("md", "## 8. (c) Alarm rules with fewer false alarms (CPU, about 10 min)\n"
            "Rules chosen on validation units only (persistence, risk and quantile alarms), compared with the "
            "supervised models under the same fixed rules. Uses the Stage 1c results above."),
-    ("code", """CRB_RERUN = f"{BASE}/crb_rerun"                     # filled by section 9; harmless if still empty
+    ("code", """assert all(v in globals() for v in ("RES", "CRB", "CRB_RERUN", "W")), "run cells 1, 2 and 6 first (runtime was restarted)"
+import shutil
+from google.colab import files
 !python alarm_policy.py --results "{RES}" --out "{RES}/alarms" --crb_dirs "{CRB_RERUN}" "{CRB}"
 z = shutil.make_archive("/content/tc_alarms", "zip", f"{RES}/alarms")
 files.download(z)"""),
@@ -98,7 +101,11 @@ files.download(z)"""),
            "Retrains benchmark models with the benchmark's own code (pinned commit, read-only) and saves their "
            "validation predictions too, so each gets a predictive distribution from its validation residuals "
            "(`<model>@resid`): the fair counterpart of Timestral `@pit`. Resumable."),
-    ("code", """!python crb_rerun.py --out "{CRB_RERUN}" --models TSMixer DAST LSTM HistGB --seeds 42 43 44
+    ("code", """assert all(v in globals() for v in ("RES", "CRB", "CRB_RERUN", "W")), "run cells 1, 2 and 6 first (runtime was restarted)"
+import shutil
+from google.colab import files
+os.makedirs(f"{RES}/analysis_resid", exist_ok=True)
+!python crb_rerun.py --out "{CRB_RERUN}" --models TSMixer DAST LSTM HistGB --seeds 42 43 44
 !python analyze.py --results "{RES}" --out "{RES}/analysis_resid" --crb_dirs "{CRB_RERUN}" "{CRB}"
 !python alarm_policy.py --results "{RES}" --out "{RES}/alarms" --crb_dirs "{CRB_RERUN}" "{CRB}"
 for f in ("runs.jsonl",):
@@ -111,7 +118,10 @@ files.download(z)"""),
            "For N = 5, 10, 20 and all training units: fine-tune on each data set, then compare the fine-tuned "
            "model, zero-shot Timestral and the baselines (all on the same N-unit health index) with the supervised "
            "models. Resumable; drop values from `--n_units` to save time."),
-    ("code", """S2 = f"{BASE}/stage2"
+    ("code", """assert all(v in globals() for v in ("BASE", "CRB", "CRB_RERUN", "W")), "run cells 1, 2 and 6 first (runtime was restarted)"
+import shutil
+from google.colab import files
+S2 = f"{BASE}/stage2"
 !python stage2.py --root "{S2}" --n_units 5 10 20 0 --crb_dirs "{CRB_RERUN}" "{CRB}"
 os.makedirs("/content/tc_stage2", exist_ok=True)
 for f in ("stage2_summary.csv", "finetune_log.csv"):

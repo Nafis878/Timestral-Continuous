@@ -22,6 +22,7 @@ import os
 import numpy as np
 
 from tcl.rul import crps, failure_cdf, pit
+from tcl.cli import check_args
 
 CHUNK = 4096
 P_GRID = np.linspace(0.0, 1.0, 201)
@@ -80,6 +81,7 @@ def main():
     ap.add_argument("--models", nargs="*", default=None, help="only these model labels (default: all)")
     ap.add_argument("--overwrite", action="store_true")
     a = ap.parse_args()
+    check_args(a, results=a.results)
     report = {}
     for ddir in sorted(glob.glob(os.path.join(a.results, "*"))):
         name = os.path.basename(ddir)

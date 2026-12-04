@@ -26,6 +26,7 @@ import time
 import traceback
 
 import numpy as np
+from tcl.cli import check_args
 
 CRB_REPO = "https://github.com/Nafis878/Continuous-.git"
 CRB_COMMIT = "9a1ccdcbc7e30e980822e35166f2432da02dc903"     # the benchmark version whose test predictions are stored
@@ -80,6 +81,7 @@ def main():
     ap.add_argument("--epochs", type=int, default=None, help="default: the benchmark's")
     ap.add_argument("--patience", type=int, default=None, help="default: the benchmark's")
     a = ap.parse_args()
+    check_args(a)
 
     checkout(a.crb_dir)
     link_data(a.crb_dir)
