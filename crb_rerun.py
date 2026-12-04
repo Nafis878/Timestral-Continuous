@@ -80,6 +80,10 @@ def main():
     ap.add_argument("--seeds", type=int, nargs="+", default=[42, 43, 44])
     ap.add_argument("--epochs", type=int, default=None, help="default: the benchmark's")
     ap.add_argument("--patience", type=int, default=None, help="default: the benchmark's")
+    ap.add_argument("--n_units", type=int, nargs="+", default=[0],
+                    help="train on N training units only (0 = all). The units are the ones Timestral is fine-tuned on "
+                         "(tcl.data.subset_train: same split, same draw); runs are saved as <model>-n<N>-u<unit seed>")
+    ap.add_argument("--unit_seeds", type=int, nargs="+", default=[0])
     a = ap.parse_args()
     check_args(a)
 
@@ -93,42 +97,63 @@ def main():
     patience = a.patience or RB.PATIENCE
     os.makedirs(a.out, exist_ok=True)
     log_path = os.path.join(a.out, "runs.jsonl")
+    subsets = [(n, us) for n in a.n_units for us in (a.unit_seeds if n else [0])]
     for ds in a.datasets:
-        todo = [(m, s) for m in a.models for s in a.seeds
-                if not all(os.path.exists(os.path.join(a.out, p, ds, f"{m}__s{s}.npz"))
-                           for p in ("predictions", "predictions_val"))]
-        if not todo:
-            print(f"=== {ds}: all runs done", flush=True)
-            continue
-        bundle = build_bundle(ALL_DATASETS[ds]())
-        print(f"=== {ds}: windows train/val/test {len(bundle['y_train'])}/{len(bundle['y_val'])}/"
-              f"{len(bundle['y_test'])}, {len(todo)} runs to do", flush=True)
-        for m, s in todo:
-            t0 = time.time()
-            try:
-                model = RB.make_model(m, s, bundle, epochs, patience)
-                row, test = evaluate(model, bundle, return_predictions=True)
-                pv = _predict(model, bundle["X_val"], bundle["u_val"], bundle.get("t_val"))
-                val = {"y": np.asarray(bundle["y_val"], np.float32), "p": pv.astype(np.float32),
-                       "u": np.asarray(bundle["u_val"]).astype(np.int64),
-                       # readout index, as in the stored test files (irregular data keep real time in t_val)
-                       "t": np.asarray(bundle.get("c_val", bundle["t_val"])).astype(np.int64)}
-                for sub, arrs in (("predictions", test), ("predictions_val", val)):
-                    d = os.path.join(a.out, sub, ds)
-                    os.makedirs(d, exist_ok=True)
-                    tmp = os.path.join(d, f"{m}__s{s}.tmp.npz")
-                    np.savez_compressed(tmp, **arrs)
-                    os.replace(tmp, os.path.join(d, f"{m}__s{s}.npz"))
-                rec = {"dataset": ds, "model": m, "seed": s, "status": "ok", "rmse": row.get("rmse"),
-                       "val_rmse": row.get("val_rmse"), "seconds": round(time.time() - t0, 1)}
-                print(f"  {m} seed {s}: test RMSE {row['rmse']:.2f}, val RMSE {row['val_rmse']:.2f} "
-                      f"({time.time() - t0:.0f}s)", flush=True)
-            except Exception as e:  # noqa: BLE001
-                traceback.print_exc()
-                rec = {"dataset": ds, "model": m, "seed": s, "status": f"error: {type(e).__name__}: {e}"}
-            with open(log_path, "a", encoding="utf-8") as fh:
-                fh.write(json.dumps(rec) + "\n")
+        pack = None
+        for n, us in subsets:
+            sfx = f"-n{n}-u{us}" if n else ""
+            todo = [(m, s) for m in a.models for s in a.seeds
+                    if not all(os.path.exists(os.path.join(a.out, p, ds, f"{m}{sfx}__s{s}.npz"))
+                               for p in ("predictions", "predictions_val"))]
+            if not todo:
+                print(f"=== {ds}{sfx}: all runs done", flush=True)
+                continue
+            pack = pack or ALL_DATASETS[ds]()
+            p = dict(pack)
+            units = sorted(pack["train_df"]["unit"].unique().tolist())
+            if n and n < len(units):                     # = tcl.data.subset_train (units sorted by id)
+                rng = np.random.default_rng(1000 + us)
+                keep = [units[i] for i in np.sort(rng.choice(len(units), n, replace=False))]
+                p["train_df"] = pack["train_df"][pack["train_df"]["unit"].isin(keep)].reset_index(drop=True)
+            else:
+                keep = units
+            bundle = build_bundle(p)
+            print(f"=== {ds}{sfx}: {len(keep)} training units ({len(np.unique(bundle['u_train']))} with a full "
+                  f"window), windows train/val/test {len(bundle['y_train'])}/{len(bundle['y_val'])}/"
+                  f"{len(bundle['y_test'])}, {len(todo)} runs to do", flush=True)
+            run_all(a, ds, sfx, n, us, keep if n else None, todo, bundle, RB, _predict, evaluate, epochs, patience,
+                    log_path)
     print("done", flush=True)
+
+
+def run_all(a, ds, sfx, n, us, keep, todo, bundle, RB, _predict, evaluate, epochs, patience, log_path):
+    """Train, predict (test and validation windows) and save every (model, seed) in todo."""
+    for m, s in todo:
+        t0 = time.time()
+        try:
+            model = RB.make_model(m, s, bundle, epochs, patience)
+            row, test = evaluate(model, bundle, return_predictions=True)
+            pv = _predict(model, bundle["X_val"], bundle["u_val"], bundle.get("t_val"))
+            val = {"y": np.asarray(bundle["y_val"], np.float32), "p": pv.astype(np.float32),
+                   "u": np.asarray(bundle["u_val"]).astype(np.int64),
+                   # readout index, as in the stored test files (irregular data keep real time in t_val)
+                   "t": np.asarray(bundle.get("c_val", bundle["t_val"])).astype(np.int64)}
+            for sub, arrs in (("predictions", test), ("predictions_val", val)):
+                d = os.path.join(a.out, sub, ds)
+                os.makedirs(d, exist_ok=True)
+                tmp = os.path.join(d, f"{m}{sfx}__s{s}.tmp.npz")
+                np.savez_compressed(tmp, **arrs)
+                os.replace(tmp, os.path.join(d, f"{m}{sfx}__s{s}.npz"))
+            rec = {"dataset": ds, "model": m + sfx, "seed": s, "status": "ok", "rmse": row.get("rmse"),
+                   "val_rmse": row.get("val_rmse"), "seconds": round(time.time() - t0, 1),
+                   "n_units": n or "all", "unit_seed": us, "units": keep}
+            print(f"  {m}{sfx} seed {s}: test RMSE {row['rmse']:.2f}, val RMSE {row['val_rmse']:.2f} "
+                  f"({time.time() - t0:.0f}s)", flush=True)
+        except Exception as e:  # noqa: BLE001
+            traceback.print_exc()
+            rec = {"dataset": ds, "model": m + sfx, "seed": s, "status": f"error: {type(e).__name__}: {e}"}
+        with open(log_path, "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(rec) + "\n")
 
 
 if __name__ == "__main__":

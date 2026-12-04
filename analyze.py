@@ -163,6 +163,9 @@ def main():
     ap.add_argument("--crb_models", nargs="*", default=["MeanRUL", "Ridge", "HistGB", "LSTM", "BiLSTM-Attn", "CNN1D",
                                                        "CNN-LSTM", "TCN", "TCN+TCT", "Transformer", "DAST", "TSMixer",
                                                        "CATT", "CATT+TCT", "STAR"])
+    ap.add_argument("--extra_crb_models", nargs="*", default=[],
+                    help="also scored, but not used to choose the shared test readouts (e.g. TSMixer-n20-u0 from "
+                         "crb_rerun.py --n_units, which trains on the same test windows)")
     ap.add_argument("--ratio", type=float, default=10.0, help="cost of an unplanned failure / preventive action")
     ap.add_argument("--out", default="results/analysis")
     a = ap.parse_args()
@@ -192,7 +195,7 @@ def main():
             rows.append({"dataset": name, "model": model, "family": "zero-shot", **r})
             print(name, model, {k: round(v, 3) for k, v in r.items() if isinstance(v, float)}, flush=True)
         refm = subset(ref, mask)
-        for model in a.crb_models:
+        for model in a.crb_models + [m for m in a.extra_crb_models if m not in a.crb_models]:
             per_seed, per_seed_cal = [], []
             for f in sorted(runs.get(model, [])):
                 pred, agree = match_crb(refm, f)

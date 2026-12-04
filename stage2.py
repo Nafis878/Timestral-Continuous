@@ -43,6 +43,9 @@ def main():
     ap.add_argument("--steps", type=int, default=600)
     ap.add_argument("--lr", type=float, default=5e-5)
     ap.add_argument("--crb_dirs", nargs="*", default=[])
+    ap.add_argument("--crb_n_root", default="", help="crb_rerun.py --n_units output: supervised models trained on "
+                                                      "the same N units (<model>-n<N>-u<seed>), scored alongside")
+    ap.add_argument("--crb_n_models", nargs="*", default=["TSMixer", "DAST", "LSTM", "HistGB"])
     ap.add_argument("--device", default="cuda")
     a = ap.parse_args()
     check_args(a)
@@ -67,8 +70,10 @@ def main():
                 run([py, "run_zero_shot.py", *common, "--smooth", str(a.smooth), *cov, "--models",
                      f"timestral:{M5}", f"timestral-ft:{ck}/{{dataset}}/{name}"])
                 run([py, "calibrate.py", "--results", res])
+                crb = ([a.crb_n_root] if a.crb_n_root and n else []) + a.crb_dirs
+                extra = [f"{m}-n{n}-u{us}" for m in a.crb_n_models] if a.crb_n_root and n else []
                 run([py, "analyze.py", "--results", res, "--out", os.path.join(res, "analysis"),
-                     *(["--crb_dirs", *a.crb_dirs] if a.crb_dirs else [])])
+                     *(["--crb_dirs", *crb] if crb else []), *(["--extra_crb_models", *extra] if extra else [])])
             except subprocess.CalledProcessError as e:       # keep going with the other N / unit seeds
                 failed.append(f"{tag}: {' '.join(map(str, e.cmd[1:4]))}")
                 print(f"\n[FAILED] {tag} (error above); continuing with the next run", flush=True)
