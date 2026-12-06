@@ -140,6 +140,18 @@ if os.path.exists(f"{CRB_N}/runs.jsonl"):
     shutil.copy(f"{CRB_N}/runs.jsonl", "/content/tc_stage2/crb_rerun_n_runs.jsonl")
 z = shutil.make_archive("/content/tc_stage2", "zip", "/content/tc_stage2")
 files.download(z)"""),
+    ("md", "## 11. Controls for the paper (GPU, about 7 h; resumable)\n"
+           "Same architecture trained from scratch (does pretraining matter?), a Bayesian Wiener degradation model "
+           "and Chronos-2 / Chronos-Bolt zero-shot, all on the same N-unit health index, then paired tests."),
+    ("code", """S2, CRB_N = f"{BASE}/stage2", f"{BASE}/crb_rerun_n"
+EXTRA = ["wiener", "chronos:amazon/chronos-2", "chronos:amazon/chronos-bolt-base"]
+for SEED in ("0", "1", "2"):
+    for args in (["--init", "scratch", "--n_units", "5", "20", *(["0"] if SEED == "0" else [])],
+                 ["--n_units", "10"]):
+        r = subprocess.run([sys.executable, "stage2.py", "--root", S2, *args, "--unit_seeds", SEED,
+                            "--extra_models", *EXTRA, "--crb_n_root", CRB_N, "--crb_dirs", CRB_RERUN, CRB])
+        print(f"=== draw {SEED} {args[:2]}:", "FAILED (see above)" if r.returncode else "OK")
+!python stats.py --summary "{S2}/stage2_summary.csv" --runs "{S2}" --out "{S2}/stats\""""),
 ]
 
 

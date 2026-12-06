@@ -139,6 +139,10 @@ def main():
     ap.add_argument("--dataset", required=True)
     ap.add_argument("--out", required=True, help="root folder; the checkpoint goes to <out>/<data set>/<name>")
     ap.add_argument("--base", default="mistralai/Timestral-5M")
+    ap.add_argument("--init", choices=["pretrained", "scratch"], default="pretrained",
+                    help="scratch: the same architecture with random weights (the control for pretraining); "
+                         "use a larger --lr and more --steps, e.g. 1e-3 and 3000")
+    ap.add_argument("--warmup", type=int, default=20, help="linear learning-rate warm-up steps")
     ap.add_argument("--n_units", type=int, default=0, help="training units used (0 = all)")
     ap.add_argument("--unit_seed", type=int, default=0)
     ap.add_argument("--smooth", type=int, default=10, help="causal EWMA span of the HI (as run_zero_shot --smooth)")
@@ -163,7 +167,8 @@ def main():
     from safetensors.torch import save_file
     from timestral import TimestralForecaster as TF
 
-    name = (a.base.split("/")[-1] + f"-ft-n{a.n_units or 'all'}-u{a.unit_seed}"
+    name = (a.base.split("/")[-1] + ("-scratch" if a.init == "scratch" else "-ft")
+            + f"-n{a.n_units or 'all'}-u{a.unit_seed}"
             + ("+cov" if a.covariates else "") + (f"+ew{a.smooth}" if a.smooth > 1 else ""))
     odir = os.path.join(a.out, a.dataset, name)
     if os.path.exists(os.path.join(odir, "model.safetensors")) and not a.overwrite:
@@ -185,6 +190,18 @@ def main():
 
     wdir = local_weights(a.base)
     tf = TF.from_pretrained(wdir, device=a.device)
+    if a.init == "scratch":                       # same architecture and config, randomly initialised
+        from timestral.model import TimestralModel
+        fresh = TimestralModel(tf.model.config)   # the architecture's own (PyTorch default) initialisation
+        with torch.no_grad():
+            for p in fresh.parameters():          # the forecast query starts at exactly 0: break the symmetry
+                if p.abs().sum() == 0 and p.dim() == 1 and p.numel() == tf.model.config.d_model:
+                    p.normal_(0.0, 0.02)
+        fresh.to(device=a.device, dtype=torch.float32)
+        fresh.transformer.rope.rebuild_inv_freq()
+        tf = TF(fresh.eval())
+        print(f"  random initialisation ({sum(p.numel() for p in fresh.parameters()) / 1e6:.1f}M parameters)",
+              flush=True)
     if a.covariates and not tf.supports_covariates:
         raise SystemExit(f"{a.base} cannot take covariates")
     model = tf.model
@@ -204,12 +221,13 @@ def main():
         return tot / max(n, 1)
 
     opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=a.weight_decay)
-    sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1.0, (s + 1) / 20))   # short warm-up
+    sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1.0, (s + 1) / max(a.warmup, 1)))
     best = val_loss()
     zero_shot = best
     best_state = {k: v.detach().clone() for k, v in model.state_dict().items()}
     best_step, bad, hist = 0, 0, [{"step": 0, "val": best}]
-    print(f"  step 0 (zero-shot): validation pinball {best:.5f}", flush=True)
+    print(f"  step 0 ({'zero-shot' if a.init == 'pretrained' else 'random weights'}): validation pinball "
+          f"{best:.5f}", flush=True)
     t0, run = time.time(), []
     for step in range(1, a.steps + 1):
         model.train()
@@ -243,7 +261,7 @@ def main():
     tmp = os.path.join(odir, "model.tmp.safetensors")
     save_file({k: v.detach().cpu().contiguous() for k, v in best_state.items()}, tmp)
     shutil.copyfile(os.path.join(wdir, "config.json"), os.path.join(odir, "config.json"))
-    json.dump({"dataset": a.dataset, "base": a.base, "n_units": len(ds.train), "unit_seed": a.unit_seed,
+    json.dump({"dataset": a.dataset, "base": a.base, "init": a.init, "n_units": len(ds.train), "unit_seed": a.unit_seed,
                "train_uids": [int(u.uid) for u in ds.train], "smooth": a.smooth, "covariates": a.covariates,
                "steps_run": hist[-1]["step"], "best_step": best_step, "val_zero_shot": zero_shot, "val_best": best,
                "improved": best_step > 0, "args": vars(a), "history": hist, "seconds": round(time.time() - t0, 1)},

@@ -136,12 +136,113 @@ class NaiveForecaster(_Statistical):
         return out
 
 
+class ChronosForecaster:
+    """Amazon Chronos-2 (past covariates supported) or Chronos-Bolt, zero-shot (chronos-forecasting package).
+    Leading NaNs (left padding of the batch) are removed per series; remaining gaps are passed as NaN (missing).
+    Horizons beyond the model's native length are produced by the package's own autoregressive rollout."""
+
+    def __init__(self, repo, device="cuda", use_covariates=False):
+        import torch
+        from chronos import BaseChronosPipeline
+
+        if device == "cuda" and not torch.cuda.is_available():
+            raise RuntimeError("CUDA requested but no GPU is visible (Colab: Runtime -> Change runtime type -> T4)")
+        self.p = BaseChronosPipeline.from_pretrained(repo, device_map=device, torch_dtype=torch.float32)
+        self.is2 = type(self.p).__name__ == "Chronos2Pipeline"
+        self.levels = LEVELS21 if self.is2 else (0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9)   # the model's own
+        self.use_covariates = bool(use_covariates) and self.is2
+        if use_covariates and not self.is2:
+            print(f"[warn] {repo} takes no covariates; forecasting the health index alone")
+        self.name = f"chronos:{repo}" + ("+cov" if self.use_covariates else "")
+
+    def forecast(self, context, H, past_cov=None):
+        import warnings
+
+        import torch
+        B, _, T = context.shape
+        first = [int(np.argmax(np.isfinite(context[b, 0]))) for b in range(B)]
+        kw = {"prediction_length": H, "quantile_levels": list(self.levels)}
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")                 # "prediction length > model's" rollout notice
+            if self.is2:
+                inputs = []
+                for b in range(B):
+                    d = {"target": context[b, 0, first[b]:].astype(np.float32)}
+                    if self.use_covariates and past_cov is not None:
+                        d["past_covariates"] = {f"c{j}": past_cov[b, j, first[b]:].astype(np.float32)
+                                                for j in range(past_cov.shape[1])}
+                    inputs.append(d)
+                q, _ = self.p.predict_quantiles(inputs, **kw)
+                q = np.stack([x[0].float().cpu().numpy() for x in q])            # (B, H, Q)
+            else:
+                q, _ = self.p.predict_quantiles([torch.tensor(context[b, 0, first[b]:]) for b in range(B)], **kw)
+                q = q.float().cpu().numpy()
+        return np.sort(q.astype(np.float32), axis=-1)
+
+
+class WienerForecaster(_Statistical):
+    """Classical degradation model: Wiener process with drift, x(t+h) = x(t) + mu h + sigma B(h).
+
+    Fitted on the training units' HI series (`fit`, called by run_zero_shot.py with out-of-fold series):
+    per unit, the drift is the least-squares slope over its last `window` grid steps (the degradation phase,
+    window = the RUL cap), giving a population prior mu ~ N(m0, s0^2); sigma^2 is the pooled variance of the
+    one-step increments around that slope. For a new unit the drift is updated from its own last `window` steps
+    (conjugate normal: Brownian increments are sufficient through x_end - x_start), and the forecast is
+    N(x_t + mu_post h, sigma^2 h + v_post h^2) (Si et al., Eur. J. Oper. Res. 2012, Bayesian Wiener RUL)."""
+
+    name = "wiener"
+
+    def __init__(self, window=None):
+        super().__init__()
+        self.window, self.m0, self.s0, self.sig = window, None, None, None
+
+    def fit(self, series, window):
+        self.window = int(window)
+        slopes, res = [], []
+        for s in series:
+            t = np.flatnonzero(np.isfinite(s))
+            t = t[t >= t[-1] - self.window] if len(t) else t
+            if len(t) < 3:
+                continue
+            y = s[t]
+            k = np.polyfit(t, y, 1)[0]
+            slopes.append(k)
+            dt_, dy = np.diff(t), np.diff(y)
+            res.append((dy - k * dt_) / np.sqrt(dt_))
+        slopes = np.asarray(slopes)
+        self.m0 = float(np.mean(slopes))
+        self.s0 = float(max(np.std(slopes), 1e-6))
+        self.sig = float(max(np.std(np.concatenate(res)), 1e-6))
+        return self
+
+    def forecast(self, context, H, past_cov=None):
+        if self.m0 is None:
+            raise RuntimeError("WienerForecaster.fit was not called (run it through run_zero_shot.py)")
+        B, _, T = context.shape
+        out = np.zeros((B, H, len(self.levels)), np.float32)
+        h = np.arange(1, H + 1, dtype=np.float64)
+        for b in range(B):
+            t, y = self._observed(context[b, 0])
+            t, y = t[t >= t[-1] - self.window], y[t >= t[-1] - self.window]
+            span = float(t[-1] - t[0]) if len(t) > 1 else 0.0
+            prec = 1.0 / self.s0 ** 2 + span / self.sig ** 2
+            mu = (self.m0 / self.s0 ** 2 + (float(y[-1] - y[0]) if span else 0.0) / self.sig ** 2) / prec
+            mean = y[-1] + mu * (T - 1 - t[-1] + h)
+            sd = np.sqrt(self.sig ** 2 * (T - 1 - t[-1] + h) + (T - 1 - t[-1] + h) ** 2 / prec)
+            out[b] = mean[:, None] + sd[:, None] * self.z[None]
+        return out
+
+
 def load_forecaster(spec, device="cuda", use_covariates=False):
     if spec == "naive":
         return NaiveForecaster()
+    if spec == "wiener":
+        return WienerForecaster()
     if spec.startswith("drift"):
         return DriftForecaster(int(spec[5:] or 30))
     kind, _, arg = spec.partition(":")
     if kind in ("timestral", "timestral-ft"):         # timestral-ft:<folder with config.json + model.safetensors>
         return TimestralForecaster(arg, device, use_covariates)
+    if kind == "chronos":                             # chronos:amazon/chronos-2, chronos:amazon/chronos-bolt-small
+        return ChronosForecaster(arg, device, use_covariates)
     raise ValueError(f"unknown forecaster {spec!r}")

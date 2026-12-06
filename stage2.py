@@ -40,8 +40,13 @@ def main():
     ap.add_argument("--unit_seeds", type=int, nargs="+", default=[0])
     ap.add_argument("--smooth", type=int, default=10)
     ap.add_argument("--no_covariates", action="store_true")
-    ap.add_argument("--steps", type=int, default=600)
-    ap.add_argument("--lr", type=float, default=5e-5)
+    ap.add_argument("--init", choices=["pretrained", "scratch"], default="pretrained",
+                    help="scratch: train the same architecture from random weights (control for pretraining)")
+    ap.add_argument("--steps", type=int, default=None, help="default 600 (pretrained) / 3000 (scratch)")
+    ap.add_argument("--lr", type=float, default=None, help="default 5e-5 (pretrained) / 1e-3 (scratch)")
+    ap.add_argument("--extra_models", nargs="*", default=[],
+                    help="more forecasters on the same N-unit HI, e.g. wiener chronos:amazon/chronos-2 "
+                         "chronos:amazon/chronos-bolt-base (run with the same smoothing and covariates)")
     ap.add_argument("--crb_dirs", nargs="*", default=[])
     ap.add_argument("--crb_n_root", default="", help="crb_rerun.py --n_units output: supervised models trained on "
                                                       "the same N units (<model>-n<N>-u<seed>), scored alongside")
@@ -49,26 +54,32 @@ def main():
     ap.add_argument("--device", default="cuda")
     a = ap.parse_args()
     check_args(a)
+    scratch = a.init == "scratch"
+    steps = a.steps or (3000 if scratch else 600)
+    lr = a.lr or (1e-3 if scratch else 5e-5)
+    sched = ["--warmup", "100", "--val_every", "100", "--patience", "6"] if scratch else []
     py, cov = sys.executable, [] if a.no_covariates else ["--covariates"]
     ck = os.path.join(a.root, "checkpoints")
     frames, failed = [], []
     for n in a.n_units:
-        for us in a.unit_seeds:
+        for us in (a.unit_seeds if n else [0] if 0 in a.unit_seeds else []):   # all units: draws are identical
             tag = f"n{n or 'all'}_u{us}"
             res = os.path.join(a.root, tag)
-            name = (M5.split("/")[-1] + f"-ft-n{n or 'all'}-u{us}" + ("" if a.no_covariates else "+cov")
+            name = (M5.split("/")[-1] + ("-scratch" if scratch else "-ft") + f"-n{n or 'all'}-u{us}" + ("" if a.no_covariates else "+cov")
                     + (f"+ew{a.smooth}" if a.smooth > 1 else ""))
             try:
                 for ds in a.datasets:
                     run([py, "finetune.py", "--dataset", ds, "--out", ck, "--n_units", str(n), "--unit_seed", str(us),
-                         "--smooth", str(a.smooth), "--steps", str(a.steps), "--lr", str(a.lr), "--device", a.device,
-                         *cov])
+                         "--smooth", str(a.smooth), "--steps", str(steps), "--lr", str(lr), "--device", a.device,
+                         "--init", a.init, *sched, *cov])
                 common = ["--out", res, "--datasets", *a.datasets, "--n_units", str(n), "--unit_seed", str(us),
                           "--device", a.device, "--save_quantiles"]
                 run([py, "run_zero_shot.py", *common, "--models", "hi-direct"])
                 run([py, "run_zero_shot.py", *common, "--smooth", str(a.smooth), "--models", "drift30", "naive"])
                 run([py, "run_zero_shot.py", *common, "--smooth", str(a.smooth), *cov, "--models",
                      f"timestral:{M5}", f"timestral-ft:{ck}/{{dataset}}/{name}"])
+                if a.extra_models:
+                    run([py, "run_zero_shot.py", *common, "--smooth", str(a.smooth), *cov, "--models", *a.extra_models])
                 run([py, "calibrate.py", "--results", res])
                 crb = ([a.crb_n_root] if a.crb_n_root and n else []) + a.crb_dirs
                 extra = [f"{m}-n{n}-u{us}" for m in a.crb_n_models] if a.crb_n_root and n else []
@@ -96,7 +107,7 @@ def main():
             j = json.load(open(f))
             rows.append({k: j[k] for k in ("dataset", "n_units", "unit_seed", "best_step", "steps_run",
                                            "val_zero_shot", "val_best", "improved", "seconds")}
-                        | {"checkpoint": os.path.basename(os.path.dirname(f))})
+                        | {"init": j.get("init", "pretrained"), "checkpoint": os.path.basename(os.path.dirname(f))})
         pd.DataFrame(rows).sort_values(["dataset", "n_units"]).to_csv(os.path.join(a.root, "finetune_log.csv"),
                                                                        index=False)
     print(f"\nwrote {a.root}/stage2_summary.csv and finetune_log.csv")

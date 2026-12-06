@@ -34,6 +34,9 @@ def label(spec, cov, smooth=0):
     if spec.startswith("timestral-ft:"):                 # the fine-tuned checkpoint's folder name
         s = os.path.basename(spec.rstrip("/").split(":", 1)[1])
         return s                                          # its name already says +cov / +ew
+    if spec.startswith("chronos:"):                      # chronos:amazon/chronos-2 -> chronos-2(+cov)
+        s = spec.split("/")[-1] + ("+cov" if cov and "chronos-2" in spec else "")
+        return s + (f"+ew{smooth}" if smooth and smooth > 1 else "")
     s = spec.replace("timestral:mistralai/", "").replace("timestral:", "").replace("/", "_")
     s += "+cov" if cov and spec.startswith("timestral") else ""
     return s + (f"+ew{smooth}" if smooth and smooth > 1 and spec != "hi-direct" else "")
@@ -249,6 +252,12 @@ def main():
                         failed.append(f"{name}/{split}/{spec}")
                         continue
                     f = forecasters[spec]
+                    if hasattr(f, "fit"):                   # classical model: fit on THIS data set's training units
+                        from finetune import out_of_fold_series   # noqa: E402 (finetune imports this module)
+                        tr = [unit_grid(u, h, ds.dt, ds.regular)[1]
+                              for u, h in zip(ds.train, out_of_fold_series(ds, hi))]
+                        f.fit(tr, window=K)
+                        log(f"    {spec}: drift prior {f.m0:.5f} +- {f.s0:.5f} per step, diffusion {f.sig:.5f}")
                     ckpt = path[:-4] + ".partial.npz"
                     if a.save_quantiles:                    # keep the quantiles on the RUL grid, CDF afterwards
                         Qs = run_forecaster(f, pts, H, a.batch, log, to_cdf=lambda q: q[:, :K],

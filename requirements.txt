@@ -8,3 +8,6 @@ huggingface_hub>=0.23
 safetensors>=0.4
 # Timestral inference package, pinned to a commit (weights come from the Hugging Face Hub, Modified MIT licence)
 timestral @ git+https://github.com/mistralai/timestral.git@a534bdbd244d64f3d9d743f46c7bf6fc330ed4ff
+# Second foundation model for the comparison (Amazon Chronos-2 / Chronos-Bolt, Apache-2.0)
+chronos-forecasting==2.3.2
+scipy>=1.10
