@@ -9,7 +9,8 @@ test unit forecast HI over the horizon and turn the quantile forecast into a fai
       --out results/zero_shot
 
 Models: timestral:<hub repo> (add --covariates to also feed the top sensors as past covariates), drift<W>,
-naive, and hi-direct (the HI read as RUL without forecasting: the regression ablation).
+naive, hi-direct (the HI read as RUL without forecasting: the regression ablation), wiener, chronos:<hub repo>,
+and rulix (the RULix foundation model on the raw sensors; see tcl/rulix_baseline.py).
 """
 
 import argparse
@@ -34,6 +35,8 @@ def label(spec, cov, smooth=0):
     if spec.startswith("timestral-ft:"):                 # the fine-tuned checkpoint's folder name
         s = os.path.basename(spec.rstrip("/").split(":", 1)[1])
         return s                                          # its name already says +cov / +ew
+    if spec == "rulix":                                   # uses the sensors, not the HI: no +cov / +ew suffix
+        return "rulix"
     if spec.startswith("chronos:"):                      # chronos:amazon/chronos-2 -> chronos-2(+cov)
         s = spec.split("/")[-1] + ("+cov" if cov and "chronos-2" in spec else "")
         return s + (f"+ew{smooth}" if smooth and smooth > 1 else "")
@@ -221,6 +224,7 @@ def main():
                   open(os.path.join(ddir, f"health_index{f'_ew{a.smooth}' if a.smooth > 1 else ''}.json"), "w"),
                   indent=1)
         K = int(np.ceil(ds.cap / ds.dt - 1e-9))
+        rulix_model = None
         for split in a.splits:
             units = getattr(ds, split)
             if a.max_units:
@@ -241,6 +245,18 @@ def main():
                 if spec == "hi-direct":
                     r = hi.direct_rul(np.stack([p["X"] for p in pts]))
                     F = (grid(ds.dt, ds.cap)[None, :] >= r[:, None] - 1e-9).astype(np.float32)
+                elif spec == "rulix":
+                    from tcl.rulix_baseline import fit_rulix, rulix_cdf
+                    try:
+                        if rulix_model is None:
+                            rulix_model = fit_rulix(ds, hi, a.device)
+                            log(f"    rulix: {len(rulix_model._fi)} sensors, {rulix_model.rul_per_step:g} RUL units "
+                                f"per step, fleet lives {np.round(np.sort(rulix_model.lives), 1).tolist()[:20]}")
+                        F = rulix_cdf(rulix_model, ds, units, pts)
+                    except Exception as e:  # noqa: BLE001
+                        log(f"  [error] rulix: {type(e).__name__}: {e}")
+                        failed.append(f"{name}/{split}/{spec}")
+                        continue
                 else:
                     if spec not in forecasters:
                         try:
@@ -286,7 +302,7 @@ def main():
         del ds, hi
         gc.collect()
     if failed:
-        log(f"done with {len(failed)} skipped runs (model could not be loaded): {', '.join(failed)}")
+        log(f"done with {len(failed)} skipped runs (model could not be loaded or failed): {', '.join(failed)}")
         sys.exit(1)
     log("done")
 

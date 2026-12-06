@@ -12,6 +12,7 @@ Models are named by family (`--a` / `--b`):
   ft        fine-tuned Timestral-5M (pretrained init)          scratch   same architecture trained from scratch
   zs        zero-shot Timestral-5M                             wiener    Bayesian Wiener degradation model
   drift     drift30                                            chronos2 / bolt   Chronos-2 / Chronos-Bolt zero-shot
+  rulix     RULix (raw sensors, its own distribution)          rulix@pit the same after validation PIT recalibration
   <M>       supervised model M trained on the same N units (TSMixer, DAST, LSTM, HistGB)
   <M>@resid the same with validation-residual distribution     best-sup  per cell, the best of the four (chosen
                                                                          on TEST: favours the supervised side)
@@ -41,6 +42,8 @@ HI_FAMILIES = {                      # family -> regex on the model name without
     "drift": r"drift30\+ew10",
     "chronos2": r"chronos-2\+cov\+ew10",
     "bolt": r"chronos-bolt-\w+\+ew10",
+    "rulix": (r"rulix", ""),          # RULix foundation model as published (its own distribution, raw)
+    "rulix@pit": (r"rulix", "@pit"),  # the same after our validation PIT recalibration
 }
 VARIANTS = {"val_crps_raw": "", "val_crps_pit": "@pit", "val_crps_thr": "@thr", "val_crps_thr_pit": "@thr+pit"}
 METRICS = ["rmse", "crps", "rmse_le30", "hyst_missed", "hyst_false_alarms"]
@@ -72,9 +75,10 @@ def tidy(summaries, variants):
         tag = f"n{n}_u{us}"
         by = g.set_index("model")
         for fam, rx in HI_FAMILIES.items():
+            rx, fixed = rx if isinstance(rx, tuple) else (rx, None)
             bases = [m for m in by.index if re.fullmatch(rx, m)]
             for b in bases:
-                suf = variants.get((tag, ds, b), "@pit")
+                suf = fixed if fixed is not None else variants.get((tag, ds, b), "@pit")
                 if b + suf in by.index:
                     rows.append({"dataset": ds, "N": n, "draw": us, "family": fam, "variant": suf or "raw",
                                  **by.loc[b + suf, METRICS].to_dict()})
@@ -147,7 +151,8 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--a", nargs="+", default=["ft"])
     ap.add_argument("--b", nargs="+", default=["best-sup", "TSMixer", "DAST", "LSTM", "HistGB", "TSMixer@resid",
-                                               "zs", "scratch", "wiener", "drift", "chronos2", "bolt", "TSMixer-all"])
+                                               "zs", "scratch", "wiener", "drift", "chronos2", "bolt", "rulix",
+                                               "rulix@pit", "TSMixer-all"])
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     t = tidy(a.summary, chosen_variants(a.runs) if a.runs and a.variant == "val" else {})
