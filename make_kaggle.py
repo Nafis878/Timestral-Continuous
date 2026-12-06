@@ -62,11 +62,50 @@ print(f"disk free for {TMP}: {du.free / 1e9:.0f} GB")"""),
            "Per draw: N = 5 and 20 train the same Timestral architecture from random weights (and, with draw 0, "
            "all units); every N (5, 10, 20, all) also gets the Wiener model, Chronos-2 / Chronos-Bolt and RULix. The "
            "fine-tuned and zero-shot Timestral, the baselines and the supervised models are not re-run: their "
-           "results are in the repository and are merged in section 3."),
+           "results are in the repository and are merged by `package()`.\n\n"
+           "**The result zip `/kaggle/working/tc_controls.zip` is rebuilt after every finished draw**, so if the "
+           "12 h limit stops the run, the draws finished so far can still be downloaded from the Output tab."),
     ("code", """SEEDS = ["0", "1", "2"]      # unit draws to run in this version; e.g. ["0"] for a ~3 h version
 S2 = f"{TMP}/stage2"
 CRB = f"{W}/artifacts/crb_predictions"       # paper-1 supervised predictions (fix the shared test readouts)
 EXTRA = ["wiener", "chronos:amazon/chronos-2", "chronos:amazon/chronos-bolt-base", "rulix"]
+REPO_SUMMARY = f"{W}/artifacts/analysis/stage2_final_20261206/stage2_summary.csv"
+LOG = f"{OUT}/controls_log.txt"
+
+
+def package(status):
+    # everything finished so far (small files only) + paired tests against the repo's results -> tc_controls.zip
+    res = f"{OUT}/tc_controls_files"
+    shutil.rmtree(res, ignore_errors=True); os.makedirs(res)
+    for f in ("stage2_summary.csv", "finetune_log.csv"):
+        if os.path.exists(f"{S2}/{f}"):
+            shutil.copy(f"{S2}/{f}", f"{res}/{f}")
+    for d in sorted(glob.glob(f"{S2}/n*_u*")):
+        t = f"{res}/{os.path.basename(d)}"
+        if os.path.isdir(f"{d}/analysis"):
+            shutil.copytree(f"{d}/analysis", t, dirs_exist_ok=True)
+        for f in ("calibration.json", "run.log"):
+            if os.path.exists(f"{d}/{f}"):
+                os.makedirs(t, exist_ok=True)
+                shutil.copy(f"{d}/{f}", t)
+    for d in glob.glob(f"{S2}/checkpoints/*/*"):          # training logs of the scratch models (no weights)
+        if os.path.exists(f"{d}/finetune.json"):
+            fd = f"{res}/finetune/{os.path.basename(os.path.dirname(d))}"
+            os.makedirs(fd, exist_ok=True)
+            shutil.copy(f"{d}/finetune.json", f"{fd}/{os.path.basename(d)}.json")
+    if os.path.exists(f"{res}/stage2_summary.csv"):
+        for extra, sub in (([], "stats"), (["--variant", "val", "--runs", S2], "stats_val")):
+            r = subprocess.run([sys.executable, "stats.py", "--summary", f"{res}/stage2_summary.csv", REPO_SUMMARY,
+                                "--a", "ft", "scratch", *extra, "--out", f"{res}/{sub}"],
+                               capture_output=True, text=True, cwd=W)
+            print(r.stdout[-3000:] if sub == "stats" else "", r.stderr[-2000:])   # a stats error never stops the zip
+    if os.path.exists(LOG):
+        shutil.copy(LOG, res)
+    json.dump(status, open(f"{res}/status.json", "w"), indent=1)
+    z = shutil.make_archive(f"{OUT}/tc_controls", "zip", res)
+    print(f">>> {z} updated ({os.path.getsize(z) / 1e6:.1f} MB): {sorted(os.listdir(res))}", flush=True)
+    return z
+
 
 def run_logged(cmd, log_path):
     with open(log_path, "a", encoding="utf-8") as fh:
@@ -82,39 +121,21 @@ for SEED in SEEDS:
     for args in (["--init", "scratch", "--n_units", "5", "20", *(["0"] if SEED == "0" else [])],
                  ["--n_units", "10"]):
         rc = run_logged([sys.executable, "stage2.py", "--root", S2, "--only_new", *args, "--unit_seeds", SEED,
-                         "--extra_models", *EXTRA, "--crb_dirs", CRB], f"{OUT}/controls_log.txt")
+                         "--extra_models", *EXTRA, "--crb_dirs", CRB], LOG)
         key = f"draw {SEED}: " + " ".join(args[:3])
         status[key] = "OK" if rc == 0 else "FAILED (see controls_log.txt)"
         print(f"\\n=== {key}: {status[key]} ({(time.time() - t0) / 3600:.1f} h so far)", flush=True)
+    package(status)                                   # a downloadable zip after every finished draw
 print(json.dumps(status, indent=1))"""),
-    ("md", "## 3. Merge with the repository's results, paired tests, and the output zip"),
-    ("code", """REPO_SUMMARY = f"{W}/artifacts/analysis/stage2_final_20261206/stage2_summary.csv"
-res = f"{OUT}/tc_controls"
-shutil.rmtree(res, ignore_errors=True); os.makedirs(res)
-for f in ("stage2_summary.csv", "finetune_log.csv"):
-    if os.path.exists(f"{S2}/{f}"):
-        shutil.copy(f"{S2}/{f}", f"{res}/{f}")
-for d in sorted(glob.glob(f"{S2}/n*_u*")):
-    t = f"{res}/{os.path.basename(d)}"
-    if os.path.isdir(f"{d}/analysis"):
-        shutil.copytree(f"{d}/analysis", t, dirs_exist_ok=True)
-    if os.path.exists(f"{d}/calibration.json"):
-        shutil.copy(f"{d}/calibration.json", t)
-for d in glob.glob(f"{S2}/checkpoints/*/*"):              # training logs of the scratch models (no weights)
-    if os.path.exists(f"{d}/finetune.json"):
-        os.makedirs(f"{res}/finetune/{os.path.basename(os.path.dirname(d))}", exist_ok=True)
-        shutil.copy(f"{d}/finetune.json", f"{res}/finetune/{os.path.basename(os.path.dirname(d))}/"
-                                          f"{os.path.basename(d)}.json")
-if os.path.exists(f"{res}/stage2_summary.csv"):
-    subprocess.run([sys.executable, "stats.py", "--summary", f"{res}/stage2_summary.csv", REPO_SUMMARY,
-                    "--a", "ft", "scratch", "--out", f"{res}/stats"], check=True)
-    subprocess.run([sys.executable, "stats.py", "--summary", f"{res}/stage2_summary.csv", REPO_SUMMARY,
-                    "--a", "ft", "scratch", "--variant", "val", "--runs", S2, "--out", f"{res}/stats_val"],
-                   check=True)
-shutil.copy(f"{OUT}/controls_log.txt", res) if os.path.exists(f"{OUT}/controls_log.txt") else None
-z = shutil.make_archive(f"{OUT}/tc_controls_draws{''.join(SEEDS)}", "zip", res)
-print(sorted(os.listdir(res)))
-print("download from the Output tab:", z, f"({os.path.getsize(z) / 1e6:.1f} MB)")"""),
+    ("md", "## 3. Download the results\n"
+           "*Committed version (Save & Run All):* open the version, **Output** tab, `tc_controls.zip`, Download.\n\n"
+           "*Interactive session:* run this cell and click the link (or in the right-hand panel: "
+           "`/kaggle/working/tc_controls.zip`, ⋮, Download)."),
+    ("code", """z = package(status if "status" in globals() else {})
+from IPython.display import FileLink, display
+os.chdir(OUT)                                     # FileLink paths are relative to /kaggle/working
+display(FileLink(os.path.basename(z)))
+os.chdir(W)"""),
 ]
 
 

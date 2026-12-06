@@ -92,7 +92,7 @@ Chronos-2 / Chronos-Bolt zero-shot and the RULix foundation model (`--extra_mode
 `artifacts/analysis` is recomputed, then `stats.py` merges both and runs the paired tests.
 Kaggle settings: GPU **T4 x2** (P100 is not supported by current PyTorch), Internet on. Import the notebook
 (File → Import notebook → GitHub or upload), set `SEEDS`, then *Save Version → Save & Run All*. Large files stay in
-`/tmp/tc`; the results and `tc_controls_draws<seeds>.zip` are in the version's Output.
+`/tmp/tc`; `tc_controls.zip` (rebuilt after every finished draw) is in the version's Output.
 
 ## Layout
 
