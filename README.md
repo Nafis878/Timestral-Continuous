@@ -83,6 +83,16 @@ python analyze.py --results results/zero_shot --crb_dirs /path/to/CRB_v2/results
 
 `--max_units 5` gives a quick end-to-end check on real data.
 
+## Run on Kaggle (control experiments)
+
+`kaggle_t4.ipynb` (built by `make_kaggle.py`) runs the paper's controls from this repository alone: the same
+Timestral architecture trained from scratch (`stage2.py --init scratch`), a Bayesian Wiener degradation model and
+Chronos-2 / Chronos-Bolt zero-shot (`--extra_models`), with `stage2.py --only_new` so nothing already stored in
+`artifacts/analysis` is recomputed, then `stats.py` merges both and runs the paired tests.
+Kaggle settings: GPU **T4 x2** (P100 is not supported by current PyTorch), Internet on. Import the notebook
+(File → Import notebook → GitHub or upload), set `SEEDS`, then *Save Version → Save & Run All*. Large files stay in
+`/tmp/tc`; the results and `tc_controls_draws<seeds>.zip` are in the version's Output.
+
 ## Layout
 
 | file | role |

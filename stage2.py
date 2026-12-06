@@ -51,6 +51,10 @@ def main():
     ap.add_argument("--crb_n_root", default="", help="crb_rerun.py --n_units output: supervised models trained on "
                                                       "the same N units (<model>-n<N>-u<seed>), scored alongside")
     ap.add_argument("--crb_n_models", nargs="*", default=["TSMixer", "DAST", "LSTM", "HistGB"])
+    ap.add_argument("--only_new", action="store_true",
+                    help="run only what is new: the --init scratch model and --extra_models (skips fine-tuning the "
+                         "pretrained model, zero-shot Timestral, hi-direct, drift30 and naive, whose results are "
+                         "already in artifacts/analysis); for a fresh machine such as Kaggle")
     ap.add_argument("--device", default="cuda")
     a = ap.parse_args()
     check_args(a)
@@ -68,16 +72,19 @@ def main():
             name = (M5.split("/")[-1] + ("-scratch" if scratch else "-ft") + f"-n{n or 'all'}-u{us}" + ("" if a.no_covariates else "+cov")
                     + (f"+ew{a.smooth}" if a.smooth > 1 else ""))
             try:
-                for ds in a.datasets:
+                for ds in (a.datasets if scratch or not a.only_new else []):
                     run([py, "finetune.py", "--dataset", ds, "--out", ck, "--n_units", str(n), "--unit_seed", str(us),
                          "--smooth", str(a.smooth), "--steps", str(steps), "--lr", str(lr), "--device", a.device,
                          "--init", a.init, *sched, *cov])
                 common = ["--out", res, "--datasets", *a.datasets, "--n_units", str(n), "--unit_seed", str(us),
                           "--device", a.device, "--save_quantiles"]
-                run([py, "run_zero_shot.py", *common, "--models", "hi-direct"])
-                run([py, "run_zero_shot.py", *common, "--smooth", str(a.smooth), "--models", "drift30", "naive"])
-                run([py, "run_zero_shot.py", *common, "--smooth", str(a.smooth), *cov, "--models",
-                     f"timestral:{M5}", f"timestral-ft:{ck}/{{dataset}}/{name}"])
+                if not a.only_new:
+                    run([py, "run_zero_shot.py", *common, "--models", "hi-direct"])
+                    run([py, "run_zero_shot.py", *common, "--smooth", str(a.smooth), "--models", "drift30", "naive"])
+                ts = ([] if a.only_new else [f"timestral:{M5}"]) + (
+                    [f"timestral-ft:{ck}/{{dataset}}/{name}"] if scratch or not a.only_new else [])
+                if ts:
+                    run([py, "run_zero_shot.py", *common, "--smooth", str(a.smooth), *cov, "--models", *ts])
                 if a.extra_models:
                     run([py, "run_zero_shot.py", *common, "--smooth", str(a.smooth), *cov, "--models", *a.extra_models])
                 run([py, "calibrate.py", "--results", res])

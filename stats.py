@@ -59,8 +59,12 @@ def chosen_variants(runs):
     return out
 
 
-def tidy(summary, variants):
-    d = pd.read_csv(summary)
+def tidy(summaries, variants):
+    """Several summaries (e.g. the repo's stage2_summary.csv and a new run's) are merged; a model scored in more
+    than one keeps its first occurrence."""
+    d = pd.concat([pd.read_csv(f, dtype={"n_units": str}) for f in summaries], ignore_index=True)
+    d["unit_seed"] = d["unit_seed"].astype(int)
+    d = d.drop_duplicates(subset=["dataset", "model", "n_units", "unit_seed"], keep="first")
     d = d[d["n_units"].astype(str) != "all"].copy()
     d["N"] = d["n_units"].astype(int)
     rows = []
@@ -134,15 +138,19 @@ def compare(t, a, b, metric, subset):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--summary", required=True)
-    ap.add_argument("--runs", default="", help="folder with n*_u*/calibration.json (validation-chosen variants)")
+    ap.add_argument("--summary", nargs="+", required=True, help="one or more stage2_summary.csv files")
+    ap.add_argument("--runs", default="", help="folder with n*_u*/calibration.json; with --variant val, each "
+                                                "HI-based model uses its validation-chosen variant")
+    ap.add_argument("--variant", choices=["pit", "val"], default="pit",
+                    help="pit (default, as in the paper's tables): every HI-based model at @pit; "
+                         "val: the variant with the lowest validation CRPS (sensitivity analysis)")
     ap.add_argument("--out", required=True)
     ap.add_argument("--a", nargs="+", default=["ft"])
     ap.add_argument("--b", nargs="+", default=["best-sup", "TSMixer", "DAST", "LSTM", "HistGB", "TSMixer@resid",
                                                "zs", "scratch", "wiener", "drift", "chronos2", "bolt", "TSMixer-all"])
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
-    t = tidy(a.summary, chosen_variants(a.runs) if a.runs else {})
+    t = tidy(a.summary, chosen_variants(a.runs) if a.runs and a.variant == "val" else {})
     t.to_csv(os.path.join(a.out, "cells.csv"), index=False)
     rows = []
     for metric in METRICS:
